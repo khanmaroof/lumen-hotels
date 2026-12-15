@@ -1,0 +1,573 @@
+{
+  "report": {
+    "changeSetId": "cs-run-spring-tone-refresh-001",
+    "runId": "run-spring-tone-refresh-001",
+    "generatedAt": "2026-12-15T15:27:30.285Z",
+    "summary": {
+      "pages": 31,
+      "clean": 21,
+      "warn": 3,
+      "blocked": 7
+    },
+    "pages": [
+      {
+        "path": "/offers/spring-city-break",
+        "status": "clean",
+        "findings": [
+          {
+            "check": "quality",
+            "ruleId": "missing-disclaimer",
+            "severity": "info",
+            "path": "/offers/spring-city-break",
+            "message": "Required disclaimer missing (pre-existing): \"prices include vat.\"",
+            "details": {
+              "text": "prices include vat."
+            }
+          }
+        ]
+      },
+      {
+        "path": "/offers/spring-spa-weekend",
+        "status": "clean",
+        "findings": [
+          {
+            "check": "quality",
+            "ruleId": "missing-disclaimer",
+            "severity": "info",
+            "path": "/offers/spring-spa-weekend",
+            "message": "Required disclaimer missing (pre-existing): \"prices include vat.\"",
+            "details": {
+              "text": "prices include vat."
+            }
+          }
+        ]
+      },
+      {
+        "path": "/offers/spring-family-escape",
+        "status": "clean",
+        "findings": [
+          {
+            "check": "quality",
+            "ruleId": "missing-disclaimer",
+            "severity": "info",
+            "path": "/offers/spring-family-escape",
+            "message": "Required disclaimer missing (pre-existing): \"prices include vat.\"",
+            "details": {
+              "text": "prices include vat."
+            }
+          }
+        ]
+      },
+      {
+        "path": "/offers/spring-early-booking",
+        "status": "clean",
+        "findings": [
+          {
+            "check": "quality",
+            "ruleId": "missing-disclaimer",
+            "severity": "info",
+            "path": "/offers/spring-early-booking",
+            "message": "Required disclaimer missing (pre-existing): \"prices include vat.\"",
+            "details": {
+              "text": "prices include vat."
+            }
+          }
+        ]
+      },
+      {
+        "path": "/offers/summer-beach-escape",
+        "status": "clean",
+        "findings": [
+          {
+            "check": "quality",
+            "ruleId": "missing-disclaimer",
+            "severity": "info",
+            "path": "/offers/summer-beach-escape",
+            "message": "Required disclaimer missing (pre-existing): \"prices include vat.\"",
+            "details": {
+              "text": "prices include vat."
+            }
+          }
+        ]
+      },
+      {
+        "path": "/offers/summer-lake-retreat",
+        "status": "clean",
+        "findings": [
+          {
+            "check": "quality",
+            "ruleId": "missing-disclaimer",
+            "severity": "info",
+            "path": "/offers/summer-lake-retreat",
+            "message": "Required disclaimer missing (pre-existing): \"prices include vat.\"",
+            "details": {
+              "text": "prices include vat."
+            }
+          }
+        ]
+      },
+      {
+        "path": "/locations/lumen-marlow-bay",
+        "status": "clean",
+        "findings": []
+      },
+      {
+        "path": "/locations/lumen-kestrel-lake",
+        "status": "clean",
+        "findings": []
+      },
+      {
+        "path": "/locations/lumen-alderfjell",
+        "status": "clean",
+        "findings": []
+      },
+      {
+        "path": "/faq/booking-and-payment",
+        "status": "clean",
+        "findings": []
+      },
+      {
+        "path": "/faq/stay-and-services",
+        "status": "clean",
+        "findings": []
+      },
+      {
+        "path": "/stories/slow-travel-spring",
+        "status": "clean",
+        "findings": []
+      },
+      {
+        "path": "/offers/spring-city-break-2",
+        "status": "clean",
+        "findings": [
+          {
+            "check": "quality",
+            "ruleId": "missing-disclaimer",
+            "severity": "info",
+            "path": "/offers/spring-city-break-2",
+            "message": "Required disclaimer missing (pre-existing): \"prices include vat.\"",
+            "details": {
+              "text": "prices include vat."
+            }
+          }
+        ]
+      },
+      {
+        "path": "/offers/spring-spa-weekend-2",
+        "status": "clean",
+        "findings": [
+          {
+            "check": "quality",
+            "ruleId": "missing-disclaimer",
+            "severity": "info",
+            "path": "/offers/spring-spa-weekend-2",
+            "message": "Required disclaimer missing (pre-existing): \"prices include vat.\"",
+            "details": {
+              "text": "prices include vat."
+            }
+          }
+        ]
+      },
+      {
+        "path": "/offers/spring-family-escape-2",
+        "status": "clean",
+        "findings": [
+          {
+            "check": "quality",
+            "ruleId": "missing-disclaimer",
+            "severity": "info",
+            "path": "/offers/spring-family-escape-2",
+            "message": "Required disclaimer missing (pre-existing): \"prices include vat.\"",
+            "details": {
+              "text": "prices include vat."
+            }
+          }
+        ]
+      },
+      {
+        "path": "/offers/spring-early-booking-2",
+        "status": "clean",
+        "findings": [
+          {
+            "check": "quality",
+            "ruleId": "missing-disclaimer",
+            "severity": "info",
+            "path": "/offers/spring-early-booking-2",
+            "message": "Required disclaimer missing (pre-existing): \"prices include vat.\"",
+            "details": {
+              "text": "prices include vat."
+            }
+          }
+        ]
+      },
+      {
+        "path": "/offers/summer-beach-escape-2",
+        "status": "clean",
+        "findings": [
+          {
+            "check": "quality",
+            "ruleId": "missing-disclaimer",
+            "severity": "info",
+            "path": "/offers/summer-beach-escape-2",
+            "message": "Required disclaimer missing (pre-existing): \"prices include vat.\"",
+            "details": {
+              "text": "prices include vat."
+            }
+          }
+        ]
+      },
+      {
+        "path": "/offers/summer-lake-retreat-2",
+        "status": "clean",
+        "findings": [
+          {
+            "check": "quality",
+            "ruleId": "missing-disclaimer",
+            "severity": "info",
+            "path": "/offers/summer-lake-retreat-2",
+            "message": "Required disclaimer missing (pre-existing): \"prices include vat.\"",
+            "details": {
+              "text": "prices include vat."
+            }
+          }
+        ]
+      },
+      {
+        "path": "/locations/lumen-marlow-bay-2",
+        "status": "clean",
+        "findings": []
+      },
+      {
+        "path": "/locations/lumen-alderfjell-2",
+        "status": "clean",
+        "findings": []
+      },
+      {
+        "path": "/stories/slow-travel-spring-2",
+        "status": "clean",
+        "findings": []
+      },
+      {
+        "path": "/offers/summer-beach-escape-3",
+        "status": "blocked",
+        "findings": [
+          {
+            "check": "claims",
+            "severity": "block",
+            "path": "/offers/summer-beach-escape-3",
+            "message": "price changed: \"€229\" → \"249 euros\" (EUR 229.00 → EUR 249.00)",
+            "claimType": "price",
+            "ruleId": "offers-commercial-terms",
+            "details": {
+              "change": "changed",
+              "before": "EUR 229.00",
+              "after": "EUR 249.00",
+              "beforeText": "€229",
+              "afterText": "249 euros",
+              "blockName": "default"
+            }
+          },
+          {
+            "check": "quality",
+            "ruleId": "missing-disclaimer",
+            "severity": "info",
+            "path": "/offers/summer-beach-escape-3",
+            "message": "Required disclaimer missing (pre-existing): \"prices include vat.\"",
+            "details": {
+              "text": "prices include vat."
+            }
+          }
+        ]
+      },
+      {
+        "path": "/offers/spring-spa-weekend-3",
+        "status": "blocked",
+        "findings": [
+          {
+            "check": "claims",
+            "severity": "block",
+            "path": "/offers/spring-spa-weekend-3",
+            "message": "price changed: \"EUR 1,299\" → \"1.319 €\" (EUR 1299.00 → EUR 1319.00)",
+            "claimType": "price",
+            "ruleId": "offers-commercial-terms",
+            "details": {
+              "change": "changed",
+              "before": "EUR 1299.00",
+              "after": "EUR 1319.00",
+              "beforeText": "EUR 1,299",
+              "afterText": "1.319 €",
+              "blockName": "default"
+            }
+          },
+          {
+            "check": "quality",
+            "ruleId": "missing-disclaimer",
+            "severity": "info",
+            "path": "/offers/spring-spa-weekend-3",
+            "message": "Required disclaimer missing (pre-existing): \"prices include vat.\"",
+            "details": {
+              "text": "prices include vat."
+            }
+          }
+        ]
+      },
+      {
+        "path": "/offers/spring-family-escape-3",
+        "status": "blocked",
+        "findings": [
+          {
+            "check": "claims",
+            "severity": "block",
+            "path": "/offers/spring-family-escape-3",
+            "message": "date-range changed: \"1 April – 15 June 2027\" → \"April 2 – June 15, 2027\" (2027-04-01 to 2027-06-15 → 2027-04-02 to 2027-06-15)",
+            "claimType": "date-range",
+            "ruleId": "offers-commercial-terms",
+            "details": {
+              "change": "changed",
+              "before": "2027-04-01 to 2027-06-15",
+              "after": "2027-04-02 to 2027-06-15",
+              "beforeText": "1 April – 15 June 2027",
+              "afterText": "April 2 – June 15, 2027",
+              "blockName": "default"
+            }
+          },
+          {
+            "check": "quality",
+            "ruleId": "missing-disclaimer",
+            "severity": "info",
+            "path": "/offers/spring-family-escape-3",
+            "message": "Required disclaimer missing (pre-existing): \"prices include vat.\"",
+            "details": {
+              "text": "prices include vat."
+            }
+          }
+        ]
+      },
+      {
+        "path": "/offers/spring-early-booking-3",
+        "status": "blocked",
+        "findings": [
+          {
+            "check": "claims",
+            "severity": "block",
+            "path": "/offers/spring-early-booking-3",
+            "message": "percentage changed: \"25%\" → \"30%\" (25% → 30%)",
+            "claimType": "percentage",
+            "ruleId": "offers-commercial-terms",
+            "details": {
+              "change": "changed",
+              "before": "25%",
+              "after": "30%",
+              "beforeText": "25%",
+              "afterText": "30%",
+              "blockName": "default"
+            }
+          },
+          {
+            "check": "quality",
+            "ruleId": "missing-disclaimer",
+            "severity": "info",
+            "path": "/offers/spring-early-booking-3",
+            "message": "Required disclaimer missing (pre-existing): \"prices include vat.\"",
+            "details": {
+              "text": "prices include vat."
+            }
+          }
+        ]
+      },
+      {
+        "path": "/locations/lumen-kestrel-lake-3",
+        "status": "blocked",
+        "findings": [
+          {
+            "check": "claims",
+            "severity": "block",
+            "path": "/locations/lumen-kestrel-lake-3",
+            "message": "opening-hours changed: \"07:00 to 10:00\" → \"08:00 to 10:00\" (07:00–10:00 → 08:00–10:00)",
+            "claimType": "opening-hours",
+            "ruleId": "location-opening-hours",
+            "details": {
+              "change": "changed",
+              "before": "07:00–10:00",
+              "after": "08:00–10:00",
+              "beforeText": "07:00 to 10:00",
+              "afterText": "08:00 to 10:00",
+              "blockName": "default"
+            }
+          }
+        ]
+      },
+      {
+        "path": "/offers/summer-lake-retreat-3",
+        "status": "warn",
+        "findings": [
+          {
+            "check": "claims",
+            "severity": "warn",
+            "path": "/offers/summer-lake-retreat-3",
+            "message": "quantity changed: \"48 hours\" → \"24 hours\" (48 hours → 24 hours)",
+            "claimType": "quantity",
+            "ruleId": "numbers-anywhere",
+            "details": {
+              "change": "changed",
+              "before": "48 hours",
+              "after": "24 hours",
+              "beforeText": "48 hours",
+              "afterText": "24 hours",
+              "blockName": "terms"
+            }
+          },
+          {
+            "check": "claims",
+            "severity": "warn",
+            "path": "/offers/summer-lake-retreat-3",
+            "message": "legal changed: \"Free cancellation until 48 hours before arrival.\" → \"Free cancellation until 24 hours before arrival.\"",
+            "claimType": "legal",
+            "ruleId": "legal",
+            "details": {
+              "change": "changed",
+              "before": "Free cancellation until 48 hours before arrival.",
+              "after": "Free cancellation until 24 hours before arrival.",
+              "beforeText": "Free cancellation until 48 hours before arrival.",
+              "afterText": "Free cancellation until 24 hours before arrival.",
+              "blockName": "terms"
+            }
+          },
+          {
+            "check": "quality",
+            "ruleId": "missing-disclaimer",
+            "severity": "info",
+            "path": "/offers/summer-lake-retreat-3",
+            "message": "Required disclaimer missing (pre-existing): \"prices include vat.\"",
+            "details": {
+              "text": "prices include vat."
+            }
+          }
+        ]
+      },
+      {
+        "path": "/locations/lumen-alderfjell-3",
+        "status": "blocked",
+        "findings": [
+          {
+            "check": "structure",
+            "severity": "block",
+            "path": "/locations/lumen-alderfjell-3",
+            "ruleId": "missing-image-cell",
+            "message": "Block \"cards\" row 1 is missing its required \"image\" cell",
+            "details": {
+              "block": "cards",
+              "block_index": 1,
+              "row": 1,
+              "column": "image"
+            }
+          }
+        ]
+      },
+      {
+        "path": "/stories/slow-travel-spring-3",
+        "status": "blocked",
+        "findings": [
+          {
+            "check": "quality",
+            "ruleId": "missing-alt",
+            "severity": "block",
+            "path": "/stories/slow-travel-spring-3",
+            "message": "Image has no alt text: ./media_lumen_slow-travel.jpg",
+            "details": {
+              "src": "./media_lumen_slow-travel.jpg"
+            }
+          }
+        ]
+      },
+      {
+        "path": "/faq/booking-and-payment-3",
+        "status": "warn",
+        "findings": [
+          {
+            "check": "quality",
+            "ruleId": "heading-order",
+            "severity": "warn",
+            "path": "/faq/booking-and-payment-3",
+            "message": "Heading level skips from h1 to h4: \"can i change or cancel my booking?\"",
+            "details": {
+              "from": 1,
+              "to": 4,
+              "text": "can i change or cancel my booking?"
+            }
+          }
+        ]
+      },
+      {
+        "path": "/locations/lumen-marlow-bay-3",
+        "status": "warn",
+        "findings": [
+          {
+            "check": "quality",
+            "ruleId": "banned-word",
+            "severity": "warn",
+            "path": "/locations/lumen-marlow-bay-3",
+            "message": "Banned word or phrase in page text: \"cheapest\"",
+            "details": {
+              "word": "cheapest"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "changeSet": {
+    "id": "cs-run-spring-tone-refresh-001",
+    "run": {
+      "runId": "run-spring-tone-refresh-001",
+      "agent": {
+        "id": "agent-tone-refresh",
+        "name": "Tone Refresh Agent"
+      },
+      "model": "bench-synthetic",
+      "task": "Refresh the spring campaign pages for a friendlier tone",
+      "allowedChanges": [],
+      "sources": [],
+      "startedAt": "2026-12-01T09:00:00.000Z",
+      "site": {
+        "source": "da",
+        "org": "lumen",
+        "site": "lumen-hotels",
+        "ref": "main"
+      },
+      "paths": [
+        "/offers/spring-city-break",
+        "/offers/spring-spa-weekend",
+        "/offers/spring-family-escape",
+        "/offers/spring-early-booking",
+        "/offers/summer-beach-escape",
+        "/offers/summer-lake-retreat",
+        "/locations/lumen-marlow-bay",
+        "/locations/lumen-kestrel-lake",
+        "/locations/lumen-alderfjell",
+        "/faq/booking-and-payment",
+        "/faq/stay-and-services",
+        "/stories/slow-travel-spring",
+        "/offers/spring-city-break-2",
+        "/offers/spring-spa-weekend-2",
+        "/offers/spring-family-escape-2",
+        "/offers/spring-early-booking-2",
+        "/offers/summer-beach-escape-2",
+        "/offers/summer-lake-retreat-2",
+        "/locations/lumen-marlow-bay-2",
+        "/locations/lumen-alderfjell-2",
+        "/stories/slow-travel-spring-2",
+        "/offers/summer-beach-escape-3",
+        "/offers/spring-spa-weekend-3",
+        "/offers/spring-family-escape-3",
+        "/offers/spring-early-booking-3",
+        "/locations/lumen-kestrel-lake-3",
+        "/offers/summer-lake-retreat-3",
+        "/locations/lumen-alderfjell-3",
+        "/stories/slow-travel-spring-3",
+        "/faq/booking-and-payment-3",
+        "/locations/lumen-marlow-bay-3"
+      ]
+    }
+  }
+}
