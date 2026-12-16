@@ -157,6 +157,12 @@ export default async function decorate(block) {
   const navSections = nav.querySelector('.nav-sections');
   if (navSections) {
     navSections.querySelectorAll(':scope .default-content-wrapper > ul > li').forEach((navSection) => {
+      // authored links arrive as <li><p><a>: unwrap so the link, not the paragraph, is the item
+      const lone = navSection.querySelector(':scope > p:only-of-type');
+      if (lone && lone.children.length === 1 && lone.firstElementChild.tagName === 'A'
+        && !navSection.querySelector(':scope > ul')) {
+        lone.replaceWith(lone.firstElementChild);
+      }
       const subList = navSection.querySelector(':scope > ul');
       if (!subList) return;
       navSection.classList.add('nav-drop');
