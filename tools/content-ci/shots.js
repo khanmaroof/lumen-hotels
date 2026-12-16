@@ -3,20 +3,29 @@
 // CSS width (1 px = 1 CSS px), so a rect in page pixels maps straight onto the image.
 
 const pct = (n) => Math.round(n * 1000) / 1000;
+const MIN_BOX = 24; // CSS px: the smallest box drawn on a screenshot, so an empty block (height 0) is not a hairline
 const rects = (boxes) => boxes.flatMap((b) => [b.rect, b.beforeRect]).filter(Boolean);
+
+/** `rect` grown to at least `MIN_BOX` in each dimension, centred on the original (the result can stick out of the image). */
+function minSized(rect) {
+  const w = Math.max(rect.w, MIN_BOX);
+  const h = Math.max(rect.h, MIN_BOX);
+  return { x: rect.x - (w - rect.w) / 2, y: rect.y - (h - rect.h) / 2, w, h };
+}
 
 /**
  * A rect as percentages of an image, clipped to it. With `crop` ({y, h} in page px) the percentages are of that
- * full-width strip instead. Null when the rect lies outside the image or the strip.
+ * full-width strip instead. A rect smaller than 24 px in a dimension (an emptied block has height 0) is first grown
+ * to 24 px around its centre, so it stays visible. Null when the rect lies outside the image or the strip.
  * @returns {{left: number, top: number, width: number, height: number} | null}
  */
-export function boxStyle(rect, imageW, imageH, crop = { y: 0, h: imageH }) {
+export function boxStyle(original, imageW, imageH, crop = { y: 0, h: imageH }) {
+  const rect = minSized(original);
   const top = Math.max(rect.y, crop.y, 0);
   const bottom = Math.min(rect.y + rect.h, crop.y + crop.h, imageH);
   const left = Math.max(rect.x, 0);
   const right = Math.min(rect.x + rect.w, imageW);
-  // A zero-size rect (a collapsed section) still gets a line; only one entirely outside is dropped.
-  if (right < left || bottom < top) return null;
+  if (right <= left || bottom <= top) return null; // entirely outside the image or the strip
   return { left: pct((left / imageW) * 100), top: pct(((top - crop.y) / crop.h) * 100), width: pct(((right - left) / imageW) * 100), height: pct(((bottom - top) / crop.h) * 100) };
 }
 

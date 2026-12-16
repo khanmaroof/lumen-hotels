@@ -1,30 +1,34 @@
 // Mode detection and DA storage for the review panel. DOM-free so it can be unit tested (see src/mode.test.ts).
 // Runs offline (sample / file load / download) unless loaded as a da.live app with ?cs=<changeSetId>.
 
+import { isReviewId } from "./router.js";
+import { LOOKUP_LIMIT, LOOKUP_PARALLEL, digest, listFromDa, pool, standing } from "./reviews.js";
+
 export const SDK_URL = "https://da.live/nx/utils/sdk.js";
 export const DA_ADMIN = "https://admin.da.live";
 export const bundlePath = (cs) => `/.content-ci/reviews/${cs}.json`;
 export const decisionsPath = (cs) => `/.content-ci/decisions/${cs}.json`;
-const CS_RE = /^[A-Za-z0-9._-]+$/;
 
 /**
- * Inside da.live? Needs ?cs= and an SDK that resolves within `timeoutMs`.
- * @returns {Promise<null | {cs: string, org: string, repo: string, token: string, context: object}>}
+ * Inside da.live? Needs ?cs= (a review) or `embedded` (opened from the Apps page, to list reviews), and an SDK that
+ * resolves within `timeoutMs`. Offline, with neither, the SDK is not even requested.
+ * @returns {Promise<null | {cs: string | null, org: string, repo: string, token: string, context: object, actions?: object}>}
  */
 export async function detectDaMode({
   search,
+  embedded = false,
   importSdk = (url) => import(url),
   timeoutMs = 3000,
 } = {}) {
   const cs = new URLSearchParams(search ?? "").get("cs");
-  if (!cs || !CS_RE.test(cs)) return null;
+  if (cs ? !isReviewId(cs) : !embedded) return null;
   let timer;
   const timeout = new Promise((resolve) => { timer = setTimeout(() => resolve(null), timeoutMs); });
   try {
     const sdk = await Promise.race([importSdk(SDK_URL).then((m) => m.default), timeout]);
     const { context, token } = sdk ?? {};
     if (!context?.org || !context?.repo || typeof token !== "string" || !token) return null;
-    return { cs, org: context.org, repo: context.repo, token, context };
+    return { cs: cs ?? null, org: context.org, repo: context.repo, token, context, actions: sdk.actions, email: typeof sdk.email === "string" ? sdk.email : "" };
   } catch {
     return null;
   } finally {
@@ -34,7 +38,14 @@ export async function detectDaMode({
 
 const sourceUrl = (da, path, host = DA_ADMIN) => `${host}/source/${da.org}/${da.repo}${path}`;
 
-export async function fetchBundle(da, fetchFn = fetch) {
+/** The fetch to use for DA: the shell's `daFetch` when the SDK has it, else plain fetch with the bearer token. */
+export const fetcher = (da) => {
+  const df = da?.actions?.daFetch;
+  if (typeof df !== "function") return fetch;
+  return async (url, init) => { try { return await df(url, init); } catch { return fetch(url, init); } };
+};
+
+export async function fetchBundle(da, fetchFn = fetcher(da)) {
   const res = await fetchFn(sourceUrl(da, bundlePath(da.cs)), { headers: { Authorization: `Bearer ${da.token}` } });
   if (!res.ok) throw new Error(`HTTP ${res.status} reading ${bundlePath(da.cs)}`);
   return res.json();
@@ -44,7 +55,7 @@ export async function fetchBundle(da, fetchFn = fetch) {
 export const imageUrl = (da, path) => sourceUrl(da, path);
 
 /** A screenshot as an object URL (the DA token is a header, so an <img src> cannot fetch it). The caller revokes the URL. */
-export async function fetchImage(da, path, fetchFn = fetch) {
+export async function fetchImage(da, path, fetchFn = fetcher(da)) {
   const res = await fetchFn(imageUrl(da, path), { headers: { Authorization: `Bearer ${da.token}` } });
   if (!res.ok) throw new Error(`HTTP ${res.status} reading ${path}`);
   return URL.createObjectURL(await res.blob());
@@ -63,15 +74,29 @@ export function decisionsToState(out) {
   return { decisions, approveAllClean: out?.approveAllClean === true };
 }
 
-/** Decisions saved earlier for this change set, so reopening a review shows them; null when none were saved. */
-export async function fetchDecisions(da, fetchFn = fetch) {
+/** decisions.json as stored (with `by`), or null when none was saved. */
+export async function fetchDecisionsFile(da, fetchFn = fetcher(da)) {
   const res = await fetchFn(sourceUrl(da, decisionsPath(da.cs)), { headers: { Authorization: `Bearer ${da.token}` } });
   if (res.status === 404) return null;
   if (!res.ok) throw new Error(`HTTP ${res.status} reading ${decisionsPath(da.cs)}`);
-  return decisionsToState(await res.json());
+  return res.json();
 }
 
-export async function saveDecisions(da, out, fetchFn = fetch) {
+/** Decisions saved earlier for this change set, so reopening a review shows them; null when none were saved. */
+export async function fetchDecisions(da, fetchFn = fetcher(da)) {
+  const out = await fetchDecisionsFile(da, fetchFn);
+  return out ? decisionsToState(out) : null;
+}
+
+/** The site's reviews, newest first: [{cs, lastModified}]. No reviews folder yet is an empty list. */
+export async function listReviews(da, fetchFn = fetcher(da)) {
+  const res = await fetchFn(`${DA_ADMIN}/list/${da.org}/${da.repo}/.content-ci/reviews`, { headers: { Authorization: `Bearer ${da.token}` } });
+  if (res.status === 404) return [];
+  if (!res.ok) throw new Error(`HTTP ${res.status} listing /.content-ci/reviews`);
+  return listFromDa(await res.json());
+}
+
+export async function saveDecisions(da, out, fetchFn = fetcher(da)) {
   const form = new FormData();
   form.append("data", new Blob([`${JSON.stringify(out, null, 2)}\n`], { type: "application/json" }));
   const res = await fetchFn(sourceUrl(da, decisionsPath(da.cs)), {
@@ -84,6 +109,7 @@ export async function saveDecisions(da, out, fetchFn = fetch) {
 
 /** Signed-in user from the SDK context, else from the token's own claims (decoded locally, never sent or logged). */
 export function reviewerFromSdk(da) {
+  if (/^[^@\s]+@[^@\s]+$/.test(da.email ?? "")) return da.email; // the shell sends the signed-in email (shell.js); the IMS id stays in the token
   const u = da.context?.user;
   const fromCtx = typeof u === "string" ? u : (u?.email ?? u?.name);
   if (fromCtx) return String(fromCtx);
@@ -98,12 +124,42 @@ export function reviewerFromSdk(da) {
 }
 
 /** decisions.json as `content-ci publish` reads it. */
-export function buildDecisions(state, by) {
+export function buildDecisions(state, by, note = "") {
   const decisions = {};
   for (const [path, d] of Object.entries(state.decisions)) {
     decisions[path] = { action: d.action, by, ...(d.override ? { override: true } : {}), ...(d.reason ? { reason: d.reason } : {}) };
   }
-  return { changeSetId: state.bundle.changeSet.id, approveAllClean: state.approveAllClean, decisions };
+  return { changeSetId: state.bundle.changeSet.id, approveAllClean: state.approveAllClean, decisions, ...(String(note).trim() ? { note: String(note).trim() } : {}) };
 }
 
 export const publishCommand = (cs) => `content-ci publish --change-set ${cs}`;
+
+/** Read the newest reviews' bundles and decisions (a few at a time) and call `onItem` as each lands, so the landing fills in. */
+export async function loadSummaries(da, items, { limit = LOOKUP_LIMIT, parallel = LOOKUP_PARALLEL, fetchFn = fetcher(da), onItem = () => {} } = {}) {
+  await pool(items.slice(0, limit), parallel, async (it) => {
+    const one = { ...da, cs: it.cs };
+    try {
+      it.digest = digest(await fetchBundle(one, fetchFn));
+      try {
+        it.standing = standing(it.digest, await fetchDecisionsFile(one, fetchFn));
+      } catch {
+        it.standing = null; // decisions unreadable: shown as "Open", not as waiting
+      }
+    } catch (err) {
+      it.error = err.message;
+    }
+    onItem(it);
+  });
+}
+
+/** Can this user write decisions? Read from the rights DA reports for the decisions folder; null when it does not say (saving is then allowed and DA decides). */
+export async function fetchCanWrite(da, fetchFn = fetcher(da)) {
+  try {
+    const res = await fetchFn(`${DA_ADMIN}/list/${da.org}/${da.repo}/.content-ci/decisions`, { headers: { Authorization: `Bearer ${da.token}` } });
+    if (res.status === 403) return false;
+    const rights = res.headers?.get?.("x-da-actions");
+    return rights ? /=.*\bwrite\b/.test(rights) : null;
+  } catch {
+    return null;
+  }
+}

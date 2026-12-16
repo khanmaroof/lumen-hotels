@@ -395,6 +395,24 @@ function healthMany(group) {
   }
 }
 
+/** What makes findings "the same problem" on different pages: claims by what kind of fact changed, everything else by rule. */
+export const issueKey = (f) => (f.check === "claims" ? `claims:${f.claimType ?? "other"}` : `${f.check}:${f.ruleId ?? "other"}`);
+
+const TITLES = {
+  "quality:missing-alt": "Pictures without a description",
+  "quality:heading-order": "Headings that skip a level",
+  "quality:banned-word": "Words the brand avoids",
+  "structure:missing-image-cell": "Cards missing their picture",
+};
+
+/** The name of a problem that can show up on several pages: "Prices changed", else the first page's own headline. */
+export function problemTitle(key, issue) {
+  const [check, rule] = String(key).split(":");
+  if (key === "claims:terms") return "Terms changed";
+  if (check === "claims") return `${(NOUN[rule] ?? ["", "", "", "Values"])[3]} changed`;
+  return TITLES[key] ?? issue?.headline ?? "Something changed";
+}
+
 /**
  * One finding in plain words.
  * @param {object} f Finding from the report.
@@ -413,7 +431,7 @@ export function describe(f, ctx = {}) {
   else if (f.check === "semantic") c = semanticCopy(f);
   else if (f.check === "health") c = healthCopy(f);
   else c = { headline: clean(f.message), short: clean(f.message), why: "", fix: "" };
-  return { ...c, severity: f.severity, tech: { check: f.check, rule: f.ruleId ?? f.claimType ?? "", message: f.message } };
+  return { ...c, key: issueKey(f), severity: f.severity, tech: { check: f.check, rule: f.ruleId ?? f.claimType ?? "", message: f.message } };
 }
 
 const RANK = { block: 2, warn: 1, info: 0 };
@@ -466,7 +484,7 @@ export function pageIssues(page, ctx = {}) {
     const b = clean(inner.details?.beforeText);
     const a = clean(inner.details?.afterText);
     issues.push({
-      ...lc, severity: worst,
+      ...lc, key: "claims:terms", severity: worst,
       headline: `The terms changed from ${b} to ${a}`, short: `Terms changed: ${b} → ${a}`,
       fix: worst === "block" ? c.fix : lc.fix,
       tech: [c.tech, lc.tech],
@@ -488,7 +506,7 @@ export function pageIssues(page, ctx = {}) {
     const first = describe(group[0], ctx);
     const boxes = group.flatMap(boxesOf);
     issues[i] = group.length === 1 ? { ...first, tech: [first.tech], boxes }
-      : { ...healthMany(group), severity: first.severity, tech: group.map((f) => describe(f, ctx).tech), boxes };
+      : { ...healthMany(group), key: first.key, severity: first.severity, tech: group.map((f) => describe(f, ctx).tech), boxes };
   }
   issues.sort((x, y) => RANK[y.severity] - RANK[x.severity]);
 
@@ -568,4 +586,90 @@ export function saveErrorText(message) {
 /** "mo.khan@example.com" -> "m•••@example.com"; other strings unchanged. */
 export function maskEmail(s) {
   return String(s ?? "").replace(/([^\s@])[^\s@]*@/g, "$1•••@");
+}
+
+// ---- the reviews landing ----
+
+export const LANDING = {
+  title: "Content reviews",
+  intro: "Changes made by AI agents wait here until someone on your team approves them. Nothing publishes before that.",
+  filters: { waiting: "Waiting for you", saved: "Saved", all: "All" },
+  steps: [
+    "An agent edits pages in da.live. Its changes are kept as drafts.",
+    "Every changed page is tested: prices, dates, legal lines, layout and how it looks.",
+    "You decide per page. Only approved pages publish; the rest keep the live version.",
+  ],
+  empty: "No reviews yet. When an agent finishes a batch of edits, its review shows up here.",
+  offline: "Open this panel from da.live to see your site's reviews. You can still try the sample.",
+};
+
+/** "31 · 21 ready · 3 to look at · 7 blocked" (zero parts are left out). */
+export function pagesLine(d) {
+  const parts = [[d.clean, "ready"], [d.warn, "to look at"], [d.blocked, "blocked"]].filter(([n]) => n > 0).map(([n, t]) => `${n} ${t}`);
+  return [String(d.total), ...parts].join(" · ");
+}
+
+// An IMS user id (what older decisions hold) is not a name; only a real address is shown.
+const looksLikeEmail = (s) => /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(String(s ?? ""));
+
+/** Where a review stands, in words (see `standing` in reviews.js). */
+export function standingText(s) {
+  if (!s) return "Open to see";
+  if (s.kind === "partial") return `${s.decided} of ${s.total} decided`;
+  if (s.kind === "saved") return looksLikeEmail(s.by) ? `Saved by ${s.by}` : "Saved";
+  return "Waiting for you";
+}
+
+export const openLabel = (s) => (!s ? "Open" : s.kind === "partial" ? "Continue" : s.kind === "saved" ? "View" : "Review");
+
+/** Plain words for a failure to list the reviews. */
+export function listErrorText(message) {
+  const s = httpStatus(message);
+  if (s === 401 || s === 403) return "You don't have access to this site's reviews. Sign in to da.live again, or ask the site owner for access.";
+  return "The list of reviews couldn't be loaded. Check your connection and try again.";
+}
+
+/** "1 Dec, 14:30" */
+export function shortDate(iso, ms) {
+  const d = new Date(iso ?? ms);
+  return Number.isNaN(d.getTime()) ? "" : new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }).format(d);
+}
+
+// ---- page detail: the test areas ----
+
+export const AREAS = {
+  claims: "Prices and dates",
+  legal: "Legal lines",
+  structure: "Page structure",
+  wording: "Wording and quality",
+  looks: "How it looks",
+  loads: "Page loads cleanly",
+};
+const LOADS_RULES = ["block-not-loaded", "block-empty", "console-error", "request-failed"];
+
+/** The area of the page a finding belongs to (a key of AREAS). */
+export function areaOf(f) {
+  const rule = String(f.ruleId ?? f.claimType ?? "");
+  if (f.check === "claims") return rule.startsWith("legal") ? "legal" : "claims";
+  if (f.check === "structure") return "structure";
+  if (f.check === "visual") return "looks";
+  if (f.check === "health") return LOADS_RULES.includes(rule) ? "loads" : "looks";
+  if (f.check === "quality" && rule === "missing-disclaimer") return "legal";
+  return "wording"; // quality, semantic and anything unknown
+}
+
+/**
+ * One chip per area that has findings, worst result first (then in the order of AREAS). Areas with no findings get no chip: the report does not say
+ * which checks ran, so "passed" is only claimed for the page as a whole (status "clean").
+ * @returns {{key: string, label: string, state: "block" | "warn" | "info"}[]}
+ */
+export function areas(page) {
+  const rank = { block: 0, warn: 1, info: 2 };
+  const worst = {};
+  for (const f of page.findings ?? []) {
+    const k = areaOf(f);
+    const s = rank[f.severity] === undefined ? "info" : f.severity;
+    if (!(k in worst) || rank[s] < rank[worst[k]]) worst[k] = s;
+  }
+  return Object.entries(worst).map(([key, state]) => ({ key, label: AREAS[key], state })).sort((a, b) => rank[a.state] - rank[b.state] || Object.keys(AREAS).indexOf(a.key) - Object.keys(AREAS).indexOf(b.key));
 }
