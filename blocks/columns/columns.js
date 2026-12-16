@@ -1,3 +1,14 @@
+/*
+ * Columns block.
+ *
+ * Authored structure: one or more rows; each cell becomes a column. A cell that holds only
+ * a picture becomes an image column (`columns-img-col`), shown first when stacked on mobile.
+ *
+ * Variants (block classes):
+ *   (default)  columns aligned to the top, stacked on mobile
+ *   center     columns vertically centred (good for image beside text)
+ */
+
 export default function decorate(block) {
   const cols = [...block.firstElementChild.children];
   block.classList.add(`columns-${cols.length}-cols`);
