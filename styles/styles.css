@@ -418,9 +418,13 @@ main > .section.narrow > div {
 
 /*
  * offer-details: ordinary default content styled as a price / dates / includes panel.
- * Expected authoring order inside the section: heading, intro paragraph, price paragraph,
- * validity paragraph, bullet list (what is included). No JS, no extra markup.
- * Put the panel in its own section so following content is not pulled into it.
+ * The panel section should contain ONLY: heading, intro paragraph, price statement,
+ * validity line and the bullet list of what is included. Put what follows (the next h2,
+ * cards, teasers) in its own section, otherwise it ends up inside the panel.
+ * scripts.js (decorateOfferDetails) classifies the sentences by their content, so they can be
+ * reworded freely: `.offer-price` is the first paragraph with a currency amount (EUR, $, pounds,
+ * "229 euros"), `.offer-valid` the first one that states a validity or date range.
+ * Later headings in the panel are set apart as a new row instead of joining the grid.
  */
 main > .section.offer-details > .default-content-wrapper {
   box-sizing: border-box;
@@ -443,8 +447,8 @@ main > .section.offer-details > .default-content-wrapper {
   margin-bottom: 0.2em;
 }
 
-/* second paragraph: the price statement, set large in the serif */
-.section.offer-details p:nth-of-type(2) {
+/* the price statement, set large in the serif */
+.section.offer-details .offer-price {
   margin-top: 1.1em;
   border-top: 1px solid var(--border-color);
   padding-top: 1em;
@@ -453,8 +457,8 @@ main > .section.offer-details > .default-content-wrapper {
   line-height: 1.3;
 }
 
-/* third paragraph: validity, a quiet label under the price */
-.section.offer-details p:nth-of-type(3) {
+/* the validity line, a quiet label under the price */
+.section.offer-details .offer-valid {
   color: var(--muted-color);
   font-size: var(--body-font-size-s);
   font-weight: 600;
@@ -488,6 +492,14 @@ main > .section.offer-details > .default-content-wrapper {
   background: var(--accent-color) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 12.5 3.2 3.2L17 8.8'/%3E%3C/svg%3E") center / 100% no-repeat;
 }
 
+/* a second heading inside the panel starts a new full-width row below it */
+.section.offer-details .default-content-wrapper > :is(h1, h2, h3) ~ :is(h1, h2, h3) {
+  grid-column: 1 / -1;
+  margin-top: 1.6em;
+  border-top: 1px solid var(--border-color);
+  padding-top: 1em;
+}
+
 @media (width >= 900px) {
   main > .section.offer-details > .default-content-wrapper {
     grid-template-columns: 1.25fr 1fr;
@@ -495,13 +507,14 @@ main > .section.offer-details > .default-content-wrapper {
     padding: 40px 48px 44px;
   }
 
-  .section.offer-details .default-content-wrapper > :is(h1, h2, h3) {
+  .section.offer-details .default-content-wrapper > :is(h1, h2, h3):first-child {
     grid-column: 1 / -1;
   }
 
-  .section.offer-details .default-content-wrapper > ul {
+  /* what is included: the checkmark list becomes a column beside price and validity */
+  .section.offer-details .default-content-wrapper > ul:first-of-type {
     grid-column: 2;
-    grid-row: 2 / span 4;
+    grid-row: 2 / span 3;
     align-self: start;
     margin-top: 1.1em;
     border-left: 1px solid var(--border-color);

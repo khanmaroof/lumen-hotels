@@ -157,6 +157,33 @@ function decorateSectionMetadata(main) {
   });
 }
 
+const CURRENCY_RE = /[€$£]\s?\d|\d[\d.,]*\s?[€$£]|\b(?:eur|usd|gbp|chf)\s?\d|\d[\d.,]*\s?(?:eur|usd|gbp|chf|euros?|dollars?|pounds?)\b|\beuros?\s?\d/i;
+const MONTH = '(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)';
+const DATE_RE = new RegExp(`\\b\\d{1,2}(?:st|nd|rd|th)?\\s+${MONTH}\\b|\\b${MONTH}\\.?\\s+\\d{1,4}\\b|\\b\\d{1,2}[./-]\\d{1,2}[./-]\\d{2,4}\\b|\\b\\d{4}-\\d{2}-\\d{2}\\b`, 'i');
+const VALIDITY_RE = /\bvalid(?:ity)?\b|\bexpires?\b|\b(?:until|till|through|thru|from|to|between)\b/i;
+
+/**
+ * Marks the price and validity sentences of `.section.offer-details` sections so CSS can
+ * style them without relying on their position: `offer-price` is the first paragraph with a
+ * currency amount, `offer-valid` the first other paragraph that states a validity period.
+ * The text is only classified, never changed, so rewording the sentences keeps working.
+ * @param {Element} main The container element
+ */
+function decorateOfferDetails(main) {
+  main.querySelectorAll('.section.offer-details').forEach((section) => {
+    const paragraphs = [...section.querySelectorAll('.default-content-wrapper > p')]
+      .filter((p) => p.textContent.trim() && !p.querySelector('picture, img'));
+    const isValidity = (p) => /\bvalid(?:ity)?\b|\bexpires?\b/i.test(p.textContent)
+      || (DATE_RE.test(p.textContent) && VALIDITY_RE.test(p.textContent));
+    const priced = paragraphs.filter((p) => CURRENCY_RE.test(p.textContent));
+    // a sentence that is clearly about validity only wins when nothing else has a price
+    const price = priced.find((p) => !isValidity(p)) || priced[0];
+    if (price) price.classList.add('offer-price');
+    const valid = paragraphs.find((p) => p !== price && isValidity(p));
+    if (valid) valid.classList.add('offer-valid');
+  });
+}
+
 /**
  * Decorates the main element.
  * @param {Element} main The main element
@@ -167,6 +194,7 @@ export function decorateMain(main) {
   buildAutoBlocks(main);
   decorateSections(main);
   decorateSectionMetadata(main);
+  decorateOfferDetails(main);
   decorateBlocks(main);
   decorateButtons(main);
 }
