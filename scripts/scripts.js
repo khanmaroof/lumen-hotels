@@ -63,6 +63,55 @@ function buildWidgetAutoBlocks(main) {
   });
 }
 
+const FAQ_ANSWER_TAGS = new Set(['P', 'UL', 'OL', 'BLOCKQUOTE', 'TABLE', 'PRE', 'H3', 'H4', 'H5', 'H6']);
+
+/**
+ * Tells whether a not yet decorated section carries a section-metadata row `style | faq`.
+ * Runs before decorateSectionMetadata, so the raw metadata block is read.
+ * @param {Element} section The section (a plain div child of main)
+ * @returns {boolean} True for FAQ sections
+ */
+function isFaqSection(section) {
+  const meta = section.querySelector(':scope > .section-metadata');
+  if (!meta) return false;
+  return [...meta.children].some((row) => {
+    const [key, value] = [...row.children];
+    return key && value
+      && toClassName(key.textContent) === 'style'
+      && value.textContent.split(',').some((style) => toClassName(style) === 'faq');
+  });
+}
+
+/**
+ * Turns FAQ sections into a `faq` block. In a section with the style `faq`, every h2 (the
+ * question) plus the p / ul / ol siblings after it (the answer) up to the next h2 becomes one
+ * row of the block. Everything above the first h2 (h1, intro) and everything after the last
+ * answer (including the section-metadata) stays where it is; elements are moved, never copied
+ * or rewritten, so text and order are kept.
+ * @param {Element} main The container element
+ */
+function buildFaqAutoBlocks(main) {
+  main.querySelectorAll(':scope > div').forEach((section) => {
+    if (!isFaqSection(section) || section.querySelector(':scope > .faq')) return;
+    const children = [...section.children];
+    let i = children.findIndex((el) => el.tagName === 'H2');
+    if (i < 0) return;
+    const rows = [];
+    while (i < children.length && children[i].tagName === 'H2') {
+      const question = children[i];
+      const answer = [];
+      i += 1;
+      while (i < children.length && FAQ_ANSWER_TAGS.has(children[i].tagName)) {
+        answer.push(children[i]);
+        i += 1;
+      }
+      rows.push([question, { elems: answer }]);
+    }
+    const block = buildBlock('faq', rows);
+    section.insertBefore(block, children[i] || null);
+  });
+}
+
 /**
  * Builds all synthetic blocks in a container element.
  * @param {Element} main The container element
@@ -86,6 +135,7 @@ function buildAutoBlocks(main) {
         });
       });
     }
+    buildFaqAutoBlocks(main);
     buildWidgetAutoBlocks(main);
   } catch (error) {
     // eslint-disable-next-line no-console
