@@ -283,6 +283,8 @@ async function loadLazy(doc) {
 
   loadFooter(doc.querySelector('body > footer'));
 
+  import('./structured-data.js').then((m) => m.default()).catch(() => { /* structured data is optional */ });
+
   loadCSS(`${window.hlx.codeBasePath}/styles/lazy-styles.css`);
 }
 
