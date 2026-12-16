@@ -1,5 +1,5 @@
 import { planPublish } from "./plan.js";
-import { buildDecisions, detectDaMode, fetchBundle, publishCommand, reviewerFromSdk, saveDecisions } from "./mode.js";
+import { buildDecisions, detectDaMode, fetchBundle, fetchDecisions, publishCommand, reviewerFromSdk, saveDecisions } from "./mode.js";
 import {
   STATUS, decisionLabel, loadErrorText, maskEmail, outcome, pageName, pageIssues, pageReason, saveErrorText, sectionName, summary,
 } from "./copy.js";
@@ -640,6 +640,7 @@ async function load() {
   hideToast();
   render();
   const da = await detectDaMode({ search: location.search });
+  let note = "";
   let src = params.get("src") ?? "./sample/review.json";
   try {
     if (da) {
@@ -648,6 +649,17 @@ async function load() {
       if (who) { state.reviewer = who; da.identified = true; }
       state.bundle = await fetchBundle(da);
       src = `/.content-ci/reviews/${da.cs}.json`;
+      // Reopening a saved review shows its decisions, so saving again does not silently drop them.
+      try {
+        const prev = await fetchDecisions(da);
+        if (prev) {
+          state.decisions = prev.decisions;
+          state.approveAllClean = prev.approveAllClean;
+          note = "Your saved decisions are back. Change any of them and save again.";
+        }
+      } catch {
+        note = "Your earlier decisions couldn't be loaded. Decisions you save now replace them.";
+      }
     } else {
       if (params.get("state") === "error") throw new Error("HTTP 404 reading /.content-ci/reviews/cs-example.json");
       const res = await fetch(src);
@@ -671,6 +683,7 @@ async function load() {
     state.loadError = { message: err.message, src };
   }
   render();
+  if (note && state.view === "review") showToast(note);
 }
 
 load();

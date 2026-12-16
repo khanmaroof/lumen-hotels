@@ -40,6 +40,24 @@ export async function fetchBundle(da, fetchFn = fetch) {
   return res.json();
 }
 
+/** decisions.json (as `buildDecisions` writes it) back into panel state. Unknown actions are dropped. */
+export function decisionsToState(out) {
+  const decisions = {};
+  for (const [path, d] of Object.entries(out?.decisions ?? {})) {
+    if (d?.action !== "approve" && d?.action !== "reject") continue;
+    decisions[path] = { action: d.action, ...(d.override === true ? { override: true } : {}), ...(d.reason ? { reason: String(d.reason) } : {}) };
+  }
+  return { decisions, approveAllClean: out?.approveAllClean === true };
+}
+
+/** Decisions saved earlier for this change set, so reopening a review shows them; null when none were saved. */
+export async function fetchDecisions(da, fetchFn = fetch) {
+  const res = await fetchFn(sourceUrl(da, decisionsPath(da.cs)), { headers: { Authorization: `Bearer ${da.token}` } });
+  if (res.status === 404) return null;
+  if (!res.ok) throw new Error(`HTTP ${res.status} reading ${decisionsPath(da.cs)}`);
+  return decisionsToState(await res.json());
+}
+
 export async function saveDecisions(da, out, fetchFn = fetch) {
   const form = new FormData();
   form.append("data", new Blob([`${JSON.stringify(out, null, 2)}\n`], { type: "application/json" }));
