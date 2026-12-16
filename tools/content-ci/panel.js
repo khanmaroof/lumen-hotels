@@ -530,7 +530,8 @@ function renderBanners() {
     out.push(el("div", { class: "banner", role: "status", id: "saved" },
       el("h2", {}, s.offline ? "Review file downloaded" : "Review saved"),
       el("ul", {}, s.lines.map((l) => el("li", {}, l))),
-      el("p", { class: "by" }, `Saved by ${maskEmail(s.by)} · ${time}`),
+      // In da.live the reviewer is the signed-in user, recorded as an IMS id that means nothing to an author.
+      el("p", { class: "by" }, `Saved by ${state.da ? "you" : maskEmail(s.by)} · ${time}`),
       el("details", {}, el("summary", {}, "Technical details"), tech),
       el("div", { class: "actions" }, el("button", { type: "button", class: "btn quiet", id: "dismiss-saved", onclick: () => { state.saved = null; state.focusId = "save-decisions"; render(); } }, "Dismiss"))));
   }
