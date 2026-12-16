@@ -134,7 +134,9 @@ export function selectItems(rows, config) {
       }
       return {
         path: row.path,
-        title: (row.title || '').trim() || normalise(row.path).split('/').pop().replace(/-/g, ' '),
+        // the index title has a site suffix ("Offer | Lumen Hotels"): cards show the page name only
+        title: (row.title || '').replace(/\s+\|\s+[^|]+$/, '').trim()
+          || normalise(row.path).split('/').pop().replace(/-/g, ' '),
         description: (row.description || '').trim(),
         image,
         category: (row.category || '').trim(),
