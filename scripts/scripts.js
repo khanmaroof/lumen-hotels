@@ -66,12 +66,15 @@ function buildWidgetAutoBlocks(main) {
 const FAQ_ANSWER_TAGS = new Set(['P', 'UL', 'OL', 'BLOCKQUOTE', 'TABLE', 'PRE', 'H3', 'H4', 'H5', 'H6']);
 
 /**
- * Tells whether a not yet decorated section carries a section-metadata row `style | faq`.
- * Runs before decorateSectionMetadata, so the raw metadata block is read.
+ * Tells whether a not yet decorated section is a FAQ section: the delivery pipeline already
+ * turns a section-metadata `style | faq` into the class `faq` on the section div (seen in
+ * `.plain.html`); a raw section-metadata block is read too, for content that was not processed.
+ * Runs before decorateSectionMetadata.
  * @param {Element} section The section (a plain div child of main)
  * @returns {boolean} True for FAQ sections
  */
 function isFaqSection(section) {
+  if (section.classList.contains('faq')) return true;
   const meta = section.querySelector(':scope > .section-metadata');
   if (!meta) return false;
   return [...meta.children].some((row) => {
