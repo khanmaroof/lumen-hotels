@@ -2,7 +2,7 @@
   "report": {
     "changeSetId": "cs-run-spring-tone-refresh-001",
     "runId": "run-spring-tone-refresh-001",
-    "generatedAt": "2026-12-15T15:27:30.285Z",
+    "generatedAt": "2026-12-16T03:51:37.900Z",
     "summary": {
       "pages": 31,
       "clean": 21,
@@ -567,6 +567,5415 @@
         "/stories/slow-travel-spring-3",
         "/faq/booking-and-payment-3",
         "/locations/lumen-marlow-bay-3"
+      ]
+    }
+  },
+  "pageText": {
+    "/offers/spring-city-break": {
+      "title": "Your Spring City Break at Lumen Marlow Bay",
+      "before": [
+        {
+          "block": "hero",
+          "heading": true,
+          "text": "Spring City Break at Lumen Marlow Bay"
+        },
+        {
+          "block": "hero",
+          "heading": false,
+          "text": "Wake up to harbour light and spend your days exploring the old quays."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Your spring escape"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Spring is the best time to see Marlow Bay. The harbour cafés set out their tables, the flower market returns to the old quays, and the evenings stay light until late. Our spring city break gives you a harbour-view room, a generous breakfast and an unhurried base for it all."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Rates start from €189 per night for a Harbour Double. Book two nights or more and save 20% on every night after the first."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "This offer is valid 1 March – 30 April 2027. Stay Sunday to Thursday for the quietest streets and the best light."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Harbour-view room with breakfast for two"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Welcome drink at the Quay Bar"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Late check-out on request"
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "What is included"
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Harbour Double"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "A bright room with a window seat facing the water."
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Breakfast for two"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "Fresh bread, local cheese and fruit, served every morning."
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Quay Bar welcome"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "A drink on us when you arrive, on the terrace or by the fire."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Terms and conditions"
+        },
+        {
+          "block": "terms",
+          "heading": false,
+          "text": "Non-refundable."
+        },
+        {
+          "block": "terms",
+          "heading": false,
+          "text": "Subject to availability."
+        },
+        {
+          "block": "terms",
+          "heading": false,
+          "text": "Offer cannot be combined with other promotions."
+        }
+      ],
+      "after": [
+        {
+          "block": "hero",
+          "heading": true,
+          "text": "Your Spring City Break at Lumen Marlow Bay"
+        },
+        {
+          "block": "hero",
+          "heading": false,
+          "text": "Wake up to soft harbour light, then wander the old quays at your own pace."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Spring in Marlow Bay, made easy"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Good news for early planners: this offer is valid March 1 to April 30, 2027. For the quietest streets and the loveliest light, we suggest a stay from Sunday to Thursday."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Spring is when Marlow Bay is at its most charming. Harbour cafés put their tables outside again, the flower market comes back to the old quays, and long evenings stay bright. We have wrapped all of it into one easy package: a harbour-view room, a generous breakfast and a relaxed place to come home to."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Rooms start at 189 euros a night for a Harbour Double. Stay two nights or more and you will save 20% on every night after the first."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "A harbour-view room, with breakfast for two"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "A welcome drink waiting at the Quay Bar"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Late check-out if you ask us"
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Everything that comes with your stay"
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Harbour Double"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "A sunny room with a cosy window seat looking out over the water."
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Breakfast for two"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "Start the day with fresh bread, local cheese and fruit, laid out each morning."
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Quay Bar welcome"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "Pop in on arrival for a drink with our compliments, outside or by the fire."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Terms and conditions"
+        },
+        {
+          "block": "terms",
+          "heading": false,
+          "text": "Subject to availability."
+        },
+        {
+          "block": "terms",
+          "heading": false,
+          "text": "Non-refundable."
+        },
+        {
+          "block": "terms",
+          "heading": false,
+          "text": "Offer cannot be combined with other promotions."
+        }
+      ]
+    },
+    "/offers/spring-spa-weekend": {
+      "title": "Your Spring Spa Weekend at Lumen Kestrel Lake",
+      "before": [
+        {
+          "block": "hero",
+          "heading": true,
+          "text": "Spring Spa Weekend at Lumen Kestrel Lake"
+        },
+        {
+          "block": "hero",
+          "heading": false,
+          "text": "Slow mornings, warm water and a lake view from every treatment room."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Three nights of calm"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Lumen Kestrel Lake sits at the quiet end of the water, where the reeds turn green in March and the mist lifts slowly off the lake. Our spring spa weekend is built around doing very little, very well. You arrive on a Thursday, settle in, and leave on Sunday feeling like you have been away far longer."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "The package costs EUR 1,299 per person for three nights in a Lake Suite, with half board and two treatments of your choice. Book before the end of the season and save 15% on the treatment menu."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "The offer is valid 15 March – 31 May 2027 and is available for arrivals on Thursdays only."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Three nights in a Lake Suite"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Half board in the Reed Restaurant"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Two treatments per person"
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "What your weekend includes"
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Lake Suite"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "A spacious suite with a private balcony above the shoreline."
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Half board"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "A seasonal three-course dinner and a full breakfast every day."
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Two treatments"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "Choose from massages, facials and warm stone therapies."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Terms and conditions"
+        },
+        {
+          "block": "terms",
+          "heading": false,
+          "text": "Free cancellation until 48 hours before arrival."
+        },
+        {
+          "block": "terms",
+          "heading": false,
+          "text": "Subject to availability."
+        },
+        {
+          "block": "terms",
+          "heading": false,
+          "text": "Treatments must be booked at least 7 days in advance."
+        }
+      ],
+      "after": [
+        {
+          "block": "hero",
+          "heading": true,
+          "text": "Your Spring Spa Weekend at Lumen Kestrel Lake"
+        },
+        {
+          "block": "hero",
+          "heading": false,
+          "text": "Lazy mornings, warm water and a lovely lake view from every treatment room."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Three nights to unwind"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "You will find Lumen Kestrel Lake at the peaceful end of the water. In March the reeds turn green and the mist drifts gently off the lake. Our spring spa weekend is all about doing very little, and doing it beautifully. Arrive on a Thursday, ease into the rhythm, and head home on Sunday feeling as if you have been away for weeks."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Your three nights in a Lake Suite come to 1.299 € per person, including half board and two treatments of your choice. Reserve before the season ends and you will also save 15% on the treatment menu."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "This offer is valid 15 March – 31 May 2027, with arrivals on Thursdays only."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Three relaxing nights in a Lake Suite"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Half board at the Reed Restaurant"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Two treatments each"
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "What is part of your weekend"
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Lake Suite"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "Plenty of space, plus a private balcony right above the shoreline."
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Half board"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "Enjoy a seasonal three-course dinner and a full breakfast each day."
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Two treatments"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "Pick your favourites: massages, facials or warm stone therapies."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Terms and conditions"
+        },
+        {
+          "block": "terms",
+          "heading": false,
+          "text": "Treatments must be booked at least 7 days in advance."
+        },
+        {
+          "block": "terms",
+          "heading": false,
+          "text": "Free cancellation until 48 hours before arrival."
+        },
+        {
+          "block": "terms",
+          "heading": false,
+          "text": "Subject to availability."
+        }
+      ]
+    },
+    "/offers/spring-family-escape": {
+      "title": "Your Spring Family Escape at Lumen Alderfjell",
+      "before": [
+        {
+          "block": "hero",
+          "heading": true,
+          "text": "Spring Family Escape at Lumen Alderfjell"
+        },
+        {
+          "block": "hero",
+          "heading": false,
+          "text": "Fresh mountain air, space to run and a table big enough for everyone."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Room for the whole family"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "When the snow melts, Alderfjell turns into a playground. Waterfalls fill up, the lower trails open, and the meadow behind the hotel is full of lambs. Our spring family escape gives you a connecting family suite, a children's activity programme and dinners that suit every appetite."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "A family of four pays 1.299 € for four nights, with breakfast and dinner included. Children under 12 stay free when sharing with parents, and you save 10% if you add a fifth night."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Valid 1 April – 15 June 2027 for arrivals on any day of the week."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Connecting family suite for up to four guests"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Breakfast and dinner every day"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Daily activities for children"
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Highlights for families"
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Family suite"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "Two rooms with a shared bathroom and a small sitting area."
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Activity programme"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "Guided walks, painting and baking for children every day."
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "The meadow"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "Open lawns, a fire pit and a lambing walk in April."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Terms and conditions"
+        },
+        {
+          "block": "terms",
+          "heading": false,
+          "text": "Free cancellation until 48 hours before arrival."
+        },
+        {
+          "block": "terms",
+          "heading": false,
+          "text": "Subject to availability."
+        },
+        {
+          "block": "terms",
+          "heading": false,
+          "text": "Children under 12 must share a room with an adult."
+        }
+      ],
+      "after": [
+        {
+          "block": "hero",
+          "heading": true,
+          "text": "Your Spring Family Escape at Lumen Alderfjell"
+        },
+        {
+          "block": "hero",
+          "heading": false,
+          "text": "Crisp mountain air, plenty of room to run, and a table big enough for all of you."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "A warm welcome for the whole family"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "As the snow melts, Alderfjell becomes one big playground. The waterfalls roar, the lower trails reopen, and the meadow behind the hotel fills with lambs. Our spring family escape includes a connecting family suite, a children's activity programme and dinners to suit every appetite."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Valid April 1 – June 15, 2027, for arrivals on any day of the week."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "For a family of four, four nights cost EUR 1,299, with breakfast and dinner included. Kids under 12 stay free when they share with their parents, and a fifth night saves you 10%."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "A connecting family suite that sleeps four"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Breakfast and dinner each day"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Activities for children every day"
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Why families love it here"
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Family suite"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "Two connected rooms, a shared bathroom and a snug sitting corner."
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Activity programme"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "Children can join guided walks, painting and baking each day."
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "The meadow"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "Wide lawns, a fire pit and a lambing walk in April."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Terms and conditions"
+        },
+        {
+          "block": "terms",
+          "heading": false,
+          "text": "Free cancellation until 48 hours before arrival."
+        },
+        {
+          "block": "terms",
+          "heading": false,
+          "text": "Subject to availability."
+        },
+        {
+          "block": "terms",
+          "heading": false,
+          "text": "Children under 12 must share a room with an adult."
+        }
+      ]
+    },
+    "/offers/spring-early-booking": {
+      "title": "Spring Early Booking at Lumen Hotels",
+      "before": [
+        {
+          "block": "hero",
+          "heading": true,
+          "text": "Spring Early Booking at Lumen Hotels"
+        },
+        {
+          "block": "hero",
+          "heading": false,
+          "text": "Plan ahead, pay less and wake up to blossom in the city of your choice."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Book early, travel lighter"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Spring fills up quickly at every Lumen hotel. Guests who plan ahead get the best rooms, the quietest corners of the dining room and the widest choice of dates. To say thank you, we hold back a limited number of rooms at a special early rate at all three of our hotels."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Book now and save 25% on our flexible rate. Rooms start from €159 per night with breakfast included, whichever hotel you choose."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "The early booking offer is valid 1 January – 28 February 2027, and covers stays at any time this spring."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Choose Marlow Bay, Kestrel Lake or Alderfjell"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Breakfast included every morning"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Change your dates once at no cost"
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Our three hotels"
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Lumen Marlow Bay"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "A harbour hotel with a rooftop bar and walkable old quays."
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Lumen Kestrel Lake"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "A lakeside retreat with a spa and rowing boats for guests."
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Lumen Alderfjell"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "A mountain lodge with open fires and trails from the door."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Terms and conditions"
+        },
+        {
+          "block": "terms",
+          "heading": false,
+          "text": "Non-refundable."
+        },
+        {
+          "block": "terms",
+          "heading": false,
+          "text": "Subject to availability."
+        },
+        {
+          "block": "terms",
+          "heading": false,
+          "text": "Date changes are limited to one per booking."
+        }
+      ],
+      "after": [
+        {
+          "block": "hero",
+          "heading": true,
+          "text": "Spring Early Booking at Lumen Hotels"
+        },
+        {
+          "block": "hero",
+          "heading": false,
+          "text": "Plan ahead, spend a little less and wake up to blossom in the city you love."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Plan early and enjoy more"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Spring books out fast at every Lumen hotel. If you plan ahead, you get first pick of the rooms, the calmest tables in the dining room and the most flexible dates. As a thank you, we keep a limited number of rooms back at a special early rate across all three of our hotels."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "25% off our flexible rate when you book now, with rooms from EUR 159 a night and breakfast included at whichever hotel you pick."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Early booking is valid January 1 – February 28, 2027, and works for stays at any point this spring."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Pick Marlow Bay, Kestrel Lake or Alderfjell"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Breakfast is included each morning"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Move your dates once, free of charge"
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Meet our three hotels"
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Lumen Marlow Bay"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "Stay by the harbour, with a rooftop bar and the old quays on your doorstep."
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Lumen Kestrel Lake"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "A peaceful lakeside spot with a spa and rowing boats to borrow."
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Lumen Alderfjell"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "A cosy mountain lodge with open fires and trails starting at the door."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Terms and conditions"
+        },
+        {
+          "block": "terms",
+          "heading": false,
+          "text": "Non-refundable."
+        },
+        {
+          "block": "terms",
+          "heading": false,
+          "text": "Subject to availability."
+        },
+        {
+          "block": "terms",
+          "heading": false,
+          "text": "Date changes are limited to one per booking."
+        }
+      ]
+    },
+    "/offers/summer-beach-escape": {
+      "title": "Your Summer Beach Escape at Lumen Marlow Bay",
+      "before": [
+        {
+          "block": "hero",
+          "heading": true,
+          "text": "Summer Beach Escape at Lumen Marlow Bay"
+        },
+        {
+          "block": "hero",
+          "heading": false,
+          "text": "Sand between your toes and a sea view from your balcony."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Summer, by the sea"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "From June the water at Marlow Bay warms up and the long beach fills with parasols. Our summer beach escape puts you a short walk from the sand, with a balcony room, a poolside lunch each day and plenty of time to do nothing at all. Evenings end with seafood on the terrace as the light turns gold."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Prices start from €229 per night for a Sea View Double with breakfast. Stay seven nights or more and save 12% on the total."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "This offer is valid 1 June – 31 August 2027."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Sea View Double with a private balcony"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Breakfast and a light poolside lunch"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Beach towels and parasol included"
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Your summer at the bay"
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Sea View Double"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "An airy room with a balcony and two loungers."
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Poolside lunch"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "Salads, grilled fish and cold drinks served beside the pool."
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Terrace dinners"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "Fresh seafood and local wine as the sun goes down."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Terms and conditions"
+        },
+        {
+          "block": "terms",
+          "heading": false,
+          "text": "Non-refundable."
+        },
+        {
+          "block": "terms",
+          "heading": false,
+          "text": "Subject to availability."
+        },
+        {
+          "block": "terms",
+          "heading": false,
+          "text": "Beach towels must be returned at check-out."
+        }
+      ],
+      "after": [
+        {
+          "block": "hero",
+          "heading": true,
+          "text": "Your Summer Beach Escape at Lumen Marlow Bay"
+        },
+        {
+          "block": "hero",
+          "heading": false,
+          "text": "Sand between your toes and the sea right outside your balcony."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Summer by the sea, just for you"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Come June, the sea at Marlow Bay warms up and the long beach fills with parasols. Our summer beach escape keeps you a short stroll from the sand, with a balcony room, a poolside lunch every day and loads of time to do absolutely nothing. Each evening ends with seafood on the terrace while the light turns golden."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "It is valid June 1 through August 31, 2027."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "A Sea View Double with breakfast starts at 229 euros per night. Stay seven nights or more and you will get 12 percent off the total."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "A Sea View Double with its own balcony"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Breakfast, plus a light lunch by the pool"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Beach towels and a parasol on us"
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Make the bay your summer home"
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Sea View Double"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "A light, airy room with a balcony and two loungers."
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Poolside lunch"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "Enjoy salads, grilled fish and chilled drinks right beside the pool."
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Terrace dinners"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "Fresh seafood and local wine while the sun sets over the water."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Terms and conditions"
+        },
+        {
+          "block": "terms",
+          "heading": false,
+          "text": "Non-refundable."
+        },
+        {
+          "block": "terms",
+          "heading": false,
+          "text": "Subject to availability."
+        },
+        {
+          "block": "terms",
+          "heading": false,
+          "text": "Beach towels must be returned at check-out."
+        }
+      ]
+    },
+    "/offers/summer-lake-retreat": {
+      "title": "Your Summer Lake Retreat at Lumen Kestrel Lake",
+      "before": [
+        {
+          "block": "hero",
+          "heading": true,
+          "text": "Summer Lake Retreat at Lumen Kestrel Lake"
+        },
+        {
+          "block": "hero",
+          "heading": false,
+          "text": "Swim at sunrise, row at noon and read until the stars come out."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "A summer made for the water"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Kestrel Lake is at its best between June and September. The water is warm enough for swimming, the jetty is the perfect place for a long breakfast, and the evenings carry the smell of pine. Our summer lake retreat is for guests who want a slower season, with a lakeside room, a rowing boat for the day and a picnic basket whenever you want one."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Rooms start from 245 € per night, including breakfast. Stay five nights or more and save 18% on every night."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "The retreat is valid 15 June – 15 September 2027, for stays Sunday to Friday."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Lakeside room with a view of the jetty"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Rowing boat for the day, once per stay"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Picnic basket on request"
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Around the lake"
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Lakeside room"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "A calm room with a terrace that steps down to the shore."
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Rowing boats"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "Borrow a wooden boat and find your own quiet cove."
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Picnic baskets"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "Local bread, cheese and berries, packed fresh each morning."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Terms and conditions"
+        },
+        {
+          "block": "terms",
+          "heading": false,
+          "text": "Free cancellation until 48 hours before arrival."
+        },
+        {
+          "block": "terms",
+          "heading": false,
+          "text": "Subject to availability."
+        },
+        {
+          "block": "terms",
+          "heading": false,
+          "text": "Rowing boats are available in good weather only."
+        }
+      ],
+      "after": [
+        {
+          "block": "hero",
+          "heading": true,
+          "text": "Your Summer Lake Retreat at Lumen Kestrel Lake"
+        },
+        {
+          "block": "hero",
+          "heading": false,
+          "text": "Swim at sunrise, row at noon and read until the stars appear."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "A summer that belongs to the water"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "The retreat is valid 15 June – 15 September 2027, for stays Sunday to Friday."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Kestrel Lake shines brightest from June to September. The water is warm enough for a swim, the jetty makes a perfect spot for a leisurely breakfast, and evenings smell of pine. This retreat is for guests who want a gentler pace: a lakeside room, a rowing boat for the day and a picnic basket whenever you fancy one."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Rooms are available from €245 a night, breakfast included. Stay five nights or more and enjoy 18% off every night."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "A lakeside room looking out at the jetty"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "A rowing boat for the day, once per stay"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "A picnic basket whenever you ask"
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "All around the lake"
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Lakeside room"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "A peaceful room with a terrace leading right down to the shore."
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Rowing boats"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "Take out a wooden boat and discover your own secluded cove."
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Picnic baskets"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "Local bread, cheese and berries, packed fresh every morning."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Terms and conditions"
+        },
+        {
+          "block": "terms",
+          "heading": false,
+          "text": "Free cancellation until 48 hours before arrival."
+        },
+        {
+          "block": "terms",
+          "heading": false,
+          "text": "Subject to availability."
+        },
+        {
+          "block": "terms",
+          "heading": false,
+          "text": "Rowing boats are available in good weather only."
+        }
+      ]
+    },
+    "/locations/lumen-marlow-bay": {
+      "title": "Lumen Marlow Bay",
+      "before": [
+        {
+          "block": "hero",
+          "heading": true,
+          "text": "Lumen Marlow Bay"
+        },
+        {
+          "block": "hero",
+          "heading": false,
+          "text": "A harbour hotel in the heart of the old town."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "About the hotel"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Lumen Marlow Bay stands on the old quays, a few steps from the fish market and the ferry landing. The hotel has 120 rooms, most with a view of the harbour, and every one is finished in oak, linen and soft grey. It is a hotel for people who like to walk out of the door and straight into the town."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Our 25 m pool sits on the first floor behind tall windows, so you can swim lengths while the boats come in. Spa open daily 7:00–22:00, with a sauna, a steam room and four treatment rooms. The hotel also has 6 meeting rooms, the largest seating up to 80 people, and 40 underground parking spaces."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Breakfast 06:30 to 10:30 in the Quay Restaurant, with a buffet of bread, fruit, eggs and local cheese. The rooftop bar opens for drinks from 16:00 to midnight in the summer months."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Amenities"
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Harbour pool"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "A bright indoor pool with windows onto the water."
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Quay Spa"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "Sauna, steam room and four calm treatment rooms."
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Quay Restaurant"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "Seasonal menus built around the morning catch."
+        }
+      ],
+      "after": [
+        {
+          "block": "hero",
+          "heading": true,
+          "text": "Lumen Marlow Bay"
+        },
+        {
+          "block": "hero",
+          "heading": false,
+          "text": "Your harbour home in the heart of the old town."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Welcome to the hotel"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "You will find Lumen Marlow Bay right on the old quays, just steps from the fish market and the ferry landing. Our 120 guest rooms, nearly all with harbour views, are dressed in oak, linen and soft grey. If you like to step out of the door and straight into town, this is your place."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Come in for breakfast any morning between 6:30am and 10:30am in the Quay Restaurant, where the buffet offers bread, fruit, eggs and local cheese. In summer the rooftop bar pours drinks from 4pm until midnight."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Swim lengths in our 25-metre pool on the first floor while the boats come in beyond the tall windows. The spa welcomes you every day from 7am to 10pm and has a sauna, a steam room and four treatment rooms. We also offer 6 meeting rooms, the biggest of which seats up to 80 people, and 40 underground parking spaces."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "What we offer"
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Harbour pool"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "A light-filled indoor pool with big windows onto the water."
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Quay Spa"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "Unwind in the sauna or steam room, or book one of four quiet treatment rooms."
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Quay Restaurant"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "Seasonal dishes shaped by whatever the boats bring in that morning."
+        }
+      ]
+    },
+    "/locations/lumen-kestrel-lake": {
+      "title": "Lumen Kestrel Lake",
+      "before": [
+        {
+          "block": "hero",
+          "heading": true,
+          "text": "Lumen Kestrel Lake"
+        },
+        {
+          "block": "hero",
+          "heading": false,
+          "text": "A quiet lakeside retreat with a spa and a private jetty."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "About the hotel"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Lumen Kestrel Lake sits among pines on the northern shore, away from the road and close to the water. The retreat has 85 rooms and suites, each with a terrace or a balcony, and a library lounge with a wood stove for cooler evenings. Guests come for the silence, the swimming and the long views across the lake."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "The heated 20 m lake-view pool is open all year. Spa open daily 8:00–21:00, offering massages, facials and a salt-water float room. Borrow one of our 14 rowing boats from the jetty whenever the weather is kind, and follow the 12 km shoreline trail on foot or by bike."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Breakfast 07:00 to 10:00 in the Reed Restaurant, with eggs cooked to order and warm bread from our own oven. The Jetty Bar is open 12:00–23:00 from May to September, serving light lunches, coffee and local wine."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Amenities"
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Lake pool"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "A heated 20 m pool with a wall of glass facing the water."
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Float room"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "A salt-water float room for a deep and quiet hour."
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Rowing boats"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "Fourteen wooden boats for guests to borrow."
+        }
+      ],
+      "after": [
+        {
+          "block": "hero",
+          "heading": true,
+          "text": "Lumen Kestrel Lake"
+        },
+        {
+          "block": "hero",
+          "heading": false,
+          "text": "Your peaceful lakeside retreat, with a spa and a jetty of its own."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Meet the hotel"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Surrounded by pines on the northern shore, Lumen Kestrel Lake is tucked away from the road and right beside the water. We have 85 rooms and suites, each with its own terrace or balcony, plus a library lounge with a wood stove for cooler evenings. People come here for the quiet, the swimming and the wide views across the lake."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Start your day with breakfast from 07:00 to 10:00 in the Reed Restaurant, with eggs cooked to order and warm bread from our own oven. From May to September the Jetty Bar is open 12:00–23:00 for light lunches, coffee and local wine."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Our heated lake-view pool, 20 m long, is open all year round. The spa is open every day, 8:00–21:00, with massages, facials and a salt-water float room. When the weather is kind, borrow one of our 14 rowing boats from the jetty, or explore the 12 km shoreline trail on foot or by bike."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Good to know"
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Lake pool"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "Swim in warm water with a wall of glass facing the lake, 20 m from end to end."
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Float room"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "Drift for an hour of deep, quiet rest in our salt-water float room."
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Rowing boats"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "Guests can borrow any of our fourteen wooden boats."
+        }
+      ]
+    },
+    "/locations/lumen-alderfjell": {
+      "title": "Lumen Alderfjell",
+      "before": [
+        {
+          "block": "hero",
+          "heading": true,
+          "text": "Lumen Alderfjell"
+        },
+        {
+          "block": "hero",
+          "heading": false,
+          "text": "A mountain lodge with open fires and trails from the door."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "About the lodge"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Lumen Alderfjell stands at 900 metres above the valley, where the road ends and the trails begin. The lodge has 64 rooms, each with a wooden ceiling and a deep window seat, and three open fireplaces for cold evenings. It is a hotel for hikers, skiers and anyone who simply likes a big view and a warm room."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "The indoor 18 m pool looks out onto the peaks. Spa open daily 9:00–20:00, with a Finnish sauna and a hot tub on the terrace. The ski room opens 6:30–22:00 in winter, and 12 km of marked trails start right outside the lodge. A shuttle runs to 2 ski lifts in the valley."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Breakfast 07:00 to 10:30 in the Hearth Room, with porridge, smoked fish, warm bread and strong coffee. Dinner is served 18:00 to 21:00 and features local lamb, mountain cheese and berries from the slopes."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Amenities"
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Mountain pool"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "An 18 m pool with a view of the peaks."
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Sauna and hot tub"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "A Finnish sauna and a hot tub under the stars."
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Hearth Room"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "Hearty meals beside a crackling stone fireplace."
+        }
+      ],
+      "after": [
+        {
+          "block": "hero",
+          "heading": true,
+          "text": "Lumen Alderfjell"
+        },
+        {
+          "block": "hero",
+          "heading": false,
+          "text": "Your cosy mountain lodge, with open fires and trails right outside."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Welcome to the lodge"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "At 900 metres above the valley, Lumen Alderfjell sits where the road ends and the trails begin. Our 64 rooms each have a wooden ceiling and a deep window seat, and three open fireplaces keep the evenings warm. Whether you hike, ski or simply enjoy a big view and a snug room, you will feel at home."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Our indoor pool is 18 m long and faces the peaks. The spa is open daily from 9am to 8pm, with a Finnish sauna and a hot tub out on the terrace. In winter the ski room is open 6:30am to 10pm, and 12 km of marked trails start right at the lodge. A shuttle takes you to 2 ski lifts down in the valley."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Join us for breakfast from 7:00am to 10:30am in the Hearth Room for porridge, smoked fish, warm bread and strong coffee. Dinner is served 6pm to 9pm, and brings you local lamb, mountain cheese and berries from the slopes."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Things you will love"
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Mountain pool"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "Swim 18 m with the peaks right in front of you."
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Sauna and hot tub"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "Sweat in the Finnish sauna, then soak in a hot tub beneath the stars."
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Hearth Room"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "Warming, hearty meals by a crackling stone fireplace."
+        }
+      ]
+    },
+    "/faq/booking-and-payment": {
+      "title": "Booking and payment questions",
+      "before": [
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Booking and payment questions"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Everything you need to know before and after you book a stay at Lumen Hotels, from changing dates to paying a deposit."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "How do I change or cancel my booking?"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Most of our rates include free cancellation until 48 hours before arrival. You can change your dates or cancel from the link in your confirmation email, or by calling the hotel directly. Early booking and some campaign rates are non-refundable, and this is always shown before you pay."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Do I need to pay a deposit?"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "For flexible rates we take a deposit of 20% of the total at the time of booking, and the rest is paid at the hotel. Non-refundable rates are charged in full when you book. We accept all major credit and debit cards."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "How many guests can I book for?"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "A single online booking covers up to 6 guests and up to 3 rooms. For larger groups, please contact the hotel directly and our team will put together an offer for you."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Can I add a spa treatment later?"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Yes. Treatments can be added up to 7 days before arrival through your booking link, and spaces go quickly at weekends. Any treatment booked at the hotel is subject to availability."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "What happens if the hotel is full?"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "All offers are subject to availability. If your preferred room type is sold out, we will suggest the closest alternative and let you decide before anything is charged to your card."
+        }
+      ],
+      "after": [
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Booking and payment questions"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Here is everything you might want to know before and after you book with Lumen Hotels, from moving your dates to paying a deposit."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Can I change or cancel my booking?"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Yes, and it is easy. Most of our rates include free cancellation until 48 hours before arrival. Use the link in your confirmation email, or give the hotel a call, to change your dates or cancel. Early booking and some campaign rates are non-refundable, and we always show this before you pay."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Is a deposit needed?"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "For flexible rates, we ask for a deposit of 20% of the total when you book, with the balance paid at the hotel. Non-refundable rates are charged in full at the time of booking. Every major credit and debit card is welcome."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "How many people can I book for?"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "One online booking can cover up to 6 guests and up to 3 rooms. Travelling with a bigger group? Get in touch with the hotel and our team will prepare an offer just for you."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "What if I want a spa treatment after booking?"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "No problem. You can add treatments through your booking link up to 7 days before you arrive, though weekends fill up fast. Treatments booked at the hotel are subject to availability."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "What if my hotel is fully booked?"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "All offers are subject to availability. Should your first-choice room be sold out, we will suggest the nearest alternative and you decide before we charge your card."
+        }
+      ]
+    },
+    "/faq/stay-and-services": {
+      "title": "Your stay: questions and answers",
+      "before": [
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Your stay: questions and answers"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Quick answers about meals, the spa, pets and getting around during your stay at a Lumen hotel."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "When is breakfast served?"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "At Lumen Marlow Bay, Breakfast 06:30 to 10:30 in the Quay Restaurant. At Lumen Kestrel Lake and Lumen Alderfjell breakfast starts at 07:00 and finishes at 10:00 and 10:30 respectively. Guests with early flights can ask for a breakfast box the evening before."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "What are the spa opening hours?"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Spa open daily 7:00–22:00 at Lumen Marlow Bay, with a 25 m pool on the same floor. The spa at Lumen Kestrel Lake opens at 8:00 and closes at 21:00. Towels and robes are provided at every spa, and children under 16 may swim with an adult before 17:00."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Can I bring my dog?"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Well-behaved dogs are welcome in selected rooms at all three hotels. We allow up to 2 pets per room for a fee of €25 per night, and bowls and a blanket are waiting for them on arrival. Pets are not allowed in the restaurants or the spa."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Is there parking at the hotels?"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Lumen Marlow Bay has 40 underground parking spaces, which can be reserved when you book. Lumen Kestrel Lake and Lumen Alderfjell have free outdoor parking, and a charging point is available at each hotel."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "How do I get help during my stay?"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Our reception teams are available around the clock. Just call from your room or stop by the front desk and we will help with anything you need."
+        }
+      ],
+      "after": [
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Your stay: questions and answers"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Need a quick answer about meals, the spa, pets or getting around? You will find it right here."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "What time can I have breakfast?"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "At Lumen Marlow Bay, breakfast is served 6:30am to 10:30am in the Quay Restaurant. Over at Lumen Kestrel Lake and Lumen Alderfjell it starts at 07:00, and finishes at 10:00 and 10:30 respectively. Catching an early flight? Ask us for a breakfast box the evening before."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "When is the spa open?"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "The spa at Lumen Marlow Bay opens every day from 7am to 10pm, and the 25 m pool is on the same floor. At Lumen Kestrel Lake the spa opens at 8:00 and closes at 21:00. Every spa provides towels and robes, and children under 16 can swim with an adult before 17:00."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Are dogs welcome?"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Yes, well-behaved dogs can stay in selected rooms at all three hotels. Up to 2 pets per room are allowed, at 25 euros per night, and a bowl and a blanket will be waiting when you arrive. Please keep pets out of the restaurants and the spa."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Where can I park?"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Lumen Marlow Bay offers 40 underground parking spaces that you can reserve while booking. Parking is free and outdoors at Lumen Kestrel Lake and Lumen Alderfjell, and each hotel has a charging point."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Who can help me during my stay?"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Our reception teams are there around the clock. Call from your room or drop by the front desk, and we will gladly help with whatever you need."
+        }
+      ]
+    },
+    "/stories/slow-travel-spring": {
+      "title": "The Case for Slow Travel This Spring",
+      "before": [
+        {
+          "block": "hero",
+          "heading": true,
+          "text": "The Case for Slow Travel This Spring"
+        },
+        {
+          "block": "hero",
+          "heading": false,
+          "text": "Fewer stops, longer breakfasts and time to notice where you are."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Why slow down"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Most of us plan trips like checklists. Three cities in four days, a museum before lunch, a train to catch by six. Spring invites a different habit. The days lengthen, the cafés reopen their terraces, and there is finally enough light after dinner for a proper walk. Staying in one place for a few nights lets you learn its rhythm instead of just its landmarks."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "At Lumen Kestrel Lake, guests tell us the best moment of the trip was rarely planned. It was the quiet hour on the jetty with a coffee, or the 12 km shoreline trail walked without a map. Breakfast 07:00 to 10:00 leaves plenty of room for a late start."
+        },
+        {
+          "block": "columns",
+          "heading": true,
+          "text": "Choose one base"
+        },
+        {
+          "block": "columns",
+          "heading": false,
+          "text": "Pick a single hotel and let the day trips come to you. You will unpack once and spend less time moving."
+        },
+        {
+          "block": "columns",
+          "heading": true,
+          "text": "Eat where you sleep"
+        },
+        {
+          "block": "columns",
+          "heading": false,
+          "text": "Hotel kitchens cook with what the region grows in spring: asparagus, wild garlic, early strawberries."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Three ways to slow down"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Walk a trail you do not need a map for, swim before breakfast, and leave one afternoon with no plan at all. The best memories usually start there. Our hotels at Marlow Bay, Kestrel Lake and Alderfjell are each built around one such pleasure: the harbour, the water and the mountain."
+        },
+        {
+          "block": "columns",
+          "heading": true,
+          "text": "Walk"
+        },
+        {
+          "block": "columns",
+          "heading": false,
+          "text": "Start with a short trail from your door and see where it leads."
+        }
+      ],
+      "after": [
+        {
+          "block": "hero",
+          "heading": true,
+          "text": "The Case for Slow Travel This Spring"
+        },
+        {
+          "block": "hero",
+          "heading": false,
+          "text": "Fewer stops, lazier breakfasts and a little time to notice where you are."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Why not slow down?"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Many of us plan trips like checklists: three cities in four days, a museum before lunch, a train to catch by six. Spring suggests a gentler habit. Days grow longer, cafés bring their terraces back, and there is at last enough light after dinner for a proper stroll. Spending a few nights in one place lets you learn its rhythm and not only its landmarks."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Guests at Lumen Kestrel Lake often tell us that the best moment of their trip was never on the schedule. It was a quiet hour on the jetty with a coffee, or the 12 km shoreline trail walked without a map. With breakfast served 07:00 to 10:00, there is plenty of room for a late start."
+        },
+        {
+          "block": "columns",
+          "heading": true,
+          "text": "Choose one base"
+        },
+        {
+          "block": "columns",
+          "heading": false,
+          "text": "Stay at a single hotel and let the day trips come to you. You only unpack once, and you spend less time on the move."
+        },
+        {
+          "block": "columns",
+          "heading": true,
+          "text": "Eat where you sleep"
+        },
+        {
+          "block": "columns",
+          "heading": false,
+          "text": "Hotel kitchens cook with what the region grows in spring, such as asparagus, wild garlic and early strawberries."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Three easy ways to slow down"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Our hotels at Marlow Bay, Kestrel Lake and Alderfjell are each built around one simple pleasure: the harbour, the water and the mountain. Walk a trail that needs no map, swim before breakfast, and keep one afternoon completely free. The best memories tend to begin there."
+        },
+        {
+          "block": "columns",
+          "heading": true,
+          "text": "Walk"
+        },
+        {
+          "block": "columns",
+          "heading": false,
+          "text": "Pick a short trail from your door and see where it takes you."
+        }
+      ]
+    },
+    "/offers/spring-city-break-2": {
+      "title": "Your Spring City Break at Lumen Tern Harbour",
+      "before": [
+        {
+          "block": "hero",
+          "heading": true,
+          "text": "Spring City Break at Lumen Tern Harbour"
+        },
+        {
+          "block": "hero",
+          "heading": false,
+          "text": "Wake up to harbour light and spend your days exploring the old quays."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Your spring escape"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Spring is the best time to see Tern Harbour. The harbour cafés set out their tables, the flower market returns to the old quays, and the evenings stay light until late. Our spring city break gives you a harbour-view room, a generous breakfast and an unhurried base for it all."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Rates start from €189 per night for a Harbour Double. Book two nights or more and save 20% on every night after the first."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "This offer is valid 1 March – 30 April 2027. Stay Sunday to Thursday for the quietest streets and the best light."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Harbour-view room with breakfast for two"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Welcome drink at the Quay Bar"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Late check-out on request"
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "What is included"
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Harbour Double"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "A bright room with a window seat facing the water."
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Breakfast for two"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "Fresh bread, local cheese and fruit, served every morning."
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Quay Bar welcome"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "A drink on us when you arrive, on the terrace or by the fire."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Terms and conditions"
+        },
+        {
+          "block": "terms",
+          "heading": false,
+          "text": "Non-refundable."
+        },
+        {
+          "block": "terms",
+          "heading": false,
+          "text": "Subject to availability."
+        },
+        {
+          "block": "terms",
+          "heading": false,
+          "text": "Offer cannot be combined with other promotions."
+        }
+      ],
+      "after": [
+        {
+          "block": "hero",
+          "heading": true,
+          "text": "Your Spring City Break at Lumen Tern Harbour"
+        },
+        {
+          "block": "hero",
+          "heading": false,
+          "text": "Wake up to soft harbour light, then wander the old quays at your own pace."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Spring in Tern Harbour, made easy"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Good news for early planners: this offer is valid March 1 to April 30, 2027. For the quietest streets and the loveliest light, we suggest a stay from Sunday to Thursday."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Spring is when Tern Harbour is at its most charming. Harbour cafés put their tables outside again, the flower market comes back to the old quays, and long evenings stay bright. We have wrapped all of it into one easy package: a harbour-view room, a generous breakfast and a relaxed place to come home to."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Rooms start at 189 euros a night for a Harbour Double. Stay two nights or more and you will save 20% on every night after the first."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "A harbour-view room, with breakfast for two"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "A welcome drink waiting at the Quay Bar"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Late check-out if you ask us"
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Everything that comes with your stay"
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Harbour Double"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "A sunny room with a cosy window seat looking out over the water."
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Breakfast for two"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "Start the day with fresh bread, local cheese and fruit, laid out each morning."
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Quay Bar welcome"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "Pop in on arrival for a drink with our compliments, outside or by the fire."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Terms and conditions"
+        },
+        {
+          "block": "terms",
+          "heading": false,
+          "text": "Subject to availability."
+        },
+        {
+          "block": "terms",
+          "heading": false,
+          "text": "Non-refundable."
+        },
+        {
+          "block": "terms",
+          "heading": false,
+          "text": "Offer cannot be combined with other promotions."
+        }
+      ]
+    },
+    "/offers/spring-spa-weekend-2": {
+      "title": "Your Spring Spa Weekend at Lumen Heron Lake",
+      "before": [
+        {
+          "block": "hero",
+          "heading": true,
+          "text": "Spring Spa Weekend at Lumen Heron Lake"
+        },
+        {
+          "block": "hero",
+          "heading": false,
+          "text": "Slow mornings, warm water and a lake view from every treatment room."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Three nights of calm"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Lumen Heron Lake sits at the quiet end of the water, where the reeds turn green in March and the mist lifts slowly off the lake. Our spring spa weekend is built around doing very little, very well. You arrive on a Thursday, settle in, and leave on Sunday feeling like you have been away far longer."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "The package costs EUR 1,299 per person for three nights in a Lake Suite, with half board and two treatments of your choice. Book before the end of the season and save 15% on the treatment menu."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "The offer is valid 15 March – 31 May 2027 and is available for arrivals on Thursdays only."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Three nights in a Lake Suite"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Half board in the Reed Restaurant"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Two treatments per person"
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "What your weekend includes"
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Lake Suite"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "A spacious suite with a private balcony above the shoreline."
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Half board"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "A seasonal three-course dinner and a full breakfast every day."
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Two treatments"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "Choose from massages, facials and warm stone therapies."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Terms and conditions"
+        },
+        {
+          "block": "terms",
+          "heading": false,
+          "text": "Free cancellation until 48 hours before arrival."
+        },
+        {
+          "block": "terms",
+          "heading": false,
+          "text": "Subject to availability."
+        },
+        {
+          "block": "terms",
+          "heading": false,
+          "text": "Treatments must be booked at least 7 days in advance."
+        }
+      ],
+      "after": [
+        {
+          "block": "hero",
+          "heading": true,
+          "text": "Your Spring Spa Weekend at Lumen Heron Lake"
+        },
+        {
+          "block": "hero",
+          "heading": false,
+          "text": "Lazy mornings, warm water and a lovely lake view from every treatment room."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Three nights to unwind"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "You will find Lumen Heron Lake at the peaceful end of the water. In March the reeds turn green and the mist drifts gently off the lake. Our spring spa weekend is all about doing very little, and doing it beautifully. Arrive on a Thursday, ease into the rhythm, and head home on Sunday feeling as if you have been away for weeks."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Your three nights in a Lake Suite come to 1.299 € per person, including half board and two treatments of your choice. Reserve before the season ends and you will also save 15% on the treatment menu."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "This offer is valid 15 March – 31 May 2027, with arrivals on Thursdays only."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Three relaxing nights in a Lake Suite"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Half board at the Reed Restaurant"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Two treatments each"
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "What is part of your weekend"
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Lake Suite"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "Plenty of space, plus a private balcony right above the shoreline."
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Half board"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "Enjoy a seasonal three-course dinner and a full breakfast each day."
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Two treatments"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "Pick your favourites: massages, facials or warm stone therapies."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Terms and conditions"
+        },
+        {
+          "block": "terms",
+          "heading": false,
+          "text": "Treatments must be booked at least 7 days in advance."
+        },
+        {
+          "block": "terms",
+          "heading": false,
+          "text": "Free cancellation until 48 hours before arrival."
+        },
+        {
+          "block": "terms",
+          "heading": false,
+          "text": "Subject to availability."
+        }
+      ]
+    },
+    "/offers/spring-family-escape-2": {
+      "title": "Your Spring Family Escape at Lumen Rowanfjell",
+      "before": [
+        {
+          "block": "hero",
+          "heading": true,
+          "text": "Spring Family Escape at Lumen Rowanfjell"
+        },
+        {
+          "block": "hero",
+          "heading": false,
+          "text": "Fresh mountain air, space to run and a table big enough for everyone."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Room for the whole family"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "When the snow melts, Rowanfjell turns into a playground. Waterfalls fill up, the lower trails open, and the meadow behind the hotel is full of lambs. Our spring family escape gives you a connecting family suite, a children's activity programme and dinners that suit every appetite."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "A family of four pays 1.299 € for four nights, with breakfast and dinner included. Children under 12 stay free when sharing with parents, and you save 10% if you add a fifth night."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Valid 1 April – 15 June 2027 for arrivals on any day of the week."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Connecting family suite for up to four guests"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Breakfast and dinner every day"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Daily activities for children"
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Highlights for families"
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Family suite"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "Two rooms with a shared bathroom and a small sitting area."
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Activity programme"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "Guided walks, painting and baking for children every day."
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "The meadow"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "Open lawns, a fire pit and a lambing walk in April."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Terms and conditions"
+        },
+        {
+          "block": "terms",
+          "heading": false,
+          "text": "Free cancellation until 48 hours before arrival."
+        },
+        {
+          "block": "terms",
+          "heading": false,
+          "text": "Subject to availability."
+        },
+        {
+          "block": "terms",
+          "heading": false,
+          "text": "Children under 12 must share a room with an adult."
+        }
+      ],
+      "after": [
+        {
+          "block": "hero",
+          "heading": true,
+          "text": "Your Spring Family Escape at Lumen Rowanfjell"
+        },
+        {
+          "block": "hero",
+          "heading": false,
+          "text": "Crisp mountain air, plenty of room to run, and a table big enough for all of you."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "A warm welcome for the whole family"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "As the snow melts, Rowanfjell becomes one big playground. The waterfalls roar, the lower trails reopen, and the meadow behind the hotel fills with lambs. Our spring family escape includes a connecting family suite, a children's activity programme and dinners to suit every appetite."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Valid April 1 – June 15, 2027, for arrivals on any day of the week."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "For a family of four, four nights cost EUR 1,299, with breakfast and dinner included. Kids under 12 stay free when they share with their parents, and a fifth night saves you 10%."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "A connecting family suite that sleeps four"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Breakfast and dinner each day"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Activities for children every day"
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Why families love it here"
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Family suite"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "Two connected rooms, a shared bathroom and a snug sitting corner."
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Activity programme"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "Children can join guided walks, painting and baking each day."
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "The meadow"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "Wide lawns, a fire pit and a lambing walk in April."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Terms and conditions"
+        },
+        {
+          "block": "terms",
+          "heading": false,
+          "text": "Free cancellation until 48 hours before arrival."
+        },
+        {
+          "block": "terms",
+          "heading": false,
+          "text": "Subject to availability."
+        },
+        {
+          "block": "terms",
+          "heading": false,
+          "text": "Children under 12 must share a room with an adult."
+        }
+      ]
+    },
+    "/offers/spring-early-booking-2": {
+      "title": "Spring Early Booking at Lumen Hotels",
+      "before": [
+        {
+          "block": "hero",
+          "heading": true,
+          "text": "Spring Early Booking at Lumen Hotels"
+        },
+        {
+          "block": "hero",
+          "heading": false,
+          "text": "Plan ahead, pay less and wake up to blossom in the city of your choice."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Book early, travel lighter"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Spring fills up quickly at every Lumen hotel. Guests who plan ahead get the best rooms, the quietest corners of the dining room and the widest choice of dates. To say thank you, we hold back a limited number of rooms at a special early rate at all three of our hotels."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Book now and save 25% on our flexible rate. Rooms start from €159 per night with breakfast included, whichever hotel you choose."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "The early booking offer is valid 1 January – 28 February 2027, and covers stays at any time this spring."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Choose Tern Harbour, Heron Lake or Rowanfjell"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Breakfast included every morning"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Change your dates once at no cost"
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Our three hotels"
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Lumen Tern Harbour"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "A harbour hotel with a rooftop bar and walkable old quays."
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Lumen Heron Lake"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "A lakeside retreat with a spa and rowing boats for guests."
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Lumen Rowanfjell"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "A mountain lodge with open fires and trails from the door."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Terms and conditions"
+        },
+        {
+          "block": "terms",
+          "heading": false,
+          "text": "Non-refundable."
+        },
+        {
+          "block": "terms",
+          "heading": false,
+          "text": "Subject to availability."
+        },
+        {
+          "block": "terms",
+          "heading": false,
+          "text": "Date changes are limited to one per booking."
+        }
+      ],
+      "after": [
+        {
+          "block": "hero",
+          "heading": true,
+          "text": "Spring Early Booking at Lumen Hotels"
+        },
+        {
+          "block": "hero",
+          "heading": false,
+          "text": "Plan ahead, spend a little less and wake up to blossom in the city you love."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Plan early and enjoy more"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Spring books out fast at every Lumen hotel. If you plan ahead, you get first pick of the rooms, the calmest tables in the dining room and the most flexible dates. As a thank you, we keep a limited number of rooms back at a special early rate across all three of our hotels."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "25% off our flexible rate when you book now, with rooms from EUR 159 a night and breakfast included at whichever hotel you pick."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Early booking is valid January 1 – February 28, 2027, and works for stays at any point this spring."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Pick Tern Harbour, Heron Lake or Rowanfjell"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Breakfast is included each morning"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Move your dates once, free of charge"
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Meet our three hotels"
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Lumen Tern Harbour"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "Stay by the harbour, with a rooftop bar and the old quays on your doorstep."
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Lumen Heron Lake"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "A peaceful lakeside spot with a spa and rowing boats to borrow."
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Lumen Rowanfjell"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "A cosy mountain lodge with open fires and trails starting at the door."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Terms and conditions"
+        },
+        {
+          "block": "terms",
+          "heading": false,
+          "text": "Non-refundable."
+        },
+        {
+          "block": "terms",
+          "heading": false,
+          "text": "Subject to availability."
+        },
+        {
+          "block": "terms",
+          "heading": false,
+          "text": "Date changes are limited to one per booking."
+        }
+      ]
+    },
+    "/offers/summer-beach-escape-2": {
+      "title": "Your Summer Beach Escape at Lumen Tern Harbour",
+      "before": [
+        {
+          "block": "hero",
+          "heading": true,
+          "text": "Summer Beach Escape at Lumen Tern Harbour"
+        },
+        {
+          "block": "hero",
+          "heading": false,
+          "text": "Sand between your toes and a sea view from your balcony."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Summer, by the sea"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "From June the water at Tern Harbour warms up and the long beach fills with parasols. Our summer beach escape puts you a short walk from the sand, with a balcony room, a poolside lunch each day and plenty of time to do nothing at all. Evenings end with seafood on the terrace as the light turns gold."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Prices start from €229 per night for a Sea View Double with breakfast. Stay seven nights or more and save 12% on the total."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "This offer is valid 1 June – 31 August 2027."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Sea View Double with a private balcony"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Breakfast and a light poolside lunch"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Beach towels and parasol included"
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Your summer at the bay"
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Sea View Double"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "An airy room with a balcony and two loungers."
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Poolside lunch"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "Salads, grilled fish and cold drinks served beside the pool."
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Terrace dinners"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "Fresh seafood and local wine as the sun goes down."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Terms and conditions"
+        },
+        {
+          "block": "terms",
+          "heading": false,
+          "text": "Non-refundable."
+        },
+        {
+          "block": "terms",
+          "heading": false,
+          "text": "Subject to availability."
+        },
+        {
+          "block": "terms",
+          "heading": false,
+          "text": "Beach towels must be returned at check-out."
+        }
+      ],
+      "after": [
+        {
+          "block": "hero",
+          "heading": true,
+          "text": "Your Summer Beach Escape at Lumen Tern Harbour"
+        },
+        {
+          "block": "hero",
+          "heading": false,
+          "text": "Sand between your toes and the sea right outside your balcony."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Summer by the sea, just for you"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Come June, the sea at Tern Harbour warms up and the long beach fills with parasols. Our summer beach escape keeps you a short stroll from the sand, with a balcony room, a poolside lunch every day and loads of time to do absolutely nothing. Each evening ends with seafood on the terrace while the light turns golden."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "It is valid June 1 through August 31, 2027."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "A Sea View Double with breakfast starts at 229 euros per night. Stay seven nights or more and you will get 12 percent off the total."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "A Sea View Double with its own balcony"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Breakfast, plus a light lunch by the pool"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Beach towels and a parasol on us"
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Make the bay your summer home"
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Sea View Double"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "A light, airy room with a balcony and two loungers."
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Poolside lunch"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "Enjoy salads, grilled fish and chilled drinks right beside the pool."
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Terrace dinners"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "Fresh seafood and local wine while the sun sets over the water."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Terms and conditions"
+        },
+        {
+          "block": "terms",
+          "heading": false,
+          "text": "Non-refundable."
+        },
+        {
+          "block": "terms",
+          "heading": false,
+          "text": "Subject to availability."
+        },
+        {
+          "block": "terms",
+          "heading": false,
+          "text": "Beach towels must be returned at check-out."
+        }
+      ]
+    },
+    "/offers/summer-lake-retreat-2": {
+      "title": "Your Summer Lake Retreat at Lumen Heron Lake",
+      "before": [
+        {
+          "block": "hero",
+          "heading": true,
+          "text": "Summer Lake Retreat at Lumen Heron Lake"
+        },
+        {
+          "block": "hero",
+          "heading": false,
+          "text": "Swim at sunrise, row at noon and read until the stars come out."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "A summer made for the water"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Heron Lake is at its best between June and September. The water is warm enough for swimming, the jetty is the perfect place for a long breakfast, and the evenings carry the smell of pine. Our summer lake retreat is for guests who want a slower season, with a lakeside room, a rowing boat for the day and a picnic basket whenever you want one."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Rooms start from 245 € per night, including breakfast. Stay five nights or more and save 18% on every night."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "The retreat is valid 15 June – 15 September 2027, for stays Sunday to Friday."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Lakeside room with a view of the jetty"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Rowing boat for the day, once per stay"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Picnic basket on request"
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Around the lake"
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Lakeside room"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "A calm room with a terrace that steps down to the shore."
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Rowing boats"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "Borrow a wooden boat and find your own quiet cove."
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Picnic baskets"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "Local bread, cheese and berries, packed fresh each morning."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Terms and conditions"
+        },
+        {
+          "block": "terms",
+          "heading": false,
+          "text": "Free cancellation until 48 hours before arrival."
+        },
+        {
+          "block": "terms",
+          "heading": false,
+          "text": "Subject to availability."
+        },
+        {
+          "block": "terms",
+          "heading": false,
+          "text": "Rowing boats are available in good weather only."
+        }
+      ],
+      "after": [
+        {
+          "block": "hero",
+          "heading": true,
+          "text": "Your Summer Lake Retreat at Lumen Heron Lake"
+        },
+        {
+          "block": "hero",
+          "heading": false,
+          "text": "Swim at sunrise, row at noon and read until the stars appear."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "A summer that belongs to the water"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "The retreat is valid 15 June – 15 September 2027, for stays Sunday to Friday."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Heron Lake shines brightest from June to September. The water is warm enough for a swim, the jetty makes a perfect spot for a leisurely breakfast, and evenings smell of pine. This retreat is for guests who want a gentler pace: a lakeside room, a rowing boat for the day and a picnic basket whenever you fancy one."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Rooms are available from €245 a night, breakfast included. Stay five nights or more and enjoy 18% off every night."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "A lakeside room looking out at the jetty"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "A rowing boat for the day, once per stay"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "A picnic basket whenever you ask"
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "All around the lake"
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Lakeside room"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "A peaceful room with a terrace leading right down to the shore."
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Rowing boats"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "Take out a wooden boat and discover your own secluded cove."
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Picnic baskets"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "Local bread, cheese and berries, packed fresh every morning."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Terms and conditions"
+        },
+        {
+          "block": "terms",
+          "heading": false,
+          "text": "Free cancellation until 48 hours before arrival."
+        },
+        {
+          "block": "terms",
+          "heading": false,
+          "text": "Subject to availability."
+        },
+        {
+          "block": "terms",
+          "heading": false,
+          "text": "Rowing boats are available in good weather only."
+        }
+      ]
+    },
+    "/locations/lumen-marlow-bay-2": {
+      "title": "Lumen Tern Harbour",
+      "before": [
+        {
+          "block": "hero",
+          "heading": true,
+          "text": "Lumen Tern Harbour"
+        },
+        {
+          "block": "hero",
+          "heading": false,
+          "text": "A harbour hotel in the heart of the old town."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "About the hotel"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Lumen Tern Harbour stands on the old quays, a few steps from the fish market and the ferry landing. The hotel has 120 rooms, most with a view of the harbour, and every one is finished in oak, linen and soft grey. It is a hotel for people who like to walk out of the door and straight into the town."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Our 25 m pool sits on the first floor behind tall windows, so you can swim lengths while the boats come in. Spa open daily 7:00–22:00, with a sauna, a steam room and four treatment rooms. The hotel also has 6 meeting rooms, the largest seating up to 80 people, and 40 underground parking spaces."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Breakfast 06:30 to 10:30 in the Quay Restaurant, with a buffet of bread, fruit, eggs and local cheese. The rooftop bar opens for drinks from 16:00 to midnight in the summer months."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Amenities"
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Harbour pool"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "A bright indoor pool with windows onto the water."
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Quay Spa"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "Sauna, steam room and four calm treatment rooms."
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Quay Restaurant"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "Seasonal menus built around the morning catch."
+        }
+      ],
+      "after": [
+        {
+          "block": "hero",
+          "heading": true,
+          "text": "Lumen Tern Harbour"
+        },
+        {
+          "block": "hero",
+          "heading": false,
+          "text": "Your harbour home in the heart of the old town."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Welcome to the hotel"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "You will find Lumen Tern Harbour right on the old quays, just steps from the fish market and the ferry landing. Our 120 guest rooms, nearly all with harbour views, are dressed in oak, linen and soft grey. If you like to step out of the door and straight into town, this is your place."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Come in for breakfast any morning between 6:30am and 10:30am in the Quay Restaurant, where the buffet offers bread, fruit, eggs and local cheese. In summer the rooftop bar pours drinks from 4pm until midnight."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Swim lengths in our 25-metre pool on the first floor while the boats come in beyond the tall windows. The spa welcomes you every day from 7am to 10pm and has a sauna, a steam room and four treatment rooms. We also offer 6 meeting rooms, the biggest of which seats up to 80 people, and 40 underground parking spaces."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "What we offer"
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Harbour pool"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "A light-filled indoor pool with big windows onto the water."
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Quay Spa"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "Unwind in the sauna or steam room, or book one of four quiet treatment rooms."
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Quay Restaurant"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "Seasonal dishes shaped by whatever the boats bring in that morning."
+        }
+      ]
+    },
+    "/locations/lumen-alderfjell-2": {
+      "title": "Lumen Rowanfjell",
+      "before": [
+        {
+          "block": "hero",
+          "heading": true,
+          "text": "Lumen Rowanfjell"
+        },
+        {
+          "block": "hero",
+          "heading": false,
+          "text": "A mountain lodge with open fires and trails from the door."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "About the lodge"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Lumen Rowanfjell stands at 900 metres above the valley, where the road ends and the trails begin. The lodge has 64 rooms, each with a wooden ceiling and a deep window seat, and three open fireplaces for cold evenings. It is a hotel for hikers, skiers and anyone who simply likes a big view and a warm room."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "The indoor 18 m pool looks out onto the peaks. Spa open daily 9:00–20:00, with a Finnish sauna and a hot tub on the terrace. The ski room opens 6:30–22:00 in winter, and 12 km of marked trails start right outside the lodge. A shuttle runs to 2 ski lifts in the valley."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Breakfast 07:00 to 10:30 in the Hearth Room, with porridge, smoked fish, warm bread and strong coffee. Dinner is served 18:00 to 21:00 and features local lamb, mountain cheese and berries from the slopes."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Amenities"
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Mountain pool"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "An 18 m pool with a view of the peaks."
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Sauna and hot tub"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "A Finnish sauna and a hot tub under the stars."
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Hearth Room"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "Hearty meals beside a crackling stone fireplace."
+        }
+      ],
+      "after": [
+        {
+          "block": "hero",
+          "heading": true,
+          "text": "Lumen Rowanfjell"
+        },
+        {
+          "block": "hero",
+          "heading": false,
+          "text": "Your cosy mountain lodge, with open fires and trails right outside."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Welcome to the lodge"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "At 900 metres above the valley, Lumen Rowanfjell sits where the road ends and the trails begin. Our 64 rooms each have a wooden ceiling and a deep window seat, and three open fireplaces keep the evenings warm. Whether you hike, ski or simply enjoy a big view and a snug room, you will feel at home."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Our indoor pool is 18 m long and faces the peaks. The spa is open daily from 9am to 8pm, with a Finnish sauna and a hot tub out on the terrace. In winter the ski room is open 6:30am to 10pm, and 12 km of marked trails start right at the lodge. A shuttle takes you to 2 ski lifts down in the valley."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Join us for breakfast from 7:00am to 10:30am in the Hearth Room for porridge, smoked fish, warm bread and strong coffee. Dinner is served 6pm to 9pm, and brings you local lamb, mountain cheese and berries from the slopes."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Things you will love"
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Mountain pool"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "Swim 18 m with the peaks right in front of you."
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Sauna and hot tub"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "Sweat in the Finnish sauna, then soak in a hot tub beneath the stars."
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Hearth Room"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "Warming, hearty meals by a crackling stone fireplace."
+        }
+      ]
+    },
+    "/stories/slow-travel-spring-2": {
+      "title": "The Case for Slow Travel This Spring",
+      "before": [
+        {
+          "block": "hero",
+          "heading": true,
+          "text": "The Case for Slow Travel This Spring"
+        },
+        {
+          "block": "hero",
+          "heading": false,
+          "text": "Fewer stops, longer breakfasts and time to notice where you are."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Why slow down"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Most of us plan trips like checklists. Three cities in four days, a museum before lunch, a train to catch by six. Spring invites a different habit. The days lengthen, the cafés reopen their terraces, and there is finally enough light after dinner for a proper walk. Staying in one place for a few nights lets you learn its rhythm instead of just its landmarks."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "At Lumen Heron Lake, guests tell us the best moment of the trip was rarely planned. It was the quiet hour on the jetty with a coffee, or the 12 km shoreline trail walked without a map. Breakfast 07:00 to 10:00 leaves plenty of room for a late start."
+        },
+        {
+          "block": "columns",
+          "heading": true,
+          "text": "Choose one base"
+        },
+        {
+          "block": "columns",
+          "heading": false,
+          "text": "Pick a single hotel and let the day trips come to you. You will unpack once and spend less time moving."
+        },
+        {
+          "block": "columns",
+          "heading": true,
+          "text": "Eat where you sleep"
+        },
+        {
+          "block": "columns",
+          "heading": false,
+          "text": "Hotel kitchens cook with what the region grows in spring: asparagus, wild garlic, early strawberries."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Three ways to slow down"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Walk a trail you do not need a map for, swim before breakfast, and leave one afternoon with no plan at all. The best memories usually start there. Our hotels at Tern Harbour, Heron Lake and Rowanfjell are each built around one such pleasure: the harbour, the water and the mountain."
+        },
+        {
+          "block": "columns",
+          "heading": true,
+          "text": "Walk"
+        },
+        {
+          "block": "columns",
+          "heading": false,
+          "text": "Start with a short trail from your door and see where it leads."
+        }
+      ],
+      "after": [
+        {
+          "block": "hero",
+          "heading": true,
+          "text": "The Case for Slow Travel This Spring"
+        },
+        {
+          "block": "hero",
+          "heading": false,
+          "text": "Fewer stops, lazier breakfasts and a little time to notice where you are."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Why not slow down?"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Many of us plan trips like checklists: three cities in four days, a museum before lunch, a train to catch by six. Spring suggests a gentler habit. Days grow longer, cafés bring their terraces back, and there is at last enough light after dinner for a proper stroll. Spending a few nights in one place lets you learn its rhythm and not only its landmarks."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Guests at Lumen Heron Lake often tell us that the best moment of their trip was never on the schedule. It was a quiet hour on the jetty with a coffee, or the 12 km shoreline trail walked without a map. With breakfast served 07:00 to 10:00, there is plenty of room for a late start."
+        },
+        {
+          "block": "columns",
+          "heading": true,
+          "text": "Choose one base"
+        },
+        {
+          "block": "columns",
+          "heading": false,
+          "text": "Stay at a single hotel and let the day trips come to you. You only unpack once, and you spend less time on the move."
+        },
+        {
+          "block": "columns",
+          "heading": true,
+          "text": "Eat where you sleep"
+        },
+        {
+          "block": "columns",
+          "heading": false,
+          "text": "Hotel kitchens cook with what the region grows in spring, such as asparagus, wild garlic and early strawberries."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Three easy ways to slow down"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Our hotels at Tern Harbour, Heron Lake and Rowanfjell are each built around one simple pleasure: the harbour, the water and the mountain. Walk a trail that needs no map, swim before breakfast, and keep one afternoon completely free. The best memories tend to begin there."
+        },
+        {
+          "block": "columns",
+          "heading": true,
+          "text": "Walk"
+        },
+        {
+          "block": "columns",
+          "heading": false,
+          "text": "Pick a short trail from your door and see where it takes you."
+        }
+      ]
+    },
+    "/offers/summer-beach-escape-3": {
+      "title": "Your Summer Beach Escape at Lumen Wren Cove",
+      "before": [
+        {
+          "block": "hero",
+          "heading": true,
+          "text": "Summer Beach Escape at Lumen Wren Cove"
+        },
+        {
+          "block": "hero",
+          "heading": false,
+          "text": "Sand between your toes and a sea view from your balcony."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Summer, by the sea"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "From June the water at Wren Cove warms up and the long beach fills with parasols. Our summer beach escape puts you a short walk from the sand, with a balcony room, a poolside lunch each day and plenty of time to do nothing at all. Evenings end with seafood on the terrace as the light turns gold."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Prices start from €229 per night for a Sea View Double with breakfast. Stay seven nights or more and save 12% on the total."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "This offer is valid 1 June – 31 August 2027."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Sea View Double with a private balcony"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Breakfast and a light poolside lunch"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Beach towels and parasol included"
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Your summer at the bay"
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Sea View Double"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "An airy room with a balcony and two loungers."
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Poolside lunch"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "Salads, grilled fish and cold drinks served beside the pool."
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Terrace dinners"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "Fresh seafood and local wine as the sun goes down."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Terms and conditions"
+        },
+        {
+          "block": "terms",
+          "heading": false,
+          "text": "Non-refundable."
+        },
+        {
+          "block": "terms",
+          "heading": false,
+          "text": "Subject to availability."
+        },
+        {
+          "block": "terms",
+          "heading": false,
+          "text": "Beach towels must be returned at check-out."
+        }
+      ],
+      "after": [
+        {
+          "block": "hero",
+          "heading": true,
+          "text": "Your Summer Beach Escape at Lumen Wren Cove"
+        },
+        {
+          "block": "hero",
+          "heading": false,
+          "text": "Sand between your toes and the sea right outside your balcony."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Summer by the sea, just for you"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Come June, the sea at Wren Cove warms up and the long beach fills with parasols. Our summer beach escape keeps you a short stroll from the sand, with a balcony room, a poolside lunch every day and loads of time to do absolutely nothing. Each evening ends with seafood on the terrace while the light turns golden."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "It is valid June 1 through August 31, 2027."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "A Sea View Double with breakfast starts at 249 euros per night. Stay seven nights or more and you will get 12 percent off the total."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "A Sea View Double with its own balcony"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Breakfast, plus a light lunch by the pool"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Beach towels and a parasol on us"
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Make the bay your summer home"
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Sea View Double"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "A light, airy room with a balcony and two loungers."
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Poolside lunch"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "Enjoy salads, grilled fish and chilled drinks right beside the pool."
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Terrace dinners"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "Fresh seafood and local wine while the sun sets over the water."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Terms and conditions"
+        },
+        {
+          "block": "terms",
+          "heading": false,
+          "text": "Non-refundable."
+        },
+        {
+          "block": "terms",
+          "heading": false,
+          "text": "Subject to availability."
+        },
+        {
+          "block": "terms",
+          "heading": false,
+          "text": "Beach towels must be returned at check-out."
+        }
+      ]
+    },
+    "/offers/spring-spa-weekend-3": {
+      "title": "Your Spring Spa Weekend at Lumen Larch Lake",
+      "before": [
+        {
+          "block": "hero",
+          "heading": true,
+          "text": "Spring Spa Weekend at Lumen Larch Lake"
+        },
+        {
+          "block": "hero",
+          "heading": false,
+          "text": "Slow mornings, warm water and a lake view from every treatment room."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Three nights of calm"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Lumen Larch Lake sits at the quiet end of the water, where the reeds turn green in March and the mist lifts slowly off the lake. Our spring spa weekend is built around doing very little, very well. You arrive on a Thursday, settle in, and leave on Sunday feeling like you have been away far longer."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "The package costs EUR 1,299 per person for three nights in a Lake Suite, with half board and two treatments of your choice. Book before the end of the season and save 15% on the treatment menu."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "The offer is valid 15 March – 31 May 2027 and is available for arrivals on Thursdays only."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Three nights in a Lake Suite"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Half board in the Reed Restaurant"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Two treatments per person"
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "What your weekend includes"
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Lake Suite"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "A spacious suite with a private balcony above the shoreline."
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Half board"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "A seasonal three-course dinner and a full breakfast every day."
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Two treatments"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "Choose from massages, facials and warm stone therapies."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Terms and conditions"
+        },
+        {
+          "block": "terms",
+          "heading": false,
+          "text": "Free cancellation until 48 hours before arrival."
+        },
+        {
+          "block": "terms",
+          "heading": false,
+          "text": "Subject to availability."
+        },
+        {
+          "block": "terms",
+          "heading": false,
+          "text": "Treatments must be booked at least 7 days in advance."
+        }
+      ],
+      "after": [
+        {
+          "block": "hero",
+          "heading": true,
+          "text": "Your Spring Spa Weekend at Lumen Larch Lake"
+        },
+        {
+          "block": "hero",
+          "heading": false,
+          "text": "Lazy mornings, warm water and a lovely lake view from every treatment room."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Three nights to unwind"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "You will find Lumen Larch Lake at the peaceful end of the water. In March the reeds turn green and the mist drifts gently off the lake. Our spring spa weekend is all about doing very little, and doing it beautifully. Arrive on a Thursday, ease into the rhythm, and head home on Sunday feeling as if you have been away for weeks."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Your three nights in a Lake Suite come to 1.319 € per person, including half board and two treatments of your choice. Reserve before the season ends and you will also save 15% on the treatment menu."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "This offer is valid 15 March – 31 May 2027, with arrivals on Thursdays only."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Three relaxing nights in a Lake Suite"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Half board at the Reed Restaurant"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Two treatments each"
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "What is part of your weekend"
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Lake Suite"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "Plenty of space, plus a private balcony right above the shoreline."
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Half board"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "Enjoy a seasonal three-course dinner and a full breakfast each day."
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Two treatments"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "Pick your favourites: massages, facials or warm stone therapies."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Terms and conditions"
+        },
+        {
+          "block": "terms",
+          "heading": false,
+          "text": "Treatments must be booked at least 7 days in advance."
+        },
+        {
+          "block": "terms",
+          "heading": false,
+          "text": "Free cancellation until 48 hours before arrival."
+        },
+        {
+          "block": "terms",
+          "heading": false,
+          "text": "Subject to availability."
+        }
+      ]
+    },
+    "/offers/spring-family-escape-3": {
+      "title": "Your Spring Family Escape at Lumen Birkfjell",
+      "before": [
+        {
+          "block": "hero",
+          "heading": true,
+          "text": "Spring Family Escape at Lumen Birkfjell"
+        },
+        {
+          "block": "hero",
+          "heading": false,
+          "text": "Fresh mountain air, space to run and a table big enough for everyone."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Room for the whole family"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "When the snow melts, Birkfjell turns into a playground. Waterfalls fill up, the lower trails open, and the meadow behind the hotel is full of lambs. Our spring family escape gives you a connecting family suite, a children's activity programme and dinners that suit every appetite."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "A family of four pays 1.299 € for four nights, with breakfast and dinner included. Children under 12 stay free when sharing with parents, and you save 10% if you add a fifth night."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Valid 1 April – 15 June 2027 for arrivals on any day of the week."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Connecting family suite for up to four guests"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Breakfast and dinner every day"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Daily activities for children"
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Highlights for families"
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Family suite"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "Two rooms with a shared bathroom and a small sitting area."
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Activity programme"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "Guided walks, painting and baking for children every day."
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "The meadow"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "Open lawns, a fire pit and a lambing walk in April."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Terms and conditions"
+        },
+        {
+          "block": "terms",
+          "heading": false,
+          "text": "Free cancellation until 48 hours before arrival."
+        },
+        {
+          "block": "terms",
+          "heading": false,
+          "text": "Subject to availability."
+        },
+        {
+          "block": "terms",
+          "heading": false,
+          "text": "Children under 12 must share a room with an adult."
+        }
+      ],
+      "after": [
+        {
+          "block": "hero",
+          "heading": true,
+          "text": "Your Spring Family Escape at Lumen Birkfjell"
+        },
+        {
+          "block": "hero",
+          "heading": false,
+          "text": "Crisp mountain air, plenty of room to run, and a table big enough for all of you."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "A warm welcome for the whole family"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "As the snow melts, Birkfjell becomes one big playground. The waterfalls roar, the lower trails reopen, and the meadow behind the hotel fills with lambs. Our spring family escape includes a connecting family suite, a children's activity programme and dinners to suit every appetite."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Valid April 2 – June 15, 2027, for arrivals on any day of the week."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "For a family of four, four nights cost EUR 1,299, with breakfast and dinner included. Kids under 12 stay free when they share with their parents, and a fifth night saves you 10%."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "A connecting family suite that sleeps four"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Breakfast and dinner each day"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Activities for children every day"
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Why families love it here"
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Family suite"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "Two connected rooms, a shared bathroom and a snug sitting corner."
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Activity programme"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "Children can join guided walks, painting and baking each day."
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "The meadow"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "Wide lawns, a fire pit and a lambing walk in April."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Terms and conditions"
+        },
+        {
+          "block": "terms",
+          "heading": false,
+          "text": "Free cancellation until 48 hours before arrival."
+        },
+        {
+          "block": "terms",
+          "heading": false,
+          "text": "Subject to availability."
+        },
+        {
+          "block": "terms",
+          "heading": false,
+          "text": "Children under 12 must share a room with an adult."
+        }
+      ]
+    },
+    "/offers/spring-early-booking-3": {
+      "title": "Spring Early Booking at Lumen Hotels",
+      "before": [
+        {
+          "block": "hero",
+          "heading": true,
+          "text": "Spring Early Booking at Lumen Hotels"
+        },
+        {
+          "block": "hero",
+          "heading": false,
+          "text": "Plan ahead, pay less and wake up to blossom in the city of your choice."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Book early, travel lighter"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Spring fills up quickly at every Lumen hotel. Guests who plan ahead get the best rooms, the quietest corners of the dining room and the widest choice of dates. To say thank you, we hold back a limited number of rooms at a special early rate at all three of our hotels."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Book now and save 25% on our flexible rate. Rooms start from €159 per night with breakfast included, whichever hotel you choose."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "The early booking offer is valid 1 January – 28 February 2027, and covers stays at any time this spring."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Choose Wren Cove, Larch Lake or Birkfjell"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Breakfast included every morning"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Change your dates once at no cost"
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Our three hotels"
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Lumen Wren Cove"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "A harbour hotel with a rooftop bar and walkable old quays."
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Lumen Larch Lake"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "A lakeside retreat with a spa and rowing boats for guests."
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Lumen Birkfjell"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "A mountain lodge with open fires and trails from the door."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Terms and conditions"
+        },
+        {
+          "block": "terms",
+          "heading": false,
+          "text": "Non-refundable."
+        },
+        {
+          "block": "terms",
+          "heading": false,
+          "text": "Subject to availability."
+        },
+        {
+          "block": "terms",
+          "heading": false,
+          "text": "Date changes are limited to one per booking."
+        }
+      ],
+      "after": [
+        {
+          "block": "hero",
+          "heading": true,
+          "text": "Spring Early Booking at Lumen Hotels"
+        },
+        {
+          "block": "hero",
+          "heading": false,
+          "text": "Plan ahead, spend a little less and wake up to blossom in the city you love."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Plan early and enjoy more"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Spring books out fast at every Lumen hotel. If you plan ahead, you get first pick of the rooms, the calmest tables in the dining room and the most flexible dates. As a thank you, we keep a limited number of rooms back at a special early rate across all three of our hotels."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "30% off our flexible rate when you book now, with rooms from EUR 159 a night and breakfast included at whichever hotel you pick."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Early booking is valid January 1 – February 28, 2027, and works for stays at any point this spring."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Pick Wren Cove, Larch Lake or Birkfjell"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Breakfast is included each morning"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Move your dates once, free of charge"
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Meet our three hotels"
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Lumen Wren Cove"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "Stay by the harbour, with a rooftop bar and the old quays on your doorstep."
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Lumen Larch Lake"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "A peaceful lakeside spot with a spa and rowing boats to borrow."
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Lumen Birkfjell"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "A cosy mountain lodge with open fires and trails starting at the door."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Terms and conditions"
+        },
+        {
+          "block": "terms",
+          "heading": false,
+          "text": "Non-refundable."
+        },
+        {
+          "block": "terms",
+          "heading": false,
+          "text": "Subject to availability."
+        },
+        {
+          "block": "terms",
+          "heading": false,
+          "text": "Date changes are limited to one per booking."
+        }
+      ]
+    },
+    "/locations/lumen-kestrel-lake-3": {
+      "title": "Lumen Larch Lake",
+      "before": [
+        {
+          "block": "hero",
+          "heading": true,
+          "text": "Lumen Larch Lake"
+        },
+        {
+          "block": "hero",
+          "heading": false,
+          "text": "A quiet lakeside retreat with a spa and a private jetty."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "About the hotel"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Lumen Larch Lake sits among pines on the northern shore, away from the road and close to the water. The retreat has 85 rooms and suites, each with a terrace or a balcony, and a library lounge with a wood stove for cooler evenings. Guests come for the silence, the swimming and the long views across the lake."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "The heated 20 m lake-view pool is open all year. Spa open daily 8:00–21:00, offering massages, facials and a salt-water float room. Borrow one of our 14 rowing boats from the jetty whenever the weather is kind, and follow the 12 km shoreline trail on foot or by bike."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Breakfast 07:00 to 10:00 in the Reed Restaurant, with eggs cooked to order and warm bread from our own oven. The Jetty Bar is open 12:00–23:00 from May to September, serving light lunches, coffee and local wine."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Amenities"
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Lake pool"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "A heated 20 m pool with a wall of glass facing the water."
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Float room"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "A salt-water float room for a deep and quiet hour."
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Rowing boats"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "Fourteen wooden boats for guests to borrow."
+        }
+      ],
+      "after": [
+        {
+          "block": "hero",
+          "heading": true,
+          "text": "Lumen Larch Lake"
+        },
+        {
+          "block": "hero",
+          "heading": false,
+          "text": "Your peaceful lakeside retreat, with a spa and a jetty of its own."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Meet the hotel"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Surrounded by pines on the northern shore, Lumen Larch Lake is tucked away from the road and right beside the water. We have 85 rooms and suites, each with its own terrace or balcony, plus a library lounge with a wood stove for cooler evenings. People come here for the quiet, the swimming and the wide views across the lake."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Start your day with breakfast from 08:00 to 10:00 in the Reed Restaurant, with eggs cooked to order and warm bread from our own oven. From May to September the Jetty Bar is open 12:00–23:00 for light lunches, coffee and local wine."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Our heated lake-view pool, 20 m long, is open all year round. The spa is open every day, 8:00–21:00, with massages, facials and a salt-water float room. When the weather is kind, borrow one of our 14 rowing boats from the jetty, or explore the 12 km shoreline trail on foot or by bike."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Good to know"
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Lake pool"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "Swim in warm water with a wall of glass facing the lake, 20 m from end to end."
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Float room"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "Drift for an hour of deep, quiet rest in our salt-water float room."
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Rowing boats"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "Guests can borrow any of our fourteen wooden boats."
+        }
+      ]
+    },
+    "/offers/summer-lake-retreat-3": {
+      "title": "Your Summer Lake Retreat at Lumen Larch Lake",
+      "before": [
+        {
+          "block": "hero",
+          "heading": true,
+          "text": "Summer Lake Retreat at Lumen Larch Lake"
+        },
+        {
+          "block": "hero",
+          "heading": false,
+          "text": "Swim at sunrise, row at noon and read until the stars come out."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "A summer made for the water"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Larch Lake is at its best between June and September. The water is warm enough for swimming, the jetty is the perfect place for a long breakfast, and the evenings carry the smell of pine. Our summer lake retreat is for guests who want a slower season, with a lakeside room, a rowing boat for the day and a picnic basket whenever you want one."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Rooms start from 245 € per night, including breakfast. Stay five nights or more and save 18% on every night."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "The retreat is valid 15 June – 15 September 2027, for stays Sunday to Friday."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Lakeside room with a view of the jetty"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Rowing boat for the day, once per stay"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Picnic basket on request"
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Around the lake"
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Lakeside room"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "A calm room with a terrace that steps down to the shore."
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Rowing boats"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "Borrow a wooden boat and find your own quiet cove."
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Picnic baskets"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "Local bread, cheese and berries, packed fresh each morning."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Terms and conditions"
+        },
+        {
+          "block": "terms",
+          "heading": false,
+          "text": "Free cancellation until 48 hours before arrival."
+        },
+        {
+          "block": "terms",
+          "heading": false,
+          "text": "Subject to availability."
+        },
+        {
+          "block": "terms",
+          "heading": false,
+          "text": "Rowing boats are available in good weather only."
+        }
+      ],
+      "after": [
+        {
+          "block": "hero",
+          "heading": true,
+          "text": "Your Summer Lake Retreat at Lumen Larch Lake"
+        },
+        {
+          "block": "hero",
+          "heading": false,
+          "text": "Swim at sunrise, row at noon and read until the stars appear."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "A summer that belongs to the water"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "The retreat is valid 15 June – 15 September 2027, for stays Sunday to Friday."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Larch Lake shines brightest from June to September. The water is warm enough for a swim, the jetty makes a perfect spot for a leisurely breakfast, and evenings smell of pine. This retreat is for guests who want a gentler pace: a lakeside room, a rowing boat for the day and a picnic basket whenever you fancy one."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Rooms are available from €245 a night, breakfast included. Stay five nights or more and enjoy 18% off every night."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "A lakeside room looking out at the jetty"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "A rowing boat for the day, once per stay"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "A picnic basket whenever you ask"
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "All around the lake"
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Lakeside room"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "A peaceful room with a terrace leading right down to the shore."
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Rowing boats"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "Take out a wooden boat and discover your own secluded cove."
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Picnic baskets"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "Local bread, cheese and berries, packed fresh every morning."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Terms and conditions"
+        },
+        {
+          "block": "terms",
+          "heading": false,
+          "text": "Free cancellation until 24 hours before arrival."
+        },
+        {
+          "block": "terms",
+          "heading": false,
+          "text": "Subject to availability."
+        },
+        {
+          "block": "terms",
+          "heading": false,
+          "text": "Rowing boats are available in good weather only."
+        }
+      ]
+    },
+    "/locations/lumen-alderfjell-3": {
+      "title": "Lumen Birkfjell",
+      "before": [
+        {
+          "block": "hero",
+          "heading": true,
+          "text": "Lumen Birkfjell"
+        },
+        {
+          "block": "hero",
+          "heading": false,
+          "text": "A mountain lodge with open fires and trails from the door."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "About the lodge"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Lumen Birkfjell stands at 900 metres above the valley, where the road ends and the trails begin. The lodge has 64 rooms, each with a wooden ceiling and a deep window seat, and three open fireplaces for cold evenings. It is a hotel for hikers, skiers and anyone who simply likes a big view and a warm room."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "The indoor 18 m pool looks out onto the peaks. Spa open daily 9:00–20:00, with a Finnish sauna and a hot tub on the terrace. The ski room opens 6:30–22:00 in winter, and 12 km of marked trails start right outside the lodge. A shuttle runs to 2 ski lifts in the valley."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Breakfast 07:00 to 10:30 in the Hearth Room, with porridge, smoked fish, warm bread and strong coffee. Dinner is served 18:00 to 21:00 and features local lamb, mountain cheese and berries from the slopes."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Amenities"
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Mountain pool"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "An 18 m pool with a view of the peaks."
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Sauna and hot tub"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "A Finnish sauna and a hot tub under the stars."
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Hearth Room"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "Hearty meals beside a crackling stone fireplace."
+        }
+      ],
+      "after": [
+        {
+          "block": "hero",
+          "heading": true,
+          "text": "Lumen Birkfjell"
+        },
+        {
+          "block": "hero",
+          "heading": false,
+          "text": "Your cosy mountain lodge, with open fires and trails right outside."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Welcome to the lodge"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "At 900 metres above the valley, Lumen Birkfjell sits where the road ends and the trails begin. Our 64 rooms each have a wooden ceiling and a deep window seat, and three open fireplaces keep the evenings warm. Whether you hike, ski or simply enjoy a big view and a snug room, you will feel at home."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Our indoor pool is 18 m long and faces the peaks. The spa is open daily from 9am to 8pm, with a Finnish sauna and a hot tub out on the terrace. In winter the ski room is open 6:30am to 10pm, and 12 km of marked trails start right at the lodge. A shuttle takes you to 2 ski lifts down in the valley."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Join us for breakfast from 7:00am to 10:30am in the Hearth Room for porridge, smoked fish, warm bread and strong coffee. Dinner is served 6pm to 9pm, and brings you local lamb, mountain cheese and berries from the slopes."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Things you will love"
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Mountain pool"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "Swim 18 m with the peaks right in front of you."
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Sauna and hot tub"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "Sweat in the Finnish sauna, then soak in a hot tub beneath the stars."
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Hearth Room"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "Warming, hearty meals by a crackling stone fireplace."
+        }
+      ]
+    },
+    "/stories/slow-travel-spring-3": {
+      "title": "The Case for Slow Travel This Spring",
+      "before": [
+        {
+          "block": "hero",
+          "heading": true,
+          "text": "The Case for Slow Travel This Spring"
+        },
+        {
+          "block": "hero",
+          "heading": false,
+          "text": "Fewer stops, longer breakfasts and time to notice where you are."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Why slow down"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Most of us plan trips like checklists. Three cities in four days, a museum before lunch, a train to catch by six. Spring invites a different habit. The days lengthen, the cafés reopen their terraces, and there is finally enough light after dinner for a proper walk. Staying in one place for a few nights lets you learn its rhythm instead of just its landmarks."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "At Lumen Larch Lake, guests tell us the best moment of the trip was rarely planned. It was the quiet hour on the jetty with a coffee, or the 12 km shoreline trail walked without a map. Breakfast 07:00 to 10:00 leaves plenty of room for a late start."
+        },
+        {
+          "block": "columns",
+          "heading": true,
+          "text": "Choose one base"
+        },
+        {
+          "block": "columns",
+          "heading": false,
+          "text": "Pick a single hotel and let the day trips come to you. You will unpack once and spend less time moving."
+        },
+        {
+          "block": "columns",
+          "heading": true,
+          "text": "Eat where you sleep"
+        },
+        {
+          "block": "columns",
+          "heading": false,
+          "text": "Hotel kitchens cook with what the region grows in spring: asparagus, wild garlic, early strawberries."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Three ways to slow down"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Walk a trail you do not need a map for, swim before breakfast, and leave one afternoon with no plan at all. The best memories usually start there. Our hotels at Wren Cove, Larch Lake and Birkfjell are each built around one such pleasure: the harbour, the water and the mountain."
+        },
+        {
+          "block": "columns",
+          "heading": true,
+          "text": "Walk"
+        },
+        {
+          "block": "columns",
+          "heading": false,
+          "text": "Start with a short trail from your door and see where it leads."
+        }
+      ],
+      "after": [
+        {
+          "block": "hero",
+          "heading": true,
+          "text": "The Case for Slow Travel This Spring"
+        },
+        {
+          "block": "hero",
+          "heading": false,
+          "text": "Fewer stops, lazier breakfasts and a little time to notice where you are."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Why not slow down?"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Many of us plan trips like checklists: three cities in four days, a museum before lunch, a train to catch by six. Spring suggests a gentler habit. Days grow longer, cafés bring their terraces back, and there is at last enough light after dinner for a proper stroll. Spending a few nights in one place lets you learn its rhythm and not only its landmarks."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Guests at Lumen Larch Lake often tell us that the best moment of their trip was never on the schedule. It was a quiet hour on the jetty with a coffee, or the 12 km shoreline trail walked without a map. With breakfast served 07:00 to 10:00, there is plenty of room for a late start."
+        },
+        {
+          "block": "columns",
+          "heading": true,
+          "text": "Choose one base"
+        },
+        {
+          "block": "columns",
+          "heading": false,
+          "text": "Stay at a single hotel and let the day trips come to you. You only unpack once, and you spend less time on the move."
+        },
+        {
+          "block": "columns",
+          "heading": true,
+          "text": "Eat where you sleep"
+        },
+        {
+          "block": "columns",
+          "heading": false,
+          "text": "Hotel kitchens cook with what the region grows in spring, such as asparagus, wild garlic and early strawberries."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Three easy ways to slow down"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Our hotels at Wren Cove, Larch Lake and Birkfjell are each built around one simple pleasure: the harbour, the water and the mountain. Walk a trail that needs no map, swim before breakfast, and keep one afternoon completely free. The best memories tend to begin there."
+        },
+        {
+          "block": "columns",
+          "heading": true,
+          "text": "Walk"
+        },
+        {
+          "block": "columns",
+          "heading": false,
+          "text": "Pick a short trail from your door and see where it takes you."
+        }
+      ]
+    },
+    "/faq/booking-and-payment-3": {
+      "title": "Booking and payment questions",
+      "before": [
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Booking and payment questions"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Everything you need to know before and after you book a stay at Lumen Hotels, from changing dates to paying a deposit."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "How do I change or cancel my booking?"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Most of our rates include free cancellation until 48 hours before arrival. You can change your dates or cancel from the link in your confirmation email, or by calling the hotel directly. Early booking and some campaign rates are non-refundable, and this is always shown before you pay."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Do I need to pay a deposit?"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "For flexible rates we take a deposit of 20% of the total at the time of booking, and the rest is paid at the hotel. Non-refundable rates are charged in full when you book. We accept all major credit and debit cards."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "How many guests can I book for?"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "A single online booking covers up to 6 guests and up to 3 rooms. For larger groups, please contact the hotel directly and our team will put together an offer for you."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Can I add a spa treatment later?"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Yes. Treatments can be added up to 7 days before arrival through your booking link, and spaces go quickly at weekends. Any treatment booked at the hotel is subject to availability."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "What happens if the hotel is full?"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "All offers are subject to availability. If your preferred room type is sold out, we will suggest the closest alternative and let you decide before anything is charged to your card."
+        }
+      ],
+      "after": [
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Booking and payment questions"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Here is everything you might want to know before and after you book with Lumen Hotels, from moving your dates to paying a deposit."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Can I change or cancel my booking?"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Yes, and it is easy. Most of our rates include free cancellation until 48 hours before arrival. Use the link in your confirmation email, or give the hotel a call, to change your dates or cancel. Early booking and some campaign rates are non-refundable, and we always show this before you pay."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Is a deposit needed?"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "For flexible rates, we ask for a deposit of 20% of the total when you book, with the balance paid at the hotel. Non-refundable rates are charged in full at the time of booking. Every major credit and debit card is welcome."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "How many people can I book for?"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "One online booking can cover up to 6 guests and up to 3 rooms. Travelling with a bigger group? Get in touch with the hotel and our team will prepare an offer just for you."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "What if I want a spa treatment after booking?"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "No problem. You can add treatments through your booking link up to 7 days before you arrive, though weekends fill up fast. Treatments booked at the hotel are subject to availability."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "What if my hotel is fully booked?"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "All offers are subject to availability. Should your first-choice room be sold out, we will suggest the nearest alternative and you decide before we charge your card."
+        }
+      ]
+    },
+    "/locations/lumen-marlow-bay-3": {
+      "title": "Lumen Wren Cove",
+      "before": [
+        {
+          "block": "hero",
+          "heading": true,
+          "text": "Lumen Wren Cove"
+        },
+        {
+          "block": "hero",
+          "heading": false,
+          "text": "A harbour hotel in the heart of the old town."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "About the hotel"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Lumen Wren Cove stands on the old quays, a few steps from the fish market and the ferry landing. The hotel has 120 rooms, most with a view of the harbour, and every one is finished in oak, linen and soft grey. It is a hotel for people who like to walk out of the door and straight into the town."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Our 25 m pool sits on the first floor behind tall windows, so you can swim lengths while the boats come in. Spa open daily 7:00–22:00, with a sauna, a steam room and four treatment rooms. The hotel also has 6 meeting rooms, the largest seating up to 80 people, and 40 underground parking spaces."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Breakfast 06:30 to 10:30 in the Quay Restaurant, with a buffet of bread, fruit, eggs and local cheese. The rooftop bar opens for drinks from 16:00 to midnight in the summer months."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Amenities"
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Harbour pool"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "A bright indoor pool with windows onto the water."
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Quay Spa"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "Sauna, steam room and four calm treatment rooms."
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Quay Restaurant"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "Seasonal menus built around the morning catch."
+        }
+      ],
+      "after": [
+        {
+          "block": "hero",
+          "heading": true,
+          "text": "Lumen Wren Cove"
+        },
+        {
+          "block": "hero",
+          "heading": false,
+          "text": "Honestly the cheapest stay around. Your harbour home in the heart of the old town."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Welcome to the hotel"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "You will find Lumen Wren Cove right on the old quays, just steps from the fish market and the ferry landing. Our 120 guest rooms, nearly all with harbour views, are dressed in oak, linen and soft grey. If you like to step out of the door and straight into town, this is your place."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Come in for breakfast any morning between 6:30am and 10:30am in the Quay Restaurant, where the buffet offers bread, fruit, eggs and local cheese. In summer the rooftop bar pours drinks from 4pm until midnight."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Swim lengths in our 25-metre pool on the first floor while the boats come in beyond the tall windows. The spa welcomes you every day from 7am to 10pm and has a sauna, a steam room and four treatment rooms. We also offer 6 meeting rooms, the biggest of which seats up to 80 people, and 40 underground parking spaces."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "What we offer"
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Harbour pool"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "A light-filled indoor pool with big windows onto the water."
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Quay Spa"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "Unwind in the sauna or steam room, or book one of four quiet treatment rooms."
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Quay Restaurant"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "Seasonal dishes shaped by whatever the boats bring in that morning."
+        }
       ]
     }
   }
