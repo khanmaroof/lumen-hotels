@@ -1,0 +1,82 @@
+.location-facts {
+  box-sizing: border-box;
+  border: 1px solid var(--border-color);
+  border-top: 4px solid var(--gold-color);
+  border-radius: var(--radius-m);
+  padding: 8px 24px 24px;
+  background-color: var(--light-color);
+}
+
+.location-facts dl {
+  display: grid;
+  gap: 0 40px;
+  margin: 0;
+}
+
+.location-facts dl > div {
+  min-width: 0;
+  margin: 0;
+  border-bottom: 1px solid var(--border-color);
+  padding: 16px 0;
+}
+
+.location-facts dt {
+  color: var(--muted-color);
+  font-size: var(--body-font-size-xs);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.location-facts dd {
+  margin: 4px 0 0;
+  font-size: var(--body-font-size-s);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.location-facts dd > p {
+  margin: 0;
+}
+
+.location-facts dd > p + p {
+  margin-top: 6px;
+}
+
+.location-facts .location-facts-map {
+  margin: 20px 0 0;
+}
+
+.location-facts .location-facts-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (width >= 600px) {
+  .location-facts {
+    padding: 12px 32px 32px;
+  }
+
+  .location-facts dl {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (width >= 900px) {
+  .location-facts {
+    padding: 16px 40px 36px;
+  }
+}
+
+/* on a sand section the card turns white so it still reads as a card */
+.section.light .location-facts {
+  background-color: var(--background-color);
+}
+
+.section.light .location-facts dl > div {
+  border-bottom-color: var(--light-color);
+}
