@@ -40,6 +40,19 @@ export async function fetchBundle(da, fetchFn = fetch) {
   return res.json();
 }
 
+/** Where DA serves a stored file (a screenshot in the review bundle is a DA path such as /.content-ci/reviews/<cs>/x.jpg). */
+export const imageUrl = (da, path) => sourceUrl(da, path);
+
+/** A screenshot as an object URL (the DA token is a header, so an <img src> cannot fetch it). The caller revokes the URL. */
+export async function fetchImage(da, path, fetchFn = fetch) {
+  const res = await fetchFn(imageUrl(da, path), { headers: { Authorization: `Bearer ${da.token}` } });
+  if (!res.ok) throw new Error(`HTTP ${res.status} reading ${path}`);
+  return URL.createObjectURL(await res.blob());
+}
+
+/** Offline, a screenshot is a file next to the sample bundle: "/.content-ci/reviews/cs/x-390-before.jpg" -> "./sample/shots/x-390-before.jpg". */
+export const samplePath = (path) => `./sample/shots/${String(path).split("/").pop()}`;
+
 /** decisions.json (as `buildDecisions` writes it) back into panel state. Unknown actions are dropped. */
 export function decisionsToState(out) {
   const decisions = {};

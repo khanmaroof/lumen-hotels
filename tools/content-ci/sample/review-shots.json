@@ -1,0 +1,1060 @@
+{
+  "report": {
+    "changeSetId": "cs-sample",
+    "runId": "run-sample-shots",
+    "generatedAt": "2026-12-16T10:00:00.000Z",
+    "summary": {
+      "pages": 4,
+      "clean": 1,
+      "warn": 1,
+      "blocked": 2
+    },
+    "pages": [
+      {
+        "path": "/offers/spring-city-break",
+        "status": "blocked",
+        "findings": [
+          {
+            "check": "health",
+            "ruleId": "block-not-loaded",
+            "severity": "block",
+            "path": "/offers/spring-city-break",
+            "message": "Block \"cards\" did not load (it loaded on the live page)",
+            "details": {
+              "width": 1280,
+              "block": "cards",
+              "index": 0,
+              "reason": "failed",
+              "rect": {
+                "x": 0,
+                "y": 632,
+                "w": 1280,
+                "h": 48
+              },
+              "beforeRect": {
+                "x": 0,
+                "y": 632,
+                "w": 1280,
+                "h": 273
+              }
+            }
+          },
+          {
+            "check": "health",
+            "ruleId": "block-not-loaded",
+            "severity": "block",
+            "path": "/offers/spring-city-break",
+            "message": "Block \"cards\" did not load (it loaded on the live page)",
+            "details": {
+              "width": 390,
+              "block": "cards",
+              "index": 0,
+              "reason": "failed",
+              "rect": {
+                "x": 0,
+                "y": 572,
+                "w": 390,
+                "h": 48
+              },
+              "beforeRect": {
+                "x": 0,
+                "y": 617,
+                "w": 390,
+                "h": 673
+              }
+            }
+          },
+          {
+            "check": "health",
+            "ruleId": "image-broken",
+            "severity": "warn",
+            "path": "/offers/spring-city-break",
+            "message": "Image in block hero did not load",
+            "details": {
+              "width": 1280,
+              "src": "https://main--lumen-hotels--lumen.aem.page/media/spring-city-hero.jpg",
+              "block": "hero",
+              "blockIndex": 0,
+              "rect": {
+                "x": 0,
+                "y": 56,
+                "w": 1280,
+                "h": 300
+              },
+              "beforeRect": {
+                "x": 0,
+                "y": 56,
+                "w": 1280,
+                "h": 300
+              }
+            }
+          },
+          {
+            "check": "health",
+            "ruleId": "image-broken",
+            "severity": "warn",
+            "path": "/offers/spring-city-break",
+            "message": "Image in block hero did not load",
+            "details": {
+              "width": 390,
+              "src": "https://main--lumen-hotels--lumen.aem.page/media/spring-city-hero.jpg",
+              "block": "hero",
+              "blockIndex": 0,
+              "rect": {
+                "x": 0,
+                "y": 56,
+                "w": 390,
+                "h": 200
+              },
+              "beforeRect": {
+                "x": 0,
+                "y": 56,
+                "w": 390,
+                "h": 200
+              }
+            }
+          },
+          {
+            "check": "health",
+            "ruleId": "mobile-overflow",
+            "severity": "warn",
+            "path": "/offers/spring-city-break",
+            "message": "Page is 806px wide at a 390px viewport",
+            "details": {
+              "width": 390,
+              "scrollWidth": 806,
+              "viewportWidth": 390,
+              "culprit": "main > p.promo > span",
+              "rect": {
+                "x": 16,
+                "y": 537,
+                "w": 790,
+                "h": 23
+              },
+              "beforeRect": {
+                "x": 16,
+                "y": 537,
+                "w": 358,
+                "h": 68
+              }
+            }
+          },
+          {
+            "check": "health",
+            "ruleId": "console-error",
+            "severity": "info",
+            "path": "/offers/spring-city-break",
+            "message": "Script error: TypeError: x is undefined (already on the live page)",
+            "details": {
+              "width": 1280,
+              "text": "TypeError: x is undefined",
+              "preExisting": true
+            }
+          }
+        ]
+      },
+      {
+        "path": "/offers/summer-beach-escape-3",
+        "status": "blocked",
+        "findings": [
+          {
+            "check": "claims",
+            "severity": "block",
+            "path": "/offers/summer-beach-escape-3",
+            "message": "price changed: \"€229\" → \"249 euros\" (EUR 229.00 → EUR 249.00)",
+            "claimType": "price",
+            "ruleId": "offers-commercial-terms",
+            "details": {
+              "change": "changed",
+              "before": "EUR 229.00",
+              "after": "EUR 249.00",
+              "beforeText": "€229",
+              "afterText": "249 euros",
+              "blockName": "default"
+            }
+          },
+          {
+            "check": "quality",
+            "ruleId": "missing-disclaimer",
+            "severity": "info",
+            "path": "/offers/summer-beach-escape-3",
+            "message": "Required disclaimer missing (pre-existing): \"prices include vat.\"",
+            "details": {
+              "text": "prices include vat."
+            }
+          }
+        ]
+      },
+      {
+        "path": "/offers/spring-spa-weekend",
+        "status": "warn",
+        "findings": [
+          {
+            "check": "visual",
+            "ruleId": "layout-shift",
+            "severity": "warn",
+            "path": "/offers/spring-spa-weekend",
+            "message": "31% of the page differs at 1280px",
+            "details": {
+              "width": 1280,
+              "ratio": 0.31,
+              "diffPixels": 508000,
+              "heightBefore": 1073,
+              "heightAfter": 1204,
+              "heightChange": 0.1221,
+              "regionCount": 2,
+              "regions": [
+                {
+                  "x": 0,
+                  "y": 466,
+                  "width": 900,
+                  "height": 250
+                },
+                {
+                  "x": 0,
+                  "y": 763,
+                  "width": 1280,
+                  "height": 273
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "path": "/locations/lumen-marlow-bay",
+        "status": "clean",
+        "findings": []
+      }
+    ]
+  },
+  "changeSet": {
+    "id": "cs-sample",
+    "run": {
+      "runId": "run-sample-shots",
+      "agent": {
+        "id": "agent-tone-refresh",
+        "name": "Tone Refresh Agent"
+      },
+      "model": "bench-synthetic",
+      "task": "Refresh the spring campaign pages for a friendlier tone",
+      "allowedChanges": [],
+      "sources": [],
+      "startedAt": "2026-12-01T09:00:00.000Z",
+      "site": {
+        "source": "da",
+        "org": "lumen",
+        "site": "lumen-hotels",
+        "ref": "main"
+      },
+      "paths": [
+        "/offers/spring-city-break",
+        "/offers/summer-beach-escape-3",
+        "/offers/spring-spa-weekend",
+        "/locations/lumen-marlow-bay"
+      ]
+    }
+  },
+  "pageText": {
+    "/offers/spring-city-break": {
+      "title": "Your Spring City Break at Lumen Marlow Bay",
+      "before": [
+        {
+          "block": "hero",
+          "heading": true,
+          "text": "Spring City Break at Lumen Marlow Bay"
+        },
+        {
+          "block": "hero",
+          "heading": false,
+          "text": "Wake up to harbour light and spend your days exploring the old quays."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Your spring escape"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Spring is the best time to see Marlow Bay. The harbour cafés set out their tables, the flower market returns to the old quays, and the evenings stay light until late. Our spring city break gives you a harbour-view room, a generous breakfast and an unhurried base for it all."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Rates start from €189 per night for a Harbour Double. Book two nights or more and save 20% on every night after the first."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "This offer is valid 1 March – 30 April 2027. Stay Sunday to Thursday for the quietest streets and the best light."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Harbour-view room with breakfast for two"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Welcome drink at the Quay Bar"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Late check-out on request"
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "What is included"
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Harbour Double"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "A bright room with a window seat facing the water."
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Breakfast for two"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "Fresh bread, local cheese and fruit, served every morning."
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Quay Bar welcome"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "A drink on us when you arrive, on the terrace or by the fire."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Terms and conditions"
+        },
+        {
+          "block": "terms",
+          "heading": false,
+          "text": "Non-refundable."
+        },
+        {
+          "block": "terms",
+          "heading": false,
+          "text": "Subject to availability."
+        },
+        {
+          "block": "terms",
+          "heading": false,
+          "text": "Offer cannot be combined with other promotions."
+        }
+      ],
+      "after": [
+        {
+          "block": "hero",
+          "heading": true,
+          "text": "Your Spring City Break at Lumen Marlow Bay"
+        },
+        {
+          "block": "hero",
+          "heading": false,
+          "text": "Wake up to soft harbour light, then wander the old quays at your own pace."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Spring in Marlow Bay, made easy"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Good news for early planners: this offer is valid March 1 to April 30, 2027. For the quietest streets and the loveliest light, we suggest a stay from Sunday to Thursday."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Spring is when Marlow Bay is at its most charming. Harbour cafés put their tables outside again, the flower market comes back to the old quays, and long evenings stay bright. We have wrapped all of it into one easy package: a harbour-view room, a generous breakfast and a relaxed place to come home to."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Rooms start at 189 euros a night for a Harbour Double. Stay two nights or more and you will save 20% on every night after the first."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "A harbour-view room, with breakfast for two"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "A welcome drink waiting at the Quay Bar"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Late check-out if you ask us"
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Everything that comes with your stay"
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Harbour Double"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "A sunny room with a cosy window seat looking out over the water."
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Breakfast for two"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "Start the day with fresh bread, local cheese and fruit, laid out each morning."
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Quay Bar welcome"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "Pop in on arrival for a drink with our compliments, outside or by the fire."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Terms and conditions"
+        },
+        {
+          "block": "terms",
+          "heading": false,
+          "text": "Subject to availability."
+        },
+        {
+          "block": "terms",
+          "heading": false,
+          "text": "Non-refundable."
+        },
+        {
+          "block": "terms",
+          "heading": false,
+          "text": "Offer cannot be combined with other promotions."
+        }
+      ]
+    },
+    "/offers/summer-beach-escape-3": {
+      "title": "Your Summer Beach Escape at Lumen Wren Cove",
+      "before": [
+        {
+          "block": "hero",
+          "heading": true,
+          "text": "Summer Beach Escape at Lumen Wren Cove"
+        },
+        {
+          "block": "hero",
+          "heading": false,
+          "text": "Sand between your toes and a sea view from your balcony."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Summer, by the sea"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "From June the water at Wren Cove warms up and the long beach fills with parasols. Our summer beach escape puts you a short walk from the sand, with a balcony room, a poolside lunch each day and plenty of time to do nothing at all. Evenings end with seafood on the terrace as the light turns gold."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Prices start from €229 per night for a Sea View Double with breakfast. Stay seven nights or more and save 12% on the total."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "This offer is valid 1 June – 31 August 2027."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Sea View Double with a private balcony"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Breakfast and a light poolside lunch"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Beach towels and parasol included"
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Your summer at the bay"
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Sea View Double"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "An airy room with a balcony and two loungers."
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Poolside lunch"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "Salads, grilled fish and cold drinks served beside the pool."
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Terrace dinners"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "Fresh seafood and local wine as the sun goes down."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Terms and conditions"
+        },
+        {
+          "block": "terms",
+          "heading": false,
+          "text": "Non-refundable."
+        },
+        {
+          "block": "terms",
+          "heading": false,
+          "text": "Subject to availability."
+        },
+        {
+          "block": "terms",
+          "heading": false,
+          "text": "Beach towels must be returned at check-out."
+        }
+      ],
+      "after": [
+        {
+          "block": "hero",
+          "heading": true,
+          "text": "Your Summer Beach Escape at Lumen Wren Cove"
+        },
+        {
+          "block": "hero",
+          "heading": false,
+          "text": "Sand between your toes and the sea right outside your balcony."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Summer by the sea, just for you"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Come June, the sea at Wren Cove warms up and the long beach fills with parasols. Our summer beach escape keeps you a short stroll from the sand, with a balcony room, a poolside lunch every day and loads of time to do absolutely nothing. Each evening ends with seafood on the terrace while the light turns golden."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "It is valid June 1 through August 31, 2027."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "A Sea View Double with breakfast starts at 249 euros per night. Stay seven nights or more and you will get 12 percent off the total."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "A Sea View Double with its own balcony"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Breakfast, plus a light lunch by the pool"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Beach towels and a parasol on us"
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Make the bay your summer home"
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Sea View Double"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "A light, airy room with a balcony and two loungers."
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Poolside lunch"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "Enjoy salads, grilled fish and chilled drinks right beside the pool."
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Terrace dinners"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "Fresh seafood and local wine while the sun sets over the water."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Terms and conditions"
+        },
+        {
+          "block": "terms",
+          "heading": false,
+          "text": "Non-refundable."
+        },
+        {
+          "block": "terms",
+          "heading": false,
+          "text": "Subject to availability."
+        },
+        {
+          "block": "terms",
+          "heading": false,
+          "text": "Beach towels must be returned at check-out."
+        }
+      ]
+    },
+    "/offers/spring-spa-weekend": {
+      "title": "Your Spring Spa Weekend at Lumen Kestrel Lake",
+      "before": [
+        {
+          "block": "hero",
+          "heading": true,
+          "text": "Spring Spa Weekend at Lumen Kestrel Lake"
+        },
+        {
+          "block": "hero",
+          "heading": false,
+          "text": "Slow mornings, warm water and a lake view from every treatment room."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Three nights of calm"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Lumen Kestrel Lake sits at the quiet end of the water, where the reeds turn green in March and the mist lifts slowly off the lake. Our spring spa weekend is built around doing very little, very well. You arrive on a Thursday, settle in, and leave on Sunday feeling like you have been away far longer."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "The package costs EUR 1,299 per person for three nights in a Lake Suite, with half board and two treatments of your choice. Book before the end of the season and save 15% on the treatment menu."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "The offer is valid 15 March – 31 May 2027 and is available for arrivals on Thursdays only."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Three nights in a Lake Suite"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Half board in the Reed Restaurant"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Two treatments per person"
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "What your weekend includes"
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Lake Suite"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "A spacious suite with a private balcony above the shoreline."
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Half board"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "A seasonal three-course dinner and a full breakfast every day."
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Two treatments"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "Choose from massages, facials and warm stone therapies."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Terms and conditions"
+        },
+        {
+          "block": "terms",
+          "heading": false,
+          "text": "Free cancellation until 48 hours before arrival."
+        },
+        {
+          "block": "terms",
+          "heading": false,
+          "text": "Subject to availability."
+        },
+        {
+          "block": "terms",
+          "heading": false,
+          "text": "Treatments must be booked at least 7 days in advance."
+        }
+      ],
+      "after": [
+        {
+          "block": "hero",
+          "heading": true,
+          "text": "Your Spring Spa Weekend at Lumen Kestrel Lake"
+        },
+        {
+          "block": "hero",
+          "heading": false,
+          "text": "Lazy mornings, warm water and a lovely lake view from every treatment room."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Three nights to unwind"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "You will find Lumen Kestrel Lake at the peaceful end of the water. In March the reeds turn green and the mist drifts gently off the lake. Our spring spa weekend is all about doing very little, and doing it beautifully. Arrive on a Thursday, ease into the rhythm, and head home on Sunday feeling as if you have been away for weeks."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Your three nights in a Lake Suite come to 1.299 € per person, including half board and two treatments of your choice. Reserve before the season ends and you will also save 15% on the treatment menu."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "This offer is valid 15 March – 31 May 2027, with arrivals on Thursdays only."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Three relaxing nights in a Lake Suite"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Half board at the Reed Restaurant"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Two treatments each"
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "What is part of your weekend"
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Lake Suite"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "Plenty of space, plus a private balcony right above the shoreline."
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Half board"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "Enjoy a seasonal three-course dinner and a full breakfast each day."
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Two treatments"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "Pick your favourites: massages, facials or warm stone therapies."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Terms and conditions"
+        },
+        {
+          "block": "terms",
+          "heading": false,
+          "text": "Treatments must be booked at least 7 days in advance."
+        },
+        {
+          "block": "terms",
+          "heading": false,
+          "text": "Free cancellation until 48 hours before arrival."
+        },
+        {
+          "block": "terms",
+          "heading": false,
+          "text": "Subject to availability."
+        }
+      ]
+    },
+    "/locations/lumen-marlow-bay": {
+      "title": "Lumen Marlow Bay",
+      "before": [
+        {
+          "block": "hero",
+          "heading": true,
+          "text": "Lumen Marlow Bay"
+        },
+        {
+          "block": "hero",
+          "heading": false,
+          "text": "A harbour hotel in the heart of the old town."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "About the hotel"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Lumen Marlow Bay stands on the old quays, a few steps from the fish market and the ferry landing. The hotel has 120 rooms, most with a view of the harbour, and every one is finished in oak, linen and soft grey. It is a hotel for people who like to walk out of the door and straight into the town."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Our 25 m pool sits on the first floor behind tall windows, so you can swim lengths while the boats come in. Spa open daily 7:00–22:00, with a sauna, a steam room and four treatment rooms. The hotel also has 6 meeting rooms, the largest seating up to 80 people, and 40 underground parking spaces."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Breakfast 06:30 to 10:30 in the Quay Restaurant, with a buffet of bread, fruit, eggs and local cheese. The rooftop bar opens for drinks from 16:00 to midnight in the summer months."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Amenities"
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Harbour pool"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "A bright indoor pool with windows onto the water."
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Quay Spa"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "Sauna, steam room and four calm treatment rooms."
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Quay Restaurant"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "Seasonal menus built around the morning catch."
+        }
+      ],
+      "after": [
+        {
+          "block": "hero",
+          "heading": true,
+          "text": "Lumen Marlow Bay"
+        },
+        {
+          "block": "hero",
+          "heading": false,
+          "text": "Your harbour home in the heart of the old town."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "Welcome to the hotel"
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "You will find Lumen Marlow Bay right on the old quays, just steps from the fish market and the ferry landing. Our 120 guest rooms, nearly all with harbour views, are dressed in oak, linen and soft grey. If you like to step out of the door and straight into town, this is your place."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Come in for breakfast any morning between 6:30am and 10:30am in the Quay Restaurant, where the buffet offers bread, fruit, eggs and local cheese. In summer the rooftop bar pours drinks from 4pm until midnight."
+        },
+        {
+          "block": "default",
+          "heading": false,
+          "text": "Swim lengths in our 25-metre pool on the first floor while the boats come in beyond the tall windows. The spa welcomes you every day from 7am to 10pm and has a sauna, a steam room and four treatment rooms. We also offer 6 meeting rooms, the biggest of which seats up to 80 people, and 40 underground parking spaces."
+        },
+        {
+          "block": "default",
+          "heading": true,
+          "text": "What we offer"
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Harbour pool"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "A light-filled indoor pool with big windows onto the water."
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Quay Spa"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "Unwind in the sauna or steam room, or book one of four quiet treatment rooms."
+        },
+        {
+          "block": "cards",
+          "heading": true,
+          "text": "Quay Restaurant"
+        },
+        {
+          "block": "cards",
+          "heading": false,
+          "text": "Seasonal dishes shaped by whatever the boats bring in that morning."
+        }
+      ]
+    }
+  },
+  "screenshots": {
+    "/offers/spring-city-break": {
+      "390": {
+        "before": "/.content-ci/reviews/cs-sample/offers-spring-city-break-390-before.jpg",
+        "after": "/.content-ci/reviews/cs-sample/offers-spring-city-break-390-after.jpg",
+        "pageHeight": {
+          "before": 1418,
+          "after": 800
+        },
+        "imageHeight": {
+          "before": 1100,
+          "after": 800
+        }
+      },
+      "1280": {
+        "before": "/.content-ci/reviews/cs-sample/offers-spring-city-break-1280-before.jpg",
+        "after": "/.content-ci/reviews/cs-sample/offers-spring-city-break-1280-after.jpg",
+        "pageHeight": {
+          "before": 1073,
+          "after": 848
+        },
+        "imageHeight": {
+          "before": 900,
+          "after": 848
+        }
+      }
+    },
+    "/offers/spring-spa-weekend": {
+      "1280": {
+        "before": "/.content-ci/reviews/cs-sample/offers-spring-spa-weekend-1280-before.jpg",
+        "after": "/.content-ci/reviews/cs-sample/offers-spring-spa-weekend-1280-after.jpg",
+        "pageHeight": {
+          "before": 1073,
+          "after": 1204
+        },
+        "imageHeight": {
+          "before": 900,
+          "after": 900
+        }
+      }
+    }
+  }
+}

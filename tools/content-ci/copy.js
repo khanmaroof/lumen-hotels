@@ -255,6 +255,146 @@ function semanticCopy(f) {
   };
 }
 
+// Page-health findings (check: "health"): what visitors would see, then what to do.
+const screenOf = (d) => (Number.isFinite(Number(d.width)) && d.width != null ? (Number(d.width) < 700 ? "on phones" : "on a computer") : "");
+const withScreen = (s, on) => (on ? `${s} ${on}` : s);
+// [singular with article, singular, plural] by resource type
+const RESOURCE = {
+  image: ["A picture", "picture", "pictures"],
+  script: ["A script", "script", "scripts"],
+  stylesheet: ["A style file", "style file", "style files"],
+  fetch: ["Some content", "piece of content", "pieces of content"],
+  xhr: ["Some content", "piece of content", "pieces of content"],
+};
+const resourceOf = (t) => RESOURCE[t] ?? ["A file", "file", "files"];
+
+/** `on`: screen phrase for `short`; undefined reads it from the finding's width, "" leaves it out. */
+function healthCopy(f, on) {
+  const d = f.details ?? {};
+  const Block = blockTitle(d.block);
+  const at = on ?? screenOf(d);
+  switch (f.ruleId) {
+    case "block-not-loaded": {
+      const stuck = d.reason === "not-loaded";
+      return {
+        headline: stuck ? `The ${Block} section is stuck loading` : `The ${Block} section didn't load`,
+        short: withScreen(stuck ? `${Block}: stuck loading` : `${Block}: didn't load`, at),
+        why: stuck
+          ? "It never finished loading, so visitors may see a gap or an unfinished section."
+          : "Visitors see an empty space where it should be. It worked on the live page.",
+        fix: "Open the page in the editor and check that section, or reject the change.",
+        blockName: Block,
+      };
+    }
+    case "block-empty":
+      return {
+        headline: `The ${Block} section is empty`, short: withScreen(`${Block}: empty`, at),
+        why: "Visitors see a gap where it should be. It had content on the live page.",
+        fix: "Add its content back in the editor, or reject the change.",
+        blockName: Block,
+      };
+    case "console-error":
+      return {
+        headline: "A script on the page reported an error", short: "A script reported an error",
+        why: "Part of the page may not work as it did. Visitors usually won't see a message.",
+        fix: "Ask a developer to take a look, or reject the change.",
+      };
+    case "request-failed": {
+      const [noun] = resourceOf(d.resourceType);
+      return {
+        headline: `${noun} the page needs didn't load`, short: `${noun} didn't load`,
+        why: "Visitors may see a gap or a part that doesn't work.",
+        fix: "Check the link in the editor, or reject the change.",
+      };
+    }
+    case "mobile-overflow": {
+      const px = Number(d.scrollWidth) - Number(d.viewportWidth);
+      return {
+        headline: "The page is wider than a phone screen", short: "Page is wider than a phone screen",
+        why: `On phones, visitors can scroll sideways.${px > 0 ? ` It is about ${px} px too wide.` : ""}`,
+        fix: "Shorten the wide part in the editor, or reject the change.",
+      };
+    }
+    case "image-broken":
+      return {
+        headline: "A picture isn't showing", short: withScreen("A picture isn't showing", at),
+        why: `Visitors see an empty box instead of the image${d.block ? ` in the ${Block} section` : ""}.`,
+        fix: "Replace the image in the editor, or reject the change.",
+        ...(d.block ? { blockName: Block } : {}),
+      };
+    case "image-missing":
+      return {
+        headline: `A picture is gone from the ${Block} section`, short: withScreen(`A picture is gone from ${Block}`, at),
+        why: "It was there on the live page.",
+        fix: "Add the picture back in the editor, or reject the change.",
+        blockName: Block,
+      };
+    case "section-collapsed":
+      return {
+        headline: "A part of the page has disappeared", short: withScreen("A part of the page disappeared", at),
+        why: "A section that was visible on the live page now takes up no space.",
+        fix: "Check the page in the editor, or reject the change.",
+      };
+    case "health-failed":
+      return {
+        headline: "We couldn't check whether the page works", short: "Couldn't check that the page works",
+        why: "This page is held so that a person can look at it.", fix: "Open the preview and check the page.",
+      };
+    default:
+      return { headline: clean(f.message), short: clean(f.message), why: "", fix: "" };
+  }
+}
+
+/** What makes two health findings the same problem (ignores the screen width it was seen at, and where it sits on the page). */
+function healthKey(f) {
+  const { width, status, message, rect, beforeRect, ...rest } = f.details ?? {};
+  if (f.ruleId === "request-failed") return String(rest.url ?? "").split("?")[0];
+  return JSON.stringify(rest);
+}
+
+/** Several findings of one health rule on a page, as one issue. */
+function healthMany(group) {
+  const uniq = [...new Map(group.map((f) => [healthKey(f), f])).values()];
+  const widths = new Set(group.map((f) => screenOf(f.details ?? {})));
+  const one = healthCopy(uniq[0], widths.size === 1 ? undefined : "");
+  const n = uniq.length;
+  if (n === 1) return one;
+  const rule = uniq[0].ruleId;
+  const of = (get) => new Set(uniq.map((f) => get(f.details ?? {})));
+  switch (rule) {
+    case "block-not-loaded": {
+      const stuck = [...of((d) => d.reason === "not-loaded")].every(Boolean);
+      return {
+        headline: stuck ? `${n} sections are stuck loading` : `${n} sections didn't load`, short: stuck ? `${n} sections stuck loading` : `${n} sections didn't load`,
+        why: stuck ? "They never finished loading, so visitors may see gaps or unfinished sections." : "Visitors see empty spaces where they should be. They worked on the live page.",
+        fix: "Open the page in the editor and check those sections, or reject the change.",
+      };
+    }
+    case "block-empty":
+      return { headline: `${n} sections are empty`, short: `${n} sections are empty`,
+        why: "Visitors see gaps where they should be. They had content on the live page.", fix: "Add their content back in the editor, or reject the change." };
+    case "console-error":
+      return { headline: `Scripts on the page reported ${n} errors`, short: `Scripts reported ${n} errors`,
+        why: one.why, fix: one.fix };
+    case "request-failed": {
+      const types = of((d) => d.resourceType);
+      const [, , many] = resourceOf(types.size === 1 ? [...types][0] : undefined);
+      return { headline: `${n} ${many} the page needs didn't load`, short: `${n} ${many} didn't load`, why: one.why, fix: one.fix };
+    }
+    case "image-broken":
+      return { headline: `${n} pictures aren't showing`, short: `${n} pictures aren't showing`,
+        why: "Visitors see empty boxes instead of the images.", fix: "Replace the images in the editor, or reject the change." };
+    case "image-missing":
+      return { headline: `${n} pictures are gone from the page`, short: `${n} pictures are gone`,
+        why: "They were there on the live page.", fix: "Add the pictures back in the editor, or reject the change." };
+    case "section-collapsed":
+      return { headline: `${n} parts of the page have disappeared`, short: `${n} parts of the page disappeared`,
+        why: "Sections that were visible on the live page now take up no space.", fix: one.fix };
+    default:
+      return one;
+  }
+}
+
 /**
  * One finding in plain words.
  * @param {object} f Finding from the report.
@@ -271,16 +411,41 @@ export function describe(f, ctx = {}) {
   else if (f.check === "quality") c = qualityCopy(f, ctx);
   else if (f.check === "visual") c = visualCopy(f);
   else if (f.check === "semantic") c = semanticCopy(f);
+  else if (f.check === "health") c = healthCopy(f);
   else c = { headline: clean(f.message), short: clean(f.message), why: "", fix: "" };
   return { ...c, severity: f.severity, tech: { check: f.check, rule: f.ruleId ?? f.claimType ?? "", message: f.message } };
 }
 
 const RANK = { block: 2, warn: 1, info: 0 };
+
+/** A rectangle with finite x, y, w, h (visual regions say width/height), else null. */
+function rectOf(r) {
+  if (!r || typeof r !== "object") return null;
+  const out = { x: Number(r.x), y: Number(r.y), w: Number(r.w ?? r.width), h: Number(r.h ?? r.height) };
+  return Object.values(out).every(Number.isFinite) ? out : null;
+}
+
+/**
+ * Where a finding's problem is on the screenshots: health findings give `rect` (after page) and `beforeRect` (live page),
+ * visual findings give each changed region. No geometry, no boxes.
+ */
+function boxesOf(f) {
+  const d = f.details ?? {};
+  const width = Number(d.width);
+  if (d.width == null || !Number.isFinite(width)) return [];
+  if (f.check === "visual") return (Array.isArray(d.regions) ? d.regions : []).flatMap((r) => (rectOf(r) ? [{ width, rect: rectOf(r) }] : []));
+  const rect = rectOf(d.rect);
+  if (!rect) return [];
+  const beforeRect = rectOf(d.beforeRect);
+  return [{ width, rect, ...(beforeRect ? { beforeRect } : {}) }];
+}
+
 const preExisting = (f) => f.details?.preExisting === true || /pre-existing/i.test(f.message ?? "");
 const allowedByIntent = (f) => /\[allowed by intent\]/.test(f.message ?? "") || f.details?.intended === true;
 
 /**
- * Issues that need a decision (block/warn, most severe first) and notes (info), for one page.
+ * Issues that need a decision (block/warn, most severe first) and notes (info), for one page. Each issue has `boxes`:
+ * `{width, rect, beforeRect?}` for every place it can be shown on a screenshot (empty when the findings have no geometry).
  * A number change inside a changed legal sentence is shown as one issue about the terms.
  */
 export function pageIssues(page, ctx = {}) {
@@ -305,9 +470,26 @@ export function pageIssues(page, ctx = {}) {
       headline: `The terms changed from ${b} to ${a}`, short: `Terms changed: ${b} → ${a}`,
       fix: worst === "block" ? c.fix : lc.fix,
       tech: [c.tech, lc.tech],
+      boxes: [],
     });
   }
-  for (const f of flagged) if (!merged.has(f)) issues.push({ ...describe(f, ctx), tech: [describe(f, ctx).tech] });
+  // The same page-health problem seen several times (e.g. four broken images) is one issue.
+  const health = new Map();
+  for (const f of flagged) {
+    if (merged.has(f)) continue;
+    if (f.check !== "health") { issues.push({ ...describe(f, ctx), tech: [describe(f, ctx).tech], boxes: boxesOf(f) }); continue; }
+    const key = `${f.ruleId}|${f.severity}`;
+    if (!health.has(key)) { const at = []; health.set(key, at); issues.push(at); }
+    health.get(key).push(f);
+  }
+  for (let i = 0; i < issues.length; i++) {
+    if (!Array.isArray(issues[i])) continue;
+    const group = issues[i];
+    const first = describe(group[0], ctx);
+    const boxes = group.flatMap(boxesOf);
+    issues[i] = group.length === 1 ? { ...first, tech: [first.tech], boxes }
+      : { ...healthMany(group), severity: first.severity, tech: group.map((f) => describe(f, ctx).tech), boxes };
+  }
   issues.sort((x, y) => RANK[y.severity] - RANK[x.severity]);
 
   const notes = { preExisting: [], allowed: [], other: [] };
