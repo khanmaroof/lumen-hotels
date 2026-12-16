@@ -1,3 +1,15 @@
+/*
+ * Header block. Loads the nav fragment (`/nav`, or the `nav` metadata value).
+ *
+ * Authored structure (three sections, in this order):
+ *   1. brand: a link, or plain text, e.g. "Lumen Hotels"
+ *   2. nav list: a bulleted list; nested bulleted lists become dropdowns
+ *   3. tools (optional): a bold link, e.g. **[Book](/book)**, shown as the "Book" call to action
+ *      (any search icon from older navs is ignored)
+ *
+ * Variants: none. Missing sections are skipped.
+ */
+
 import { getMetadata } from '../../scripts/aem.js';
 import { loadFragment } from '../fragment/fragment.js';
 
@@ -73,6 +85,7 @@ function toggleMenu(nav, navSections, forceExpanded = null) {
   else nav.setAttribute('aria-expanded', expanded ? 'false' : 'true');
   toggleAllNavSections(navSections, expanded || isDesktop.matches ? 'false' : 'true');
   button.setAttribute('aria-label', expanded ? 'Open navigation' : 'Close navigation');
+  button.setAttribute('aria-expanded', expanded ? 'false' : 'true');
 
   // enable menu collapse on escape keypress
   if (!expanded || isDesktop.matches) {
@@ -108,12 +121,38 @@ export default async function decorate(block) {
     if (section) section.classList.add(`nav-${c}`);
   });
 
+  nav.setAttribute('aria-label', 'Main');
+
+  // the brand is plain text or a link, never a button
   const navBrand = nav.querySelector('.nav-brand');
-  const brandLink = navBrand.querySelector('.button');
+  const brandLink = navBrand && navBrand.querySelector('.button');
   if (brandLink) {
     brandLink.className = '';
-    brandLink.closest('.button-container').className = '';
+    const brandWrapper = brandLink.closest('.button-wrapper, .button-container');
+    if (brandWrapper) brandWrapper.className = '';
   }
+
+  // tools: keep the trailing call-to-action button, drop icon-only paragraphs (old search icon)
+  const navTools = nav.querySelector('.nav-tools');
+  if (navTools) {
+    navTools.querySelectorAll('p').forEach((p) => {
+      if (!p.textContent.trim() && !p.querySelector('a')) p.remove();
+    });
+    navTools.querySelectorAll('a.button').forEach((a) => a.classList.add('nav-cta'));
+  }
+
+  // mark the link of the current page
+  nav.querySelectorAll('a[href]').forEach((a) => {
+    try {
+      const url = new URL(a.href);
+      if (url.origin === window.location.origin && url.pathname === window.location.pathname
+        && url.pathname !== '/' && !a.classList.contains('nav-cta')) {
+        a.setAttribute('aria-current', 'page');
+      }
+    } catch (e) {
+      // ignore malformed links
+    }
+  });
 
   const navSections = nav.querySelector('.nav-sections');
   if (navSections) {
@@ -143,7 +182,7 @@ export default async function decorate(block) {
   // hamburger for mobile
   const hamburger = document.createElement('div');
   hamburger.classList.add('nav-hamburger');
-  hamburger.innerHTML = `<button type="button" aria-controls="nav" aria-label="Open navigation">
+  hamburger.innerHTML = `<button type="button" aria-controls="nav" aria-label="Open navigation" aria-expanded="false">
       <span class="nav-hamburger-icon"></span>
     </button>`;
   hamburger.addEventListener('click', () => toggleMenu(nav, navSections));

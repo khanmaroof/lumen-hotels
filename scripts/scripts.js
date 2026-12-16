@@ -10,6 +10,8 @@ import {
   loadSections,
   loadCSS,
   buildBlock,
+  readBlockConfig,
+  toClassName,
 } from './aem.js';
 
 if (window.trustedTypes && window.trustedTypes.createPolicy) {
@@ -38,18 +40,6 @@ if (window.trustedTypes && window.trustedTypes.createPolicy) {
 }
 
 /**
- * load fonts.css and set a session storage flag
- */
-async function loadFonts() {
-  await loadCSS(`${window.hlx.codeBasePath}/styles/fonts.css`);
-  try {
-    if (!window.location.hostname.includes('localhost')) sessionStorage.setItem('fonts-loaded', 'true');
-  } catch (e) {
-    // do nothing
-  }
-}
-
-/**
  * Turns `/widgets/...` links into widget blocks.
  * @param {Element} main The container element
  */
@@ -70,6 +60,55 @@ function buildWidgetAutoBlocks(main) {
     } else {
       link.replaceWith(widgetBlock);
     }
+  });
+}
+
+const FAQ_ANSWER_TAGS = new Set(['P', 'UL', 'OL', 'BLOCKQUOTE', 'TABLE', 'PRE', 'H3', 'H4', 'H5', 'H6']);
+
+/**
+ * Tells whether a not yet decorated section carries a section-metadata row `style | faq`.
+ * Runs before decorateSectionMetadata, so the raw metadata block is read.
+ * @param {Element} section The section (a plain div child of main)
+ * @returns {boolean} True for FAQ sections
+ */
+function isFaqSection(section) {
+  const meta = section.querySelector(':scope > .section-metadata');
+  if (!meta) return false;
+  return [...meta.children].some((row) => {
+    const [key, value] = [...row.children];
+    return key && value
+      && toClassName(key.textContent) === 'style'
+      && value.textContent.split(',').some((style) => toClassName(style) === 'faq');
+  });
+}
+
+/**
+ * Turns FAQ sections into a `faq` block. In a section with the style `faq`, every h2 (the
+ * question) plus the p / ul / ol siblings after it (the answer) up to the next h2 becomes one
+ * row of the block. Everything above the first h2 (h1, intro) and everything after the last
+ * answer (including the section-metadata) stays where it is; elements are moved, never copied
+ * or rewritten, so text and order are kept.
+ * @param {Element} main The container element
+ */
+function buildFaqAutoBlocks(main) {
+  main.querySelectorAll(':scope > div').forEach((section) => {
+    if (!isFaqSection(section) || section.querySelector(':scope > .faq')) return;
+    const children = [...section.children];
+    let i = children.findIndex((el) => el.tagName === 'H2');
+    if (i < 0) return;
+    const rows = [];
+    while (i < children.length && children[i].tagName === 'H2') {
+      const question = children[i];
+      const answer = [];
+      i += 1;
+      while (i < children.length && FAQ_ANSWER_TAGS.has(children[i].tagName)) {
+        answer.push(children[i]);
+        i += 1;
+      }
+      rows.push([question, { elems: answer }]);
+    }
+    const block = buildBlock('faq', rows);
+    section.insertBefore(block, children[i] || null);
   });
 }
 
@@ -96,6 +135,7 @@ function buildAutoBlocks(main) {
         });
       });
     }
+    buildFaqAutoBlocks(main);
     buildWidgetAutoBlocks(main);
   } catch (error) {
     // eslint-disable-next-line no-console
@@ -143,6 +183,58 @@ function decorateButtons(main) {
 }
 
 /**
+ * Applies `section-metadata` blocks to their section: every comma separated value of the
+ * `style` row becomes a class (`Light, Narrow` => `.light.narrow`), other rows become
+ * `data-*` attributes. The metadata block itself is removed from the DOM.
+ * @param {Element} main The container element
+ */
+function decorateSectionMetadata(main) {
+  main.querySelectorAll('.section > div > .section-metadata').forEach((meta) => {
+    const section = meta.closest('.section');
+    const config = readBlockConfig(meta);
+    Object.keys(config).forEach((key) => {
+      const value = [].concat(config[key]).join(',');
+      if (key === 'style') {
+        value.split(',').map((style) => toClassName(style.trim())).filter(Boolean)
+          .forEach((style) => section.classList.add(style));
+      } else {
+        section.dataset[key.replace(/-([a-z])/g, (m, c) => c.toUpperCase())] = value;
+      }
+    });
+    const wrapper = meta.parentElement;
+    meta.remove();
+    if (!wrapper.children.length) wrapper.remove();
+  });
+}
+
+const CURRENCY_RE = /[€$£]\s?\d|\d[\d.,]*\s?[€$£]|\b(?:eur|usd|gbp|chf)\s?\d|\d[\d.,]*\s?(?:eur|usd|gbp|chf|euros?|dollars?|pounds?)\b|\beuros?\s?\d/i;
+const MONTH = '(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)';
+const DATE_RE = new RegExp(`\\b\\d{1,2}(?:st|nd|rd|th)?\\s+${MONTH}\\b|\\b${MONTH}\\.?\\s+\\d{1,4}\\b|\\b\\d{1,2}[./-]\\d{1,2}[./-]\\d{2,4}\\b|\\b\\d{4}-\\d{2}-\\d{2}\\b`, 'i');
+const VALIDITY_RE = /\bvalid(?:ity)?\b|\bexpires?\b|\b(?:until|till|through|thru|from|to|between)\b/i;
+
+/**
+ * Marks the price and validity sentences of `.section.offer-details` sections so CSS can
+ * style them without relying on their position: `offer-price` is the first paragraph with a
+ * currency amount, `offer-valid` the first other paragraph that states a validity period.
+ * The text is only classified, never changed, so rewording the sentences keeps working.
+ * @param {Element} main The container element
+ */
+function decorateOfferDetails(main) {
+  main.querySelectorAll('.section.offer-details').forEach((section) => {
+    const paragraphs = [...section.querySelectorAll('.default-content-wrapper > p')]
+      .filter((p) => p.textContent.trim() && !p.querySelector('picture, img'));
+    const isValidity = (p) => /\bvalid(?:ity)?\b|\bexpires?\b/i.test(p.textContent)
+      || (DATE_RE.test(p.textContent) && VALIDITY_RE.test(p.textContent));
+    const priced = paragraphs.filter((p) => CURRENCY_RE.test(p.textContent));
+    // a sentence that is clearly about validity only wins when nothing else has a price
+    const price = priced.find((p) => !isValidity(p)) || priced[0];
+    if (price) price.classList.add('offer-price');
+    const valid = paragraphs.find((p) => p !== price && isValidity(p));
+    if (valid) valid.classList.add('offer-valid');
+  });
+}
+
+/**
  * Decorates the main element.
  * @param {Element} main The main element
  */
@@ -151,6 +243,8 @@ export function decorateMain(main) {
   decorateIcons(main);
   buildAutoBlocks(main);
   decorateSections(main);
+  decorateSectionMetadata(main);
+  decorateOfferDetails(main);
   decorateBlocks(main);
   decorateButtons(main);
 }
@@ -167,15 +261,6 @@ async function loadEager(doc) {
     decorateMain(main);
     document.body.classList.add('appear');
     await loadSection(main.querySelector('.section'), waitForFirstImage);
-  }
-
-  try {
-    /* if desktop (proxy for fast connection) or fonts already loaded, load fonts.css */
-    if (window.innerWidth >= 900 || sessionStorage.getItem('fonts-loaded')) {
-      loadFonts();
-    }
-  } catch (e) {
-    // do nothing
   }
 }
 
@@ -196,7 +281,6 @@ async function loadLazy(doc) {
   loadFooter(doc.querySelector('body > footer'));
 
   loadCSS(`${window.hlx.codeBasePath}/styles/lazy-styles.css`);
-  loadFonts();
 }
 
 /**

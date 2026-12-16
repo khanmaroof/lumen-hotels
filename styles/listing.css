@@ -1,0 +1,143 @@
+/*
+ * Shared card language of the offer-list and location-list blocks (loaded by scripts/listing.js).
+ * Same look as the cards block: 3:2 image, soft shadow, whole card is the link.
+ */
+:is(.offer-list, .location-list) > ul {
+  list-style: none;
+  display: grid;
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+}
+
+:is(.offer-list, .location-list) > ul > li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-m);
+  overflow: hidden;
+  background-color: var(--background-color);
+  box-shadow: var(--shadow-s);
+  transition: box-shadow 0.25s, transform 0.25s;
+}
+
+:is(.offer-list, .location-list) > ul > li + li {
+  margin-top: 0;
+}
+
+:is(.offer-list, .location-list) .listing-card-image {
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--light-color), #ebe1d0);
+  line-height: 0;
+}
+
+:is(.offer-list, .location-list) .listing-card-image picture {
+  display: block;
+  height: 100%;
+}
+
+:is(.offer-list, .location-list) .listing-card-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s;
+}
+
+:is(.offer-list, .location-list) .listing-card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 20px 24px 24px;
+}
+
+:is(.offer-list, .location-list) .listing-card-body h3 {
+  margin: 0 0 8px;
+  font-size: var(--heading-font-size-m);
+}
+
+/* the title link stretches over the whole card */
+:is(.offer-list, .location-list) .listing-card-body h3 a:any-link {
+  color: var(--text-color);
+  text-decoration: none;
+}
+
+:is(.offer-list, .location-list) .listing-card-body h3 a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+:is(.offer-list, .location-list) .listing-card-body h3 a:focus-visible {
+  outline: 0;
+}
+
+:is(.offer-list, .location-list) .listing-card-body h3 a:focus-visible::after {
+  outline: 3px solid var(--focus-color);
+  outline-offset: -3px;
+  border-radius: inherit;
+}
+
+:is(.offer-list, .location-list) .listing-card-description {
+  margin: 0;
+  color: var(--muted-color);
+  font-size: var(--body-font-size-s);
+  line-height: 1.55;
+}
+
+:is(.offer-list, .location-list) .listing-card-cta {
+  margin-top: auto;
+  padding-top: 16px;
+  color: var(--accent-color);
+  font-size: var(--body-font-size-s);
+  font-weight: 600;
+}
+
+:is(.offer-list, .location-list) .listing-card-cta::after {
+  content: '\2192';
+  display: inline-block;
+  margin-left: 8px;
+  transition: transform 0.25s;
+}
+
+:is(.offer-list, .location-list) > ul > li:hover {
+  box-shadow: var(--shadow-m);
+  transform: translateY(-3px);
+}
+
+:is(.offer-list, .location-list) > ul > li:hover img {
+  transform: scale(1.04);
+}
+
+:is(.offer-list, .location-list) > ul > li:hover .listing-card-cta::after {
+  transform: translateX(4px);
+}
+
+:is(.offer-list, .location-list) .listing-card-image.is-broken img {
+  visibility: hidden;
+}
+
+@media (width >= 600px) {
+  :is(.offer-list, .location-list) > ul {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px;
+  }
+}
+
+@media (width >= 900px) {
+  :is(.offer-list, .location-list) > ul {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.offer-list, .location-list) > ul > li:hover,
+  :is(.offer-list, .location-list) > ul > li:hover img,
+  :is(.offer-list, .location-list) > ul > li:hover .listing-card-cta::after {
+    transform: none;
+  }
+}

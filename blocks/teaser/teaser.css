@@ -1,0 +1,140 @@
+.teaser {
+  --link-color: #fff;
+  --link-hover-color: #fff;
+  --focus-color: #fff;
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: var(--radius-l);
+  background: linear-gradient(135deg, var(--accent-color) 0%, var(--accent-hover-color) 60%, var(--dark-color) 100%);
+  color: #fff;
+  text-align: center;
+}
+
+.teaser .teaser-media {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.teaser .teaser-media picture {
+  display: block;
+  height: 100%;
+}
+
+.teaser .teaser-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* teal wash keeps the text readable on any photo */
+.teaser .teaser-media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgb(11 70 75 / 82%);
+}
+
+.teaser .teaser-content {
+  box-sizing: border-box;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 56px 24px 48px;
+}
+
+.teaser .teaser-content h2,
+.teaser .teaser-content h3 {
+  margin: 0;
+  color: #fff;
+  font-size: var(--heading-font-size-xl);
+}
+
+.teaser .teaser-content p {
+  margin: 14px 0 0;
+  color: rgb(255 255 255 / 92%);
+}
+
+.teaser .teaser-content p.button-wrapper {
+  margin: 28px 6px 0;
+}
+
+.teaser .teaser-content a.button.primary:any-link {
+  border-color: #fff;
+  background-color: #fff;
+  color: var(--accent-color);
+}
+
+.teaser .teaser-content a.button.primary:hover,
+.teaser .teaser-content a.button.primary:focus-visible {
+  border-color: var(--light-color);
+  background-color: var(--light-color);
+  color: var(--accent-hover-color);
+}
+
+.teaser .teaser-content a.button.secondary:any-link {
+  border-color: #fff;
+  color: #fff;
+}
+
+.teaser .teaser-content a.button.secondary:hover,
+.teaser .teaser-content a.button.secondary:focus-visible {
+  background-color: #fff;
+  color: var(--accent-hover-color);
+}
+
+/* light: sand panel, dark text, regular buttons */
+.teaser.light {
+  --link-color: var(--accent-color);
+  --link-hover-color: var(--accent-hover-color);
+  --focus-color: var(--accent-color);
+
+  border: 1px solid var(--border-color);
+  background: var(--light-color);
+  color: var(--text-color);
+}
+
+.teaser.light .teaser-media::after {
+  background: rgb(246 241 234 / 88%);
+}
+
+.teaser.light .teaser-content h2,
+.teaser.light .teaser-content h3 {
+  color: var(--text-color);
+}
+
+.teaser.light .teaser-content p {
+  color: var(--muted-color);
+}
+
+.teaser.light .teaser-content a.button.primary:any-link {
+  border-color: var(--accent-color);
+  background-color: var(--accent-color);
+  color: #fff;
+}
+
+.teaser.light .teaser-content a.button.primary:hover,
+.teaser.light .teaser-content a.button.primary:focus-visible {
+  border-color: var(--accent-hover-color);
+  background-color: var(--accent-hover-color);
+  color: #fff;
+}
+
+.teaser.light .teaser-content a.button.secondary:any-link {
+  border-color: var(--accent-color);
+  color: var(--accent-color);
+}
+
+.teaser.light .teaser-content a.button.secondary:hover,
+.teaser.light .teaser-content a.button.secondary:focus-visible {
+  background-color: var(--accent-color);
+  color: #fff;
+}
+
+@media (width >= 900px) {
+  .teaser .teaser-content {
+    padding: 88px 32px 80px;
+  }
+}

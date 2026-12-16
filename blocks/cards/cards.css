@@ -1,27 +1,193 @@
 .cards > ul {
   list-style: none;
+  display: grid;
+  gap: 24px;
   margin: 0;
   padding: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(257px, 1fr));
-  gap: 24px;
 }
 
 .cards > ul > li {
-  border: 1px solid #dadada;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-m);
+  overflow: hidden;
   background-color: var(--background-color);
-}
-
-.cards .cards-card-body {
-  margin: 16px;
+  box-shadow: var(--shadow-s);
 }
 
 .cards .cards-card-image {
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--light-color), #ebe1d0);
   line-height: 0;
 }
 
-.cards > ul > li img {
+.cards .cards-card-image picture {
+  display: block;
+  height: 100%;
+}
+
+.cards .cards-card-image img {
+  display: block;
   width: 100%;
-  aspect-ratio: 4 / 3;
+  height: 100%;
   object-fit: cover;
+  transition: transform 0.4s;
+}
+
+/* broken image: hide the browser's alt text and icon, keep the placeholder */
+.cards .cards-card-image.is-broken img {
+  visibility: hidden;
+}
+
+.cards .cards-card-body {
+  flex: 1;
+  padding: 20px 24px 24px;
+}
+
+.cards .cards-card-body > :first-child {
+  margin-top: 0;
+}
+
+.cards .cards-card-body h2,
+.cards .cards-card-body h3,
+.cards .cards-card-body h4 {
+  margin: 0 0 8px;
+  font-size: var(--heading-font-size-m);
+}
+
+.cards .cards-card-body p {
+  margin: 8px 0 0;
+  color: var(--muted-color);
+  font-size: var(--body-font-size-s);
+  line-height: 1.55;
+}
+
+.cards .cards-card-body a:any-link {
+  font-weight: 600;
+}
+
+/* amenities: small, centred, icon-like */
+.cards.amenities > ul {
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.cards.amenities > ul > li {
+  align-items: center;
+  padding: 24px 12px 20px;
+  background-color: var(--light-color);
+  box-shadow: none;
+  text-align: center;
+}
+
+.cards.amenities .cards-card-image {
+  flex: none;
+  width: 72px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+
+.cards.amenities .cards-card-body {
+  flex: none;
+  padding: 14px 4px 0;
+}
+
+.cards.amenities .cards-card-body h2,
+.cards.amenities .cards-card-body h3,
+.cards.amenities .cards-card-body h4 {
+  margin-bottom: 4px;
+  font-size: var(--heading-font-size-xs);
+}
+
+.cards.amenities .cards-card-body p {
+  margin-top: 4px;
+  font-size: var(--body-font-size-xs);
+}
+
+/* offers: the first link covers the whole card */
+.cards.offers > ul > li {
+  transition: box-shadow 0.25s, transform 0.25s;
+}
+
+.cards.offers .cards-card-body:has(a) {
+  padding-bottom: 64px;
+}
+
+.cards.offers .cards-card-body a:any-link {
+  text-decoration: none;
+}
+
+.cards.offers .cards-card-body a:any-link::after {
+  content: '\2192';
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 20px 24px;
+  border-radius: inherit;
+  color: var(--accent-color);
+  font-size: 28px;
+  line-height: 1;
+  transition: transform 0.25s;
+}
+
+.cards.offers .cards-card-body a:focus-visible {
+  outline: 0;
+}
+
+.cards.offers .cards-card-body a:focus-visible::after {
+  outline: 3px solid var(--focus-color);
+  outline-offset: -3px;
+}
+
+.cards.offers > ul > li:hover {
+  box-shadow: var(--shadow-m);
+  transform: translateY(-3px);
+}
+
+.cards.offers > ul > li:hover img {
+  transform: scale(1.04);
+}
+
+.cards.offers > ul > li:hover .cards-card-body a:any-link::after {
+  transform: translateX(4px);
+}
+
+@media (width >= 600px) {
+  .cards > ul {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px;
+  }
+
+  .cards.amenities > ul {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (width >= 900px) {
+  .cards > ul {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+  }
+
+  .cards.amenities > ul {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cards.offers > ul > li:hover {
+    transform: none;
+  }
+
+  .cards.offers > ul > li:hover img,
+  .cards.offers > ul > li:hover .cards-card-body a:any-link::after {
+    transform: none;
+  }
 }

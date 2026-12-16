@@ -1,6 +1,11 @@
 .columns > div {
   display: flex;
   flex-direction: column;
+  gap: 24px;
+}
+
+.columns > div + div {
+  margin-top: 40px;
 }
 
 .columns img {
@@ -9,6 +14,11 @@
 
 .columns > div > div {
   order: 1;
+  min-width: 0;
+}
+
+.columns > div > div > :first-child {
+  margin-top: 0;
 }
 
 .columns > div > .columns-img-col {
@@ -17,17 +27,32 @@
 
 .columns > div > .columns-img-col img {
   display: block;
+  border-radius: var(--radius-m);
+}
+
+.columns > div > .columns-img-col.is-broken {
+  aspect-ratio: 3 / 2;
+  border-radius: var(--radius-m);
+  background: linear-gradient(135deg, var(--light-color), #ebe1d0);
+}
+
+.columns > div > .columns-img-col.is-broken img {
+  visibility: hidden;
 }
 
 @media (width >= 900px) {
   .columns > div {
-    align-items: center;
-    flex-direction: unset;
-    gap: 24px;
+    align-items: flex-start;
+    flex-direction: row;
+    gap: 56px;
   }
 
   .columns > div > div {
     flex: 1;
     order: unset;
+  }
+
+  .columns.center > div {
+    align-items: center;
   }
 }
