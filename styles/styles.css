@@ -325,16 +325,20 @@ main > .section {
   padding: var(--section-space) 0;
 }
 
-/* spacing between the default content and the blocks around it */
-.default-content-wrapper + div,
-div + .default-content-wrapper {
-  margin-top: 32px;
-}
-
 main > .section > div {
   max-width: var(--content-width);
   margin: auto;
   padding: 0 24px;
+}
+
+/* sections authors left empty take no space */
+main > .section:empty {
+  display: none;
+}
+
+/* spacing between default content and the blocks around it */
+main > .section > div + div {
+  margin-top: 24px;
 }
 
 /* long-form text stays readable even when the section is wide */
@@ -418,13 +422,15 @@ main > .section.narrow > div {
  * validity paragraph, bullet list (what is included). No JS, no extra markup.
  * Put the panel in its own section so following content is not pulled into it.
  */
-.section.offer-details .default-content-wrapper {
+main > .section.offer-details > .default-content-wrapper {
+  box-sizing: border-box;
+  width: min(calc(100% - 48px), var(--content-width));
+  padding: 28px 24px 32px;
   display: grid;
   gap: 0 56px;
   border: 1px solid var(--border-color);
   border-top: 4px solid var(--gold-color);
   border-radius: var(--radius-m);
-  padding: 28px 24px 32px;
   background-color: var(--light-color);
 }
 
@@ -483,8 +489,9 @@ main > .section.narrow > div {
 }
 
 @media (width >= 900px) {
-  .section.offer-details .default-content-wrapper {
+  main > .section.offer-details > .default-content-wrapper {
     grid-template-columns: 1.25fr 1fr;
+    width: min(calc(100% - 64px), var(--content-width));
     padding: 40px 48px 44px;
   }
 
@@ -492,7 +499,7 @@ main > .section.narrow > div {
     grid-column: 1 / -1;
   }
 
-  .section.offer-details ul {
+  .section.offer-details .default-content-wrapper > ul {
     grid-column: 2;
     grid-row: 2 / span 4;
     align-self: start;

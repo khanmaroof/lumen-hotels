@@ -30,6 +30,16 @@
   border-radius: var(--radius-m);
 }
 
+.columns > div > .columns-img-col.is-broken {
+  aspect-ratio: 3 / 2;
+  border-radius: var(--radius-m);
+  background: linear-gradient(135deg, var(--light-color), #ebe1d0);
+}
+
+.columns > div > .columns-img-col.is-broken img {
+  visibility: hidden;
+}
+
 @media (width >= 900px) {
   .columns > div {
     align-items: flex-start;

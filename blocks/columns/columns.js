@@ -22,6 +22,13 @@ export default function decorate(block) {
         if (picWrapper && picWrapper.children.length === 1) {
           // picture is only content in column
           picWrapper.classList.add('columns-img-col');
+          // a broken image leaves a sand placeholder instead of alt text and a broken icon
+          const img = pic.querySelector('img');
+          if (img) {
+            const markBroken = () => picWrapper.classList.add('is-broken');
+            img.addEventListener('error', markBroken);
+            if (img.complete && img.currentSrc && img.naturalWidth === 0) markBroken();
+          }
         }
       }
     });
