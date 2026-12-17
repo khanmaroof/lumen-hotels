@@ -2,7 +2,7 @@
 import { bulk, clearPicks, decideHere, goOverview, goThroughOthers, openProblems, pick, select, toggleApproveAll, undoHere } from "../actions.js";
 import { $, el, icon, plural } from "../dom.js";
 import { STATUS, decisionLabel, sectionName, summary } from "../copy.js";
-import { decidedCount, groupPages, matchPages, mayChangeText, verdictLine } from "../progress.js";
+import { decidedCount, groupPages, matchPages, mayChangeText, protectedText, restorePointText, verdictLine } from "../progress.js";
 import { PILL, formatDate, hooks, info, pages, readyCount, run, state } from "../state.js";
 
 const FIRST_ROWS = 4;
@@ -13,6 +13,14 @@ const HINT = {
 };
 const ICON = { blocked: "block", warn: "warn", clean: "ok" };
 
+/** "9 pages, 17 Dec 2026, 10:00" (and what a restore did since), from the published record. */
+function publishedAbout(rec) {
+  const first = rec.publishes[0];
+  const count = new Set(rec.publishes.flatMap((e) => e.paths)).size;
+  const restored = new Set(rec.restores.flatMap((e) => e.paths)).size;
+  return `${plural(count, "page")}, ${formatDate(first.at)}${restored ? ` (${restored} restored since)` : ""}`;
+}
+
 const bar = (s) => el("div", { class: "bar", "aria-hidden": "true" }, s.parts.filter((p) => p.n > 0).map((p) => el("i", { class: `bg-${p.key}`, style: `flex:${p.n}` })));
 
 /** The heading block: the task, "About this request" and the verdict. */
@@ -22,7 +30,15 @@ export function renderOverviewTop() {
   const s = summary(rs);
   const decided = decidedCount(pages(), state.decisions, state.approveAllClean);
   const n = readyCount();
-  const about = [["Agent", `${r.agent.name ?? r.agent.id}${r.model ? ` (${r.model})` : ""}`], ["May change", mayChangeText(r.allowedChanges)]];
+  const prot = protectedText(r.protected);
+  const restore = restorePointText(r.restorePoint, r.paths?.length ?? rs.pages);
+  const about = [
+    ["Agent", `${r.agent.name ?? r.agent.id}${r.model ? ` (${r.model})` : ""}`],
+    ["May change", mayChangeText(r.allowedChanges)],
+    ...(prot ? [["Protected", prot]] : []),
+    ...(restore ? [["Restore point", restore]] : []),
+    ...(state.published?.publishes.length ? [["Published", publishedAbout(state.published)]] : []),
+  ];
   const approve = !rs.clean
     ? el("span", { class: "muted" }, "No pages are ready to publish yet")
     : state.approveAllClean

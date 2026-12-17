@@ -237,6 +237,15 @@ table.reviews { width: 100%; border-collapse: collapse; }
 table.reviews th { text-align: left; font-size: 13px; color: var(--gray-700); padding: 6px 12px; border-bottom: 1px solid var(--gray-300, #ddd); }
 table.reviews td { padding: 12px; border-bottom: 1px solid var(--gray-300, #ddd); vertical-align: top; }
 table.reviews td.what small { display: block; color: var(--gray-700); margin-top: 2px; }
+@media (max-width: 600px) { /* each review becomes a card, so the longer "Published, then restored" pill still fits at 375 px */
+  table.reviews, table.reviews tbody { display: block; }
+  table.reviews thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  table.reviews tr { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; padding: 12px 0; border-bottom: 1px solid var(--gray-300, #ddd); }
+  table.reviews td { padding: 0; border: 0; }
+  table.reviews td.what { flex-basis: 100%; }
+  table.reviews td:last-child { margin-left: auto; }
+  table.reviews td:last-child .btn { min-height: 44px; }
+}
 .steps { margin: 32px 0 0; padding-left: 20px; display: grid; gap: 4px; color: var(--gray-700); }
 button.back { margin-bottom: 4px; }
 

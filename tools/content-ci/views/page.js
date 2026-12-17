@@ -4,7 +4,8 @@ import { neighbours } from "../router.js";
 import { $, el, icon, plural } from "../dom.js";
 import { PILL, decisionOf, formatDate, hooks, info, pages, run, state } from "../state.js";
 import { renderShots, shotInfo, zoomIssue } from "./shots.js";
-import { AREAS, STATUS, areaOf, areas, decisionLabel, sectionName, summary } from "../copy.js";
+import { AREAS, STATUS, areaOf, areas, decisionLabel, historyEntry, sectionName, summary } from "../copy.js";
+import { pageEvents } from "../reviews.js";
 import { alignSegments, splitMark, wordDiff } from "../diff.js";
 import { aboutTheWords } from "../shots.js";
 
@@ -262,6 +263,7 @@ function historyTab(page) {
   const items = [
     [formatDate(r.startedAt), `${r.agent.name ?? r.agent.id} edited the page`, `Asked to \u201c${r.task}\u201d.`],
     [formatDate(state.bundle.report.generatedAt), "Tested", found ? `${plural(found, "problem")} found. Publishing is held until someone decides.` : "No problems found."],
+    ...pageEvents(state.published, page.path).map((e) => [formatDate(e.at), ...historyEntry(e)]),
     ["Now", label ? `${label}${state.saved ? "" : " (not saved yet)"}` : "Waiting for your decision", ""],
   ];
   return el("ol", { class: "history" }, items.map(([t, h, p]) => el("li", {}, el("time", {}, t), el("b", {}, h), p ? el("span", {}, p) : "")));

@@ -2,12 +2,13 @@
 // Runs offline (sample / file load / download) unless loaded as a da.live app with ?cs=<changeSetId>.
 
 import { isReviewId } from "./router.js";
-import { LOOKUP_LIMIT, LOOKUP_PARALLEL, digest, listFromDa, pool, standing } from "./reviews.js";
+import { LOOKUP_LIMIT, LOOKUP_PARALLEL, digest, listFromDa, pool, recordFrom, standing } from "./reviews.js";
 
 export const SDK_URL = "https://da.live/nx/utils/sdk.js";
 export const DA_ADMIN = "https://admin.da.live";
 export const bundlePath = (cs) => `/.content-ci/reviews/${cs}.json`;
 export const decisionsPath = (cs) => `/.content-ci/decisions/${cs}.json`;
+export const publishedPath = (cs) => `/.content-ci/published/${cs}.json`;
 
 /**
  * Inside da.live? Needs ?cs= (a review) or `embedded` (opened from the Apps page, to list reviews), and an SDK that
@@ -82,6 +83,16 @@ export async function fetchDecisionsFile(da, fetchFn = fetcher(da)) {
   return res.json();
 }
 
+/** The published record (D27) as a clean record, or null when `publish` never wrote one (older reviews) or it can't be read. */
+export async function fetchPublished(da, fetchFn = fetcher(da)) {
+  try {
+    const res = await fetchFn(sourceUrl(da, publishedPath(da.cs)), { headers: { Authorization: `Bearer ${da.token}` } });
+    return res.ok ? recordFrom(await res.json()) : null;
+  } catch {
+    return null; // the record is extra: a review without it still opens
+  }
+}
+
 /** Decisions saved earlier for this change set, so reopening a review shows them; null when none were saved. */
 export async function fetchDecisions(da, fetchFn = fetcher(da)) {
   const out = await fetchDecisionsFile(da, fetchFn);
@@ -140,10 +151,11 @@ export async function loadSummaries(da, items, { limit = LOOKUP_LIMIT, parallel 
     const one = { ...da, cs: it.cs };
     try {
       it.digest = digest(await fetchBundle(one, fetchFn));
+      const record = await fetchPublished(one, fetchFn);
       try {
-        it.standing = standing(it.digest, await fetchDecisionsFile(one, fetchFn));
+        it.standing = standing(it.digest, await fetchDecisionsFile(one, fetchFn), record);
       } catch {
-        it.standing = null; // decisions unreadable: shown as "Open", not as waiting
+        it.standing = record ? standing(it.digest, null, record) : null; // decisions unreadable: shown as "Open", not as waiting
       }
     } catch (err) {
       it.error = err.message;

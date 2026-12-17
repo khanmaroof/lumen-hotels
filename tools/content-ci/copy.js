@@ -593,7 +593,7 @@ export function maskEmail(s) {
 export const LANDING = {
   title: "Content reviews",
   intro: "Changes made by AI agents wait here until someone on your team approves them. Nothing publishes before that.",
-  filters: { waiting: "Waiting for you", saved: "Saved", all: "All" },
+  filters: { waiting: "Waiting for you", saved: "Saved", published: "Published", all: "All" },
   steps: [
     "An agent edits pages in da.live. Its changes are kept as drafts.",
     "Every changed page is tested: prices, dates, legal lines, layout and how it looks.",
@@ -612,15 +612,27 @@ export function pagesLine(d) {
 // An IMS user id (what older decisions hold) is not a name; only a real address is shown.
 const looksLikeEmail = (s) => /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(String(s ?? ""));
 
+/** Who approved, for a sentence: only a real address is shown (an IMS id is not a name). */
+export const approvedBy = (by) => { const names = (Array.isArray(by) ? by : []).filter(looksLikeEmail); return names.length ? ` Approved by ${names.join(", ")}.` : ""; };
+
+/** One History entry for a page from the published record (see `pageEvents` in reviews.js): [heading, detail]. */
+export function historyEntry(e) {
+  if (e.kind === "published") return ["Published", `Live on the site.${approvedBy(e.by)}`];
+  return e.live
+    ? ["Restored and published", "Went back to the version saved before the agent ran, and that version is live again."]
+    : ["Restored, not published", "Went back to the version saved before the agent ran. The live page still shows the published version until the restore is published."];
+}
+
 /** Where a review stands, in words (see `standing` in reviews.js). */
 export function standingText(s) {
   if (!s) return "Open to see";
+  if (s.kind === "published") return s.live === 0 ? "Published, then restored" : `Published · ${plural(s.count, "page")}`;
   if (s.kind === "partial") return `${s.decided} of ${s.total} decided`;
   if (s.kind === "saved") return looksLikeEmail(s.by) ? `Saved by ${s.by}` : "Saved";
   return "Waiting for you";
 }
 
-export const openLabel = (s) => (!s ? "Open" : s.kind === "partial" ? "Continue" : s.kind === "saved" ? "View" : "Review");
+export const openLabel = (s) => (!s ? "Open" : s.kind === "partial" ? "Continue" : s.kind === "saved" || s.kind === "published" ? "View" : "Review");
 
 /** Plain words for a failure to list the reviews. */
 export function listErrorText(message) {

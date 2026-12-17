@@ -18,7 +18,7 @@ function row(it) {
     el("td", { class: "what" }, ...task),
     el("td", {}, d ? pagesLine(d) : ""),
     el("td", {}, shortDate(d?.startedAt, it.lastModified)),
-    el("td", {}, it.error ? "" : d ? el("span", { class: `pill ${s?.kind === "saved" ? "green" : "gray"}` }, standingText(s)) : loading ? el("span", { class: "muted" }, "Not checked yet") : ""),
+    el("td", {}, it.error ? "" : d ? el("span", { class: `pill ${s?.kind === "saved" || s?.kind === "published" ? "green" : "gray"}` }, standingText(s)) : loading ? el("span", { class: "muted" }, "Not checked yet") : ""),
     el("td", {}, el("button", { type: "button", class: "btn secondary", id: `open-${it.cs}`, onclick: () => openReview(it.cs) }, it.error ? "Open" : openLabel(s)),
     ));
 }
