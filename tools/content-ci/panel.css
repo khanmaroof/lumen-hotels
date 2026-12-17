@@ -194,9 +194,9 @@ details summary { cursor: pointer; color: var(--gray-700); font-size: 13px; marg
 .seg button { border: 0; border-radius: 14px; background: none; color: var(--gray-700); padding: 2px 12px; min-height: 28px; }
 .seg button[aria-pressed="true"] { background: var(--gray-25); color: var(--gray-900); font-weight: 700; box-shadow: 0 0 0 1px var(--gray-300); }
 .shots select { min-height: 32px; border: 2px solid var(--gray-600); border-radius: 6px; padding: 2px 8px; background: var(--gray-25); color: var(--gray-900); }
-.stage { margin-top: 12px; max-height: 420px; overflow: auto; padding: 12px; background: var(--gray-75); border-radius: var(--r); }
+.stage { margin-top: 12px; max-height: min(78vh, 960px); overflow: auto; padding: 12px; background: var(--gray-75); border-radius: var(--r); }
 .stage > p { margin: 0; }
-.stage.pending { min-height: 420px; } /* keep the card at its loaded height so the buttons below do not jump */
+.stage.pending { min-height: min(60vh, 600px); } /* keep the card at its loaded height so the buttons below do not jump */
 .fig { margin: 0; min-width: 0; }
 .fig figcaption { font-size: 13px; font-weight: 700; color: var(--gray-700); margin-bottom: 4px; }
 .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
@@ -369,3 +369,18 @@ table.ov td.pick { width: 28px; }
   .ov tbody td.pick { grid-row: 1 / span 4; }
   .ov tbody tr > :not(.pick) { grid-column: 2; display: block; width: auto; border: 0; padding-top: 2px; padding-bottom: 2px; }
 }
+
+/* loader: a Spectrum-style ring in coral, no library (D10) */
+:root { --coral: #ff6a5b; }
+.loader-wrap { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 24px 0; }
+.loader-wrap.small { flex-direction: row; justify-content: flex-start; padding: 12px 0; }
+.loader { width: 40px; height: 40px; box-sizing: border-box; border: 4px solid var(--gray-300, #d5d5d5); border-top-color: var(--coral); border-radius: 50%; animation: loader-spin 0.9s linear infinite; }
+.loader-wrap.small .loader { width: 24px; height: 24px; border-width: 3px; }
+.loader-text { margin: 0; color: var(--gray-700); }
+@keyframes loader-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .loader { animation: loader-pulse 1.6s ease-in-out infinite; border-top-color: var(--coral); } @keyframes loader-pulse { 50% { opacity: 0.35; } } }
+
+/* How it looks: the pictures get the full width; the decision moves above them */
+.pv-grid.wide { grid-template-columns: minmax(0, 1fr); }
+.pv-grid.wide .pv-decide { position: static; order: -1; }
+.pv-grid.wide .swipe.phone { max-width: 480px; }

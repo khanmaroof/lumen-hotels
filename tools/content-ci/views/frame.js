@@ -1,5 +1,5 @@
 import { goFinish, openLanding } from "../actions.js";
-import { $, el, icon, plural } from "../dom.js";
+import { $, el, icon, loader, plural } from "../dom.js";
 import { formatDate, hooks, info, pages, params, readyCount, run, state } from "../state.js";
 import { renderFinish } from "./finish.js";
 import { renderOverview } from "./overview.js";
@@ -85,7 +85,7 @@ const backBtn = () => (state.canList ? el("button", { type: "button", class: "bt
 export function renderApp() {
   const app = $("app");
   if (state.view === "loading") {
-    app.replaceChildren(el("main", { class: "center", "aria-busy": "true" }, el("p", {}, "Opening the review…")));
+    app.replaceChildren(el("main", { class: "center", "aria-busy": "true" }, loader("Opening the review…")));
   } else if (state.view === "error") {
     const { message, src } = state.loadError;
     app.replaceChildren(stateCard("warn", "blocked", "This review couldn't be opened", loadErrorText(message),

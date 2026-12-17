@@ -1,6 +1,6 @@
 // The landing: the site's reviews, newest first, with where each one stands.
 import { openLanding, openReview, openSample } from "../actions.js";
-import { $, el, icon } from "../dom.js";
+import { $, el, icon, loader } from "../dom.js";
 import { LANDING, listErrorText, openLabel, pagesLine, shortDate, standingText } from "../copy.js";
 import { FILTERS, countByFilter, filterReviews } from "../reviews.js";
 import { hooks, state } from "../state.js";
@@ -34,7 +34,7 @@ function results() {
 
 function dynamic() {
   const r = reviews();
-  if (r.status === "loading" || r.status === "idle") return el("p", { class: "muted", "aria-busy": "true" }, "Looking for reviews…");
+  if (r.status === "loading" || r.status === "idle") return loader("Looking for reviews…");
   if (r.status === "offline") return el("p", { class: "muted" }, LANDING.offline);
   if (r.status === "error") {
     return el("div", { class: "banner error", role: "alert" },

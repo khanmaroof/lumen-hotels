@@ -25,3 +25,10 @@ export function icon(name, cls = "") {
   return svg;
 }
 export const STATUS_ICON = { blocked: "block", warn: "warn", clean: "ok" };
+
+/** A Spectrum-style ring loader in coral. The words stay for screen readers (and show under the ring when `show` is true). */
+export function loader(text, { small = false } = {}) {
+  return el("div", { class: `loader-wrap${small ? " small" : ""}`, role: "status", "aria-busy": "true" },
+    el("span", { class: "loader", "aria-hidden": "true" }),
+    el("p", { class: small ? "visually-hidden" : "loader-text" }, text));
+}

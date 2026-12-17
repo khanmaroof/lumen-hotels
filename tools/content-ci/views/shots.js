@@ -1,5 +1,5 @@
 import { select } from "../actions.js";
-import { $, el } from "../dom.js";
+import { $, el, loader } from "../dom.js";
 import { hooks, info, state } from "../state.js";
 import { fetchImage, samplePath } from "../mode.js";
 import { availableWidths, boxesFor, boxStyle, cropFor, cropStyle, defaultWidth, hasLookProblem, numbering, widthFor } from "../shots.js";
@@ -117,7 +117,7 @@ export function renderShots(page, sh) {
   if ([...paths].some((p) => shotState.get(p) === "error")) {
     stage.append(el("p", { class: "field-error", role: "alert" }, "The screenshots couldn't be loaded."));
   } else if (!paths.every((p) => shotUrls.has(p))) {
-    stage.append(el("p", { class: "muted", role: "status" }, "Loading screenshots…"));
+    stage.append(loader("Loading screenshots…"));
   } else {
     let crop;
     if (zoomed) {
