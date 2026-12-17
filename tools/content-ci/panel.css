@@ -1,5 +1,5 @@
-/* Review panel styles. Spectrum 2 token values as da.live (nexter.css) defines them; light by default like da.live,
-   dark with ?theme=dark. All text/background pairs are meant to meet WCAG AA (4.5:1). */
+/* Review panel styles. Spectrum 2 token values as da.live (nexter.css) defines them; light in da.live (it pins color-scheme: light), the system setting when opened on its own,
+   ?theme=light|dark|auto to force one (see panel.js). All text/background pairs are meant to meet WCAG AA (4.5:1). */
 :root {
   color-scheme: light;
   --gray-25: light-dark(#fff, #111); --gray-50: light-dark(#f8f8f8, #1b1b1b); --gray-75: light-dark(#f3f3f3, #222);
@@ -190,10 +190,9 @@ details summary { cursor: pointer; color: var(--gray-700); font-size: 13px; marg
 .shots-head h2 { font-size: 16px; font-weight: 700; color: var(--gray-900); }
 .shots-tools { display: flex; align-items: center; gap: 8px 12px; flex-wrap: wrap; }
 .shots-tools label, .shots-ctl label { font-weight: 700; color: var(--gray-900); }
-.seg { display: inline-flex; border: 2px solid var(--gray-600); border-radius: 8px; overflow: hidden; }
-.seg button { border: 0; background: none; color: var(--gray-700); padding: 2px 12px; min-height: 28px; }
-.seg button + button { border-left: 2px solid var(--gray-600); }
-.seg button[aria-pressed="true"] { background: var(--blue-200); color: var(--blue-1000); font-weight: 700; }
+.seg { display: inline-flex; gap: 4px; padding: 3px; background: var(--gray-100); border-radius: 18px; }
+.seg button { border: 0; border-radius: 14px; background: none; color: var(--gray-700); padding: 2px 12px; min-height: 28px; }
+.seg button[aria-pressed="true"] { background: var(--gray-25); color: var(--gray-900); font-weight: 700; box-shadow: 0 0 0 1px var(--gray-300); }
 .shots select { min-height: 32px; border: 2px solid var(--gray-600); border-radius: 6px; padding: 2px 8px; background: var(--gray-25); color: var(--gray-900); }
 .stage { margin-top: 12px; max-height: 420px; overflow: auto; padding: 12px; background: var(--gray-75); border-radius: var(--r); }
 .stage > p { margin: 0; }
@@ -210,7 +209,7 @@ details summary { cursor: pointer; color: var(--gray-700); font-size: 13px; marg
 .box { position: absolute; border: 2px solid #a32d2d; box-shadow: 0 0 0 2px #fff; pointer-events: none; }
 .box b { position: absolute; left: -2px; top: -2px; min-width: 20px; height: 20px; padding: 0 4px; border-radius: 10px; background: #a32d2d; color: #fff; font-size: 12px; font-weight: 700; line-height: 20px; text-align: center; }
 .box.zoomable b { pointer-events: auto; cursor: pointer; }
-.swipe { position: relative; display: grid; }
+.swipe { position: relative; display: grid; touch-action: pan-y; cursor: ew-resize; }
 .swipe.phone { max-width: 390px; margin: 0 auto; }
 .swipe > * { grid-area: 1 / 1; min-width: 0; }
 .swipe-after { background: #fff; clip-path: inset(0 0 0 var(--cut)); }
@@ -325,4 +324,39 @@ table.ov td.pick { width: 28px; }
   .prow-main { flex-wrap: wrap; }
   .prow-text { flex-basis: calc(100% - 40px); }
   .prow-main .pill:first-of-type { margin-left: 36px; }
+}
+
+/* phone (375 px is the target, 320 px is checked): compact sticky bar, one-row tabs, 44 px tap targets */
+@media (max-width: 600px) {
+  #top { padding-top: 12px; padding-bottom: 12px; }
+  #top h1 { font-size: 18px; }
+  #foot { padding: 8px 16px; gap: 6px 12px; flex-wrap: nowrap; }
+  .next { flex: 1; min-width: 0; gap: 0 12px; font-size: 13px; }
+  .next .h { flex-basis: 100%; }
+  #foot .btn { flex: none; }
+  .tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-left: -16px; margin-right: -16px; padding: 0 16px; }
+  .tabs [role="tab"] { flex: none; white-space: nowrap; min-height: 44px; }
+  .pagev, .finish { padding-left: 16px; padding-right: 16px; }
+  .pager .btn { white-space: normal; text-align: left; }
+  .pager .keys, .keys { display: none; }
+  .shots-tools { width: 100%; }
+  .shots-tools .seg { flex: 1 1 auto; }
+  .shots-tools .seg button { flex: 1; white-space: nowrap; padding: 2px 8px; }
+  .shots { padding: 12px; }
+  .links { flex-wrap: wrap; }
+  .btn, .seg button, .shots select { min-height: 44px; }
+  .btn.sm { min-height: 44px; }
+  .pair.phone { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .techtable th, .techtable td { padding: 6px 8px; overflow-wrap: anywhere; }
+  .fcards { grid-template-columns: minmax(0, 1fr); }
+  .runmeta { grid-template-columns: minmax(0, 1fr); }
+  .landing { padding-left: 16px; padding-right: 16px; }
+}
+
+/* phone: overview rows stack instead of scrolling sideways, so Details and the decision stay on screen */
+@media (max-width: 600px) {
+  .ov thead { display: none; }
+  .ov tbody tr { display: grid; grid-template-columns: 44px minmax(0, 1fr); align-items: start; }
+  .ov tbody td.pick { grid-row: 1 / span 4; }
+  .ov tbody tr > :not(.pick) { grid-column: 2; display: block; width: auto; border: 0; padding-top: 2px; padding-bottom: 2px; }
 }

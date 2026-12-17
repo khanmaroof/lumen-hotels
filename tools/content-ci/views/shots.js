@@ -106,9 +106,11 @@ export function renderShots(page, sh) {
         hooks.render();
       },
     }, w < 700 ? "Phone" : "Computer"))) : "",
-    el("label", { for: "shots-view" }, "View"),
-    el("select", { id: "shots-view", onchange: (e) => { state.shotView = e.target.value; state.focusId = "shots-view"; hooks.render(); } },
-      [["side", "Side by side"], ["swipe", "Swipe"], ["flip", "Flip"]].map(([v, t]) => el("option", { value: v, selected: state.shotView === v }, t)))));
+    el("div", { class: "seg", role: "group", "aria-label": "View" },
+      [["side", "Side by side"], ["swipe", "Swipe"], ["flip", "Flip"]].map(([v, t]) => el("button", {
+        type: "button", id: `shots-view-${v}`, "aria-pressed": String(state.shotView === v),
+        onclick: () => { state.shotView = v; state.focusId = `shots-view-${v}`; hooks.render(); },
+      }, t)))));
 
   const stage = el("div", { class: `stage${ready ? "" : " pending"}`, tabindex: "0", role: "region", "aria-label": "Screenshots of the page" });
   let extra = "";
@@ -123,7 +125,7 @@ export function renderShots(page, sh) {
       crop = cropFor(boxes, Math.max(shot.imageHeight.before, shot.imageHeight.after), 24, ZOOM_LIMITS(width).maxH, ZOOM_LIMITS(width).minH);
     }
     const frame = (which) => shotFrame(page, sh, which, crop, zoomed);
-    const fig = (which, node) => el("figure", { class: "fig" }, el("figcaption", {}, which === "before" ? "Before" : "After"), node);
+    const fig = (which, node) => el("figure", { class: "fig" }, el("figcaption", {}, which === "before" ? "Live now" : "After the change"), node);
     if (state.shotView === "swipe") {
       const swipe = el("div", { class: `swipe${phone ? " phone" : ""}`, style: `--cut:${state.shotSwipe}%` },
         el("div", { class: "swipe-before" }, frame("before")), el("div", { class: "swipe-after" }, frame("after")), el("i", { class: "swipe-line", "aria-hidden": "true" }));
@@ -135,6 +137,15 @@ export function renderShots(page, sh) {
           swipe.style.setProperty("--cut", `${state.shotSwipe}%`);
         },
       });
+      const setCut = (v) => {
+        state.shotSwipe = Math.max(0, Math.min(100, Math.round(v)));
+        range.value = String(state.shotSwipe);
+        range.setAttribute("aria-valuetext", `${state.shotSwipe}% before`);
+        swipe.style.setProperty("--cut", `${state.shotSwipe}%`);
+      };
+      const drag = (e) => { const r = swipe.getBoundingClientRect(); setCut(((e.clientX - r.left) / r.width) * 100); };
+      swipe.addEventListener("pointerdown", (e) => { if (e.button) return; swipe.setPointerCapture(e.pointerId); drag(e); });
+      swipe.addEventListener("pointermove", (e) => { if (swipe.hasPointerCapture(e.pointerId)) drag(e); });
       stage.append(swipe);
       extra = el("div", { class: "shots-ctl" }, el("label", { for: "shots-swipe" }, "Move divider between before and after"), range,
         el("span", { class: "muted" }, "Before is on the left of the line, After on the right."));
