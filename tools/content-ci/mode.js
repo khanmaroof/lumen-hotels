@@ -18,7 +18,7 @@ export async function detectDaMode({
   search,
   embedded = false,
   importSdk = (url) => import(url),
-  timeoutMs = 3000,
+  timeoutMs = 8000,
 } = {}) {
   const cs = new URLSearchParams(search ?? "").get("cs");
   if (cs ? !isReviewId(cs) : !embedded) return null;
