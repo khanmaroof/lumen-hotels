@@ -298,7 +298,7 @@ export function renderPageScreen() {
   main.append(
     renderPager(page),
     ...pageHead(page),
-    el("div", { class: "pv-grid" },
+    el("div", { class: `pv-grid${tab === "looks" ? " wide" : ""}` },
       el("div", { class: "pv-main" }, tabs, el("div", { id: "tabpanel", role: "tabpanel", "aria-labelledby": `tab-${tab}`, tabindex: "0" }, body)),
       el("aside", { class: "pv-decide", "aria-label": "Your decision" }, decisionArea(page))));
   return main;
