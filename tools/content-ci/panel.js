@@ -3,7 +3,8 @@ import { hooks, infoCache, pages, params, state } from "./state.js";
 import { hideToast, showToast } from "./toast.js";
 import { renderApp, renderFoot, renderTop } from "./views/frame.js";
 import { resetShots } from "./views/shots.js";
-import { detectDaMode, fetchBundle, fetchCanWrite, fetchDecisions, listReviews, loadSummaries, reviewerFromSdk } from "./mode.js";
+import { recordFrom } from "./reviews.js";
+import { detectDaMode, fetchBundle, fetchCanWrite, fetchDecisions, fetchPublished, listReviews, loadSummaries, reviewerFromSdk } from "./mode.js";
 import { decide, select } from "./actions.js";
 import { keyAction } from "./keys.js";
 import { SAMPLE_ID, neighbours, pageOrder, routeFromLocation } from "./router.js";
@@ -80,6 +81,7 @@ async function loadLanding(sdk) {
 async function load(route = routeFromLocation(location)) {
   state.view = "loading";
   state.bundle = null;
+  state.published = null;
   state.da = null;
   state.loadError = null;
   state.decisions = {};
@@ -112,6 +114,7 @@ async function load(route = routeFromLocation(location)) {
       if (who) { state.reviewer = who; da.identified = true; }
       state.bundle = await fetchBundle(da);
       state.canWrite = await fetchCanWrite(da);
+      state.published = await fetchPublished(da);
       src = `/.content-ci/reviews/${da.cs}.json`;
       // Reopening a saved review shows its decisions, so saving again does not silently drop them.
       try {
@@ -129,6 +132,7 @@ async function load(route = routeFromLocation(location)) {
       const res = await fetch(src);
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       state.bundle = await res.json();
+      if (params.has("published")) state.published = recordFrom(await fetch("./sample/published.json").then((r) => r.json()).catch(() => null)); // preview of a published review
       if (params.get("state") === "empty") {
         state.bundle.report = { ...state.bundle.report, pages: [], summary: { pages: 0, clean: 0, warn: 0, blocked: 0 } };
       }

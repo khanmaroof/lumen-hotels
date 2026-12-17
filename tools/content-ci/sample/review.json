@@ -535,6 +535,14 @@
         "site": "lumen-hotels",
         "ref": "main"
       },
+      "protected": [
+        "offer-price",
+        "offer-dates",
+        "legal-text"
+      ],
+      "restorePoint": {
+        "saved": 31
+      },
       "paths": [
         "/offers/spring-city-break",
         "/offers/spring-spa-weekend",

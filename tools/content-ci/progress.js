@@ -30,6 +30,18 @@ export function verdictLine({ pages, clean, warn, blocked }) {
 /** What the run was allowed to change: nothing but wording when its list is empty. */
 export const mayChangeText = (allowed) => (allowed?.length ? allowed.join(", ") : "Wording only");
 
+/** "Protected" in About this request (D28): the rule names the bundle lists, as words. Empty when it lists none. */
+export const protectedText = (rules) => (Array.isArray(rules) ? rules.filter((r) => typeof r === "string" && r) : []).map((r) => { const w = r.replace(/[-_]+/g, " ").trim(); return w.charAt(0).toUpperCase() + w.slice(1); }).join(", ");
+
+/** "Restore point" in About this request (D28), from `run.restorePoint` and the run's page count. Empty when the bundle does not say. */
+export function restorePointText(restorePoint, total) {
+  const saved = restorePoint?.saved;
+  if (!Number.isInteger(saved) || saved < 1) return "";
+  const n = Number.isInteger(total) && total > 0 ? total : saved;
+  if (saved >= n) return `Saved for ${n === 1 ? "the page" : `all ${n} pages`} before the agent ran`;
+  return `Saved for ${saved} of ${n} pages before the agent ran`;
+}
+
 /** Rows matching a "find a page" box: by title, path or why it was flagged. `text` maps a page to its searchable words. */
 export const matchPages = (pages, query, text) => {
   const q = String(query ?? "").trim().toLowerCase();

@@ -20,6 +20,7 @@ export const state = {
   loadedCs: null, // the review id the open review was loaded for (the route's, or the bundle's offline)
   reviews: { status: "idle", items: [], error: null, filter: "waiting", query: "" }, // the landing: idle | loading | ready | error | offline
   bundle: null,
+  published: null, // the published record (D27) of the open review, as `recordFrom` reads it; null when there is none
   decisions: {}, // path -> {action, override?, reason?}
   approveAllClean: false,
   selected: null,
