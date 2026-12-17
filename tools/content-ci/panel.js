@@ -10,8 +10,11 @@ import { SAMPLE_ID, neighbours, pageOrder, routeFromLocation } from "./router.js
 import { refreshLanding } from "./views/reviews.js";
 import { summary } from "./copy.js";
 
+// da.live pins color-scheme: light (nexter.css, nx2 styles.css), so inside da.live the panel is light too. Opened on its own it
+// follows the system setting. ?theme=light|dark|auto overrides either (D26).
 const theme = new URLSearchParams(location.search).get("theme");
-if (theme === "dark") document.documentElement.style.colorScheme = "dark";
+const inShell = window.parent !== window;
+document.documentElement.style.colorScheme = theme === "dark" ? "dark" : theme === "light" ? "light" : theme === "auto" || !inShell ? "light dark" : "light";
 
 function render() {
   const active = document.activeElement;
