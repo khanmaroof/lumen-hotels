@@ -21,6 +21,7 @@ export const state = {
   reviews: { status: "idle", items: [], error: null, filter: "waiting", query: "" }, // the landing: idle | loading | ready | error | offline
   bundle: null,
   published: null, // the published record (D27) of the open review, as `recordFrom` reads it; null when there is none
+  job: null, // publish or rollback through the Worker: {action, phase: confirm | running | done | error, ...} (publish.js, views/publish.js)
   decisions: {}, // path -> {action, override?, reason?}
   approveAllClean: false,
   selected: null,

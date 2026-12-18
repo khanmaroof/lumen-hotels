@@ -88,6 +88,7 @@ async function load(route = routeFromLocation(location)) {
   state.approveAllClean = false;
   state.saved = null;
   state.saveError = null;
+  state.job = null;
   infoCache.clear();
   resetShots();
   state.shotWidth = null;

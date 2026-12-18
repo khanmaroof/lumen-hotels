@@ -3,8 +3,10 @@ import { ORDER, decisionOf, hooks, pages, readyCount, state } from "./state.js";
 import { hideToast, showToast } from "./toast.js";
 import { shotState } from "./views/shots.js";
 import { planPublish } from "./plan.js";
-import { buildDecisions, saveDecisions } from "./mode.js";
-import { outcome } from "./copy.js";
+import { appendPublished, buildDecisions, saveDecisions } from "./mode.js";
+import { outcome, saveErrorText } from "./copy.js";
+import { changedPaths, planFor, publishedPaths, restoredPaths, runToEnd, withEntry, workerBase, workerErrorText } from "./publish.js";
+import { livePaths, recordFrom } from "./reviews.js";
 import { nextUndecided } from "./progress.js";
 import { SAMPLE_ID, buildHash } from "./router.js";
 
@@ -156,6 +158,85 @@ export async function saveToDa() {
   }
   state.saving = false;
   state.focusId = "save-decisions";
+  hooks.render();
+}
+
+// ---- publish and rollback through the Worker (D36) ----
+
+/** Ask first: publishing and rolling back put pages live or take them off, so they need one more click. */
+export function askJob(action) {
+  if (state.job?.phase === "running") return;
+  state.job = { action, phase: "confirm" };
+  state.focusId = "job-go";
+  hooks.render();
+}
+
+export function cancelJob() {
+  state.job = null;
+  state.focusId = "job-start";
+  hooks.render();
+}
+
+const failJob = (job, message, text, status = 0) => { state.job = { ...job, phase: "error", error: { message, text, status } }; };
+
+/** Record what the Worker did in the published record, so the landing, History and a reload show it. A failed write is reported, not fatal. */
+async function record(kind, paths) {
+  const entry = { at: new Date().toISOString(), by: [state.reviewer.trim()].filter(Boolean), paths };
+  state.published = recordFrom(withEntry(state.published, kind, entry)) ?? state.published;
+  try {
+    await appendPublished(state.da, kind, entry);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/** Save the decisions (the Worker reads the saved file), then publish in steps until the Worker says it is done. */
+export async function publishNow() {
+  const by = reviewerOrError();
+  if (!by || !state.da) return;
+  const plan = planFor(state);
+  const job = { action: "publish", phase: "running", step: "saving", total: plan.publish.length, left: plan.publish.length };
+  state.job = job;
+  hooks.render();
+  try {
+    await saveDecisions(state.da, buildDecisions(state, by, state.note));
+  } catch (err) {
+    failJob(job, err.message, saveErrorText(err.message));
+    state.focusId = "job-status";
+    hooks.render();
+    return;
+  }
+  job.step = "working";
+  hooks.render();
+  try {
+    const result = await runToEnd(state.da, "publish", { base: workerBase(location.search), onProgress: (r) => { job.left = r.remaining; hooks.render(); } });
+    const paths = publishedPaths(plan, result);
+    const recorded = paths.length ? await record("publish", paths) : true;
+    state.job = { ...job, phase: "done", result, paths, changed: changedPaths(result), recorded };
+  } catch (err) {
+    failJob(job, err.message, workerErrorText(err, "publish"), err.status);
+  }
+  state.focusId = "job-status";
+  hooks.render();
+}
+
+/** Put the pages this run published back to the version saved before the agent ran, and live again. */
+export async function rollbackNow() {
+  if (!state.da) return;
+  const live = livePaths(state.published);
+  const job = { action: "rollback", phase: "running", step: "working", total: live.length, left: live.length };
+  state.job = job;
+  hooks.render();
+  try {
+    const result = await runToEnd(state.da, "rollback", { base: workerBase(location.search), onProgress: (r) => { job.left = r.remaining; hooks.render(); } });
+    const paths = restoredPaths(live, result);
+    const recorded = paths.length ? await record("restore", paths) : true;
+    state.job = { ...job, phase: "done", result, paths, recorded };
+  } catch (err) {
+    failJob(job, err.message, workerErrorText(err, "rollback"), err.status);
+  }
+  state.focusId = "job-status";
   hooks.render();
 }
 
