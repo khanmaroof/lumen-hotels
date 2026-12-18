@@ -1,21 +1,22 @@
-// Publish and rollback through the Content CI Worker (D30, D36). DOM-free so it can be unit tested (see src/publish.test.ts).
+// Publish and rollback through the Content CI Worker (content-ci-mcp D30; D37). DOM-free so it can be unit tested (see src/publish.test.ts).
 // The Worker does the work (preview, live, restore) as technical accounts; the panel only sends the reviewer's own da.live
 // token and repeats the call until the Worker says it is done (each call handles up to 8 pages).
 
 import { planPublish } from "./plan.js";
 
-/** Dev deployment of the Worker. Override with `?worker=<url>` (https, or http on localhost). */
+/** Dev deployment of the Worker. `?worker=<url>` may only point at it or at localhost (for `wrangler dev`): the reviewer's token goes to that host. */
 export const DEFAULT_WORKER_URL = "https://content-ci-mcp-dev.mo-khan-f19.workers.dev";
 export const MAX_CALLS = 40; // 8 pages a call: well past any run, and a stop for a Worker that never reports done
 
-/** The Worker's base URL: `?worker=` when it is a safe URL, else the default. No trailing slash. */
+/** The Worker's base URL: `?worker=` when it is the default Worker or localhost, else the default. No trailing slash. */
 export function workerBase(search = "") {
   const raw = new URLSearchParams(search).get("worker");
   if (raw) {
     try {
       const u = new URL(raw);
       const local = u.hostname === "localhost" || u.hostname === "127.0.0.1" || u.hostname === "[::1]";
-      if (u.protocol === "https:" || (u.protocol === "http:" && local)) return u.origin;
+      if (local && (u.protocol === "https:" || u.protocol === "http:")) return u.origin;
+      if (u.origin === new URL(DEFAULT_WORKER_URL).origin) return u.origin;
     } catch { /* not a URL: use the default */ }
   }
   return DEFAULT_WORKER_URL;
@@ -103,8 +104,10 @@ export function workerErrorText(err, action = "publish") {
     if (/nothing was published/i.test(m)) return "Nothing was published from this run, so there is nothing to roll back.";
     return `The server can't ${doing} this run right now.`;
   }
+  if (s === 400 && /not an agent run/.test(String(err?.message))) return "This review didn't come from a run on the publishing server, so it can't be published from here. Use `content-ci publish` instead.";
   if (s === 503) return "Publishing isn't set up on the server yet. Ask whoever runs the Content CI server to finish its setup.";
   if (s >= 500) return `The server couldn't finish. Some pages may already be done; trying again picks up where it stopped.`;
+  if (s >= 400) return `The server refused to ${doing} this run (HTTP ${s}). Wait a minute and try again; if it keeps happening, check Technical details.`;
   if (/stopped making progress|too many steps/.test(String(err?.message))) return "The server stopped partway. Some pages may be done; trying again picks up where it stopped.";
   return `Couldn't reach the publishing server. Check your connection and try again; pages already done stay done. If it keeps failing, make sure this panel is opened from da.live.`;
 }

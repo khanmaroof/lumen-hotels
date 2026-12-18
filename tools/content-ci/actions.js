@@ -161,7 +161,7 @@ export async function saveToDa() {
   hooks.render();
 }
 
-// ---- publish and rollback through the Worker (D36) ----
+// ---- publish and rollback through the Worker (D37) ----
 
 /** Ask first: publishing and rolling back put pages live or take them off, so they need one more click. */
 export function askJob(action) {
@@ -180,11 +180,11 @@ export function cancelJob() {
 const failJob = (job, message, text, status = 0) => { state.job = { ...job, phase: "error", error: { message, text, status } }; };
 
 /** Record what the Worker did in the published record, so the landing, History and a reload show it. A failed write is reported, not fatal. */
-async function record(kind, paths) {
+async function record(da, kind, paths) {
   const entry = { at: new Date().toISOString(), by: [state.reviewer.trim()].filter(Boolean), paths };
-  state.published = recordFrom(withEntry(state.published, kind, entry)) ?? state.published;
+  if (state.da === da) state.published = recordFrom(withEntry(state.published, kind, entry)) ?? state.published;
   try {
-    await appendPublished(state.da, kind, entry);
+    await appendPublished(da, kind, entry);
     return true;
   } catch {
     return false;
@@ -194,14 +194,16 @@ async function record(kind, paths) {
 /** Save the decisions (the Worker reads the saved file), then publish in steps until the Worker says it is done. */
 export async function publishNow() {
   const by = reviewerOrError();
-  if (!by || !state.da) return;
+  const da = state.da;
+  if (!by || !da) return;
   const plan = planFor(state);
   const job = { action: "publish", phase: "running", step: "saving", total: plan.publish.length, left: plan.publish.length };
   state.job = job;
   hooks.render();
   try {
-    await saveDecisions(state.da, buildDecisions(state, by, state.note));
+    await saveDecisions(da, buildDecisions(state, by, state.note));
   } catch (err) {
+    if (state.da !== da) return;
     failJob(job, err.message, saveErrorText(err.message));
     state.focusId = "job-status";
     hooks.render();
@@ -210,11 +212,13 @@ export async function publishNow() {
   job.step = "working";
   hooks.render();
   try {
-    const result = await runToEnd(state.da, "publish", { base: workerBase(location.search), onProgress: (r) => { job.left = r.remaining; hooks.render(); } });
+    const result = await runToEnd(da, "publish", { base: workerBase(location.search), onProgress: (r) => { job.left = r.remaining; if (state.da === da) hooks.render(); } });
     const paths = publishedPaths(plan, result);
-    const recorded = paths.length ? await record("publish", paths) : true;
+    const recorded = paths.length ? await record(da, "publish", paths) : true;
+    if (state.da !== da) return; // the reviewer moved on; the record above went to this run's review, not the open one
     state.job = { ...job, phase: "done", result, paths, changed: changedPaths(result), recorded };
   } catch (err) {
+    if (state.da !== da) return;
     failJob(job, err.message, workerErrorText(err, "publish"), err.status);
   }
   state.focusId = "job-status";
@@ -223,17 +227,20 @@ export async function publishNow() {
 
 /** Put the pages this run published back to the version saved before the agent ran, and live again. */
 export async function rollbackNow() {
-  if (!state.da) return;
+  const da = state.da;
+  if (!da) return;
   const live = livePaths(state.published);
   const job = { action: "rollback", phase: "running", step: "working", total: live.length, left: live.length };
   state.job = job;
   hooks.render();
   try {
-    const result = await runToEnd(state.da, "rollback", { base: workerBase(location.search), onProgress: (r) => { job.left = r.remaining; hooks.render(); } });
+    const result = await runToEnd(da, "rollback", { base: workerBase(location.search), onProgress: (r) => { job.left = r.remaining; if (state.da === da) hooks.render(); } });
     const paths = restoredPaths(live, result);
-    const recorded = paths.length ? await record("restore", paths) : true;
+    const recorded = paths.length ? await record(da, "restore", paths) : true;
+    if (state.da !== da) return;
     state.job = { ...job, phase: "done", result, paths, recorded };
   } catch (err) {
+    if (state.da !== da) return;
     failJob(job, err.message, workerErrorText(err, "rollback"), err.status);
   }
   state.focusId = "job-status";

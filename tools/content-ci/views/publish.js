@@ -1,9 +1,12 @@
-// Finish: Publish and Rollback through the Worker (D36). Only in da.live; offline there is no Worker and nothing shows.
+// Finish: Publish and Rollback through the Worker (D37). Only in da.live; offline there is no Worker and nothing shows.
 import { askJob, cancelJob, publishNow, rollbackNow } from "../actions.js";
 import { el, icon, loader, plural } from "../dom.js";
 import { formatDate, info, pages, state } from "../state.js";
 import { livePaths } from "../reviews.js";
 import { planFor } from "../publish.js";
+
+/** Pages done so far, kept between 0 and the total: the Worker counts its own pages, which can differ from the plan. */
+const doneCount = (job) => Math.min(job.total, Math.max(0, job.total - (job.left ?? job.total)));
 
 const nameList = (paths) => {
   const list = paths.map((p) => pages().find((x) => x.path === p)).filter(Boolean).map((p) => info(p).name);
@@ -27,8 +30,8 @@ function jobCard(job, plan) {
   }
   if (job.phase === "running") {
     const text = job.step === "saving" ? "Saving your decisions…"
-      : job.action === "publish" ? `Publishing… ${job.total - job.left} of ${plural(job.total, "page")} done`
-        : `Rolling back… ${job.total - job.left} of ${plural(job.total, "page")} done`;
+      : job.action === "publish" ? `Publishing… ${doneCount(job)} of ${plural(job.total, "page")} done`
+        : `Rolling back… ${doneCount(job)} of ${plural(job.total, "page")} done`;
     return el("div", { class: "jobcard", id: "job-status", tabindex: "-1" }, loader(text, { small: false }), el("p", { class: "muted" }, "Keep this tab open until it finishes."));
   }
   if (job.phase === "error") {
