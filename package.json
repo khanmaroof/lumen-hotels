@@ -20,8 +20,8 @@
   },
   "homepage": "https://github.com/adobe/aem-boilerplate#readme",
   "devDependencies": {
-    "@babel/eslint-parser": "7.29.17",
-    "eslint": "8.57.1",
+    "@babel/eslint-parser": "8.1.8",
+    "eslint": "10.17.0",
     "eslint-config-airbnb-base": "15.0.0",
     "eslint-plugin-import": "2.32.0",
     "stylelint": "18.2.0",
