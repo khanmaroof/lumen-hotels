@@ -239,6 +239,33 @@ function visualCopy(f) {
 
 const KIND = { "offer-term": "Offer terms", amenity: "What's included", policy: "A policy", entity: "A name", legal: "Legal wording", other: "A detail" };
 
+/** The page in da.live was not what was live when the agent started (D39). */
+function baselineCopy(f) {
+  switch (f.ruleId) {
+    case "unpublished-before-run":
+      return {
+        headline: "This page had unpublished edits before the agent started",
+        short: "Unpublished edits from before the run",
+        why: "Someone edited the page in da.live after it was last published. Those edits aren't in this comparison, which starts from that draft, but publishing puts them live together with the agent's change.",
+        fix: "Open the page in da.live and check those edits before you approve.",
+      };
+    case "not-live-before-run":
+      return {
+        headline: "This page wasn't live before the agent started",
+        short: "Not live before the run",
+        why: "Publishing puts the whole page live, not only the agent's change. Rolling back restores it in da.live but can't take it offline.",
+        fix: "Approve only if the whole page is ready to go live.",
+      };
+    default:
+      return {
+        headline: "Couldn't check what was live before the agent started",
+        short: "Live version not checked",
+        why: "The page may have had unpublished edits in da.live. If it did, publishing puts them live too.",
+        fix: "If you're not sure, check the page's history in da.live.",
+      };
+  }
+}
+
 function semanticCopy(f) {
   const d = f.details ?? {};
   const kind = KIND[d.kind] ?? "A detail";
@@ -430,6 +457,7 @@ export function describe(f, ctx = {}) {
   else if (f.check === "visual") c = visualCopy(f);
   else if (f.check === "semantic") c = semanticCopy(f);
   else if (f.check === "health") c = healthCopy(f);
+  else if (f.check === "baseline") c = baselineCopy(f);
   else c = { headline: clean(f.message), short: clean(f.message), why: "", fix: "" };
   return { ...c, key: issueKey(f), severity: f.severity, tech: { check: f.check, rule: f.ruleId ?? f.claimType ?? "", message: f.message } };
 }
@@ -656,6 +684,7 @@ export const AREAS = {
   wording: "Wording and quality",
   looks: "How it looks",
   loads: "Page loads cleanly",
+  before: "Before the agent ran",
 };
 const LOADS_RULES = ["block-not-loaded", "block-empty", "console-error", "request-failed"];
 
@@ -666,6 +695,7 @@ export function areaOf(f) {
   if (f.check === "structure") return "structure";
   if (f.check === "visual") return "looks";
   if (f.check === "health") return LOADS_RULES.includes(rule) ? "loads" : "looks";
+  if (f.check === "baseline") return "before";
   if (f.check === "quality" && rule === "missing-disclaimer") return "legal";
   return "wording"; // quality, semantic and anything unknown
 }
