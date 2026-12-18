@@ -5,6 +5,7 @@ import { decidedCount } from "./../progress.js";
 import { planPublish } from "../plan.js";
 import { decisionsPath, publishCommand } from "../mode.js";
 import { formatDate, info, pages, run, state } from "../state.js";
+import { renderPublish } from "./publish.js";
 
 const SHOWN = 8;
 
@@ -63,11 +64,12 @@ export function renderFinish(back) {
       card("held", plan.held.length, "Not decided yet", "They keep the live version and stay in this review. Come back any time; your decisions so far are kept.", names(plan.held.map((h) => h.path))),
       card("rejected", plan.rejected.length, "Won't publish", "Their previous version was saved before the agent ran and can be restored.", names(plan.rejected))),
     ...prompts,
+    renderPublish(),
     el("section", { class: "fsave", "aria-label": "Save" },
       signer,
       el("div", { class: "field" }, el("label", { for: "note" }, "Note for your team (optional)"),
         el("textarea", { id: "note", rows: "3", value: state.note, oninput: (e) => { state.note = e.target.value; } }, state.note)),
-      el("p", { class: "muted" }, `Saving records who decided what. ${plan.publish.length ? `Then publishing runs for the ${plural(plan.publish.length, "approved page")}; nothing else goes live.` : "Nothing goes live yet."}`),
+      el("p", { class: "muted" }, `Saving records who decided what. ${state.da ? "Publish puts the approved pages live; nothing else goes live." : plan.publish.length ? `Then publishing runs for the ${plural(plan.publish.length, "approved page")}; nothing else goes live.` : "Nothing goes live yet."}`),
       readOnly ? el("p", { class: "muted", id: "read-only" }, "You can read this review but not save decisions. Ask the site owner for write access.") : "",
       save),
     el("details", { class: "fdev" }, el("summary", {}, "For developers"),

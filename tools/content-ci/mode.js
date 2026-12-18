@@ -93,6 +93,26 @@ export async function fetchPublished(da, fetchFn = fetcher(da)) {
   }
 }
 
+/**
+ * Add one entry to the published record (D27), the way `content-ci publish` and `rollback` do: read the file, append, write it back.
+ * Other fields are kept. Throws when DA refuses the write; the caller treats that as "done but not recorded".
+ */
+export async function appendPublished(da, kind, entry, fetchFn = fetcher(da)) {
+  const url = sourceUrl(da, publishedPath(da.cs));
+  const headers = { Authorization: `Bearer ${da.token}` };
+  const res = await fetchFn(url, { headers });
+  let file = {};
+  if (res.ok) {
+    try { file = await res.json(); } catch { throw new Error(`The record at ${publishedPath(da.cs)} can't be read`); } // an unreadable file is left alone, as the CLI does
+  } else if (res.status !== 404) throw new Error(`HTTP ${res.status} reading ${publishedPath(da.cs)}`);
+  const key = kind === "publish" ? "publishes" : "restores";
+  const next = { changeSetId: da.cs, ...file, [key]: [...(Array.isArray(file[key]) ? file[key] : []), kind === "publish" ? { at: entry.at, by: entry.by, paths: entry.paths } : { at: entry.at, paths: entry.paths, live: true }] };
+  const form = new FormData();
+  form.append("data", new Blob([`${JSON.stringify(next, null, 2)}\n`], { type: "application/json" }));
+  const put = await fetchFn(url, { method: "PUT", headers, body: form });
+  if (!put.ok) throw new Error(`HTTP ${put.status} writing ${publishedPath(da.cs)}`);
+}
+
 /** Decisions saved earlier for this change set, so reopening a review shows them; null when none were saved. */
 export async function fetchDecisions(da, fetchFn = fetcher(da)) {
   const out = await fetchDecisionsFile(da, fetchFn);
