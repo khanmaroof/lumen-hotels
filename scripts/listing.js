@@ -7,13 +7,18 @@
  *   sort     `lastModified` (newest first, default) or `title`
  *   index    query index to read, default /query-index.json
  *   exclude  comma separated path suffixes or fragments to leave out
- * Fetches the index (paginated with offset/limit, one cached promise per URL), drops
- * `robots: noindex` rows, the index page itself and the current page, and renders the
- * same card language as the cards block. When anything fails the block renders nothing
- * visible, only a comment for authors.
+ * Only pages of the current language are listed: the authored path is moved into the current
+ * locale (`/offers/` on a German page lists `/de/offers/`), and rows of other locales are
+ * dropped, so English lists never show /de or /fr pages. Fetches the index (paginated with
+ * offset/limit, one cached promise per URL), drops `robots: noindex` rows, the index page
+ * itself and the current page, and renders the same card language as the cards block. When
+ * anything fails the block renders nothing visible, only a comment for authors.
  */
 
 import { createOptimizedPicture, loadCSS, toClassName } from './aem.js';
+import {
+  getLocale, localeOf, localizePath, stripLocale,
+} from './i18n.js';
 
 const PAGE_SIZE = 500;
 const MAX_PAGES = 20;
@@ -114,13 +119,15 @@ export function readListingConfig(block) {
  * @returns {object[]} items: path, title, description, image, category
  */
 export function selectItems(rows, config) {
-  const prefix = `${normalise(config.path)}/`.replace(/^\/\/$/, '/');
+  const locale = getLocale();
+  // an authored path may already carry the prefix (/de/offers/) or not (/offers/)
+  const prefix = `${normalise(localizePath(stripLocale(config.path), locale))}/`.replace(/^\/\/$/, '/');
   const here = normalise(window.location.pathname);
   const items = rows
     .filter((row) => row && typeof row.path === 'string')
     .filter((row) => {
       const path = normalise(row.path);
-      return path.startsWith(prefix) && path !== here;
+      return localeOf(path) === locale && path.startsWith(prefix) && path !== here;
     })
     .filter((row) => !/noindex/i.test(row.robots || ''))
     .filter((row) => !config.exclude.some((e) => row.path.includes(e)))

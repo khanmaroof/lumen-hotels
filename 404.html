@@ -16,6 +16,18 @@
   <meta property="og:title" content="Page not found">
   <script nonce="aem" src="/scripts/scripts.js" type="module"></script>
   <script nonce="aem" type="module">
+    import { getLocale, localePrefix, t } from '/scripts/i18n.js';
+
+    // the message follows the language of the requested path (/de/..., /fr/...)
+    document.documentElement.lang = getLocale();
+    document.title = t('error.title');
+    document.querySelector('meta[property="og:title"]').content = t('error.title');
+    window.addEventListener('DOMContentLoaded', () => {
+      document.querySelector('.error-message').textContent = t('error.message');
+      const home = document.querySelector('.error-button-home');
+      home.textContent = t('error.home');
+      home.href = `${localePrefix()}/`;
+    });
     window.addEventListener('load', () => {
       if (document.referrer) {
         const { origin, pathname } = new URL(document.referrer);
@@ -23,8 +35,8 @@
           const backBtn = document.createElement('a');
           backBtn.classList.add('button', 'error-button-back');
           backBtn.href = pathname;
-          backBtn.textContent = 'Go back';
-          backBtn.title = 'Go back';
+          backBtn.textContent = t('error.back');
+          backBtn.title = t('error.back');
           const btnContainer = document.querySelector('.button-container');
           btnContainer.append(backBtn);
         }

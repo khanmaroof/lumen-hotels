@@ -36,6 +36,17 @@ Before using the aem-boilerplate, we recommend you to go through the documentati
 | `offer-list`, `location-list` | Cards built from `/query-index.json` (shared code in `scripts/listing.js`, `styles/listing.css`); pages with `robots: noindex` are skipped |
 | `fragment`, `widget` | Boilerplate fragment loader; `widget` belongs to the content-ci review panel |
 
+## Languages
+
+- English is the default at the site root (paths unchanged); German lives under `/de/`, French under `/fr/`. Every translated page mirrors the English path (`/offers/spring-spa-weekend` => `/de/offers/spring-spa-weekend`, `/` => `/de/`), and each language has its own `/de/nav`, `/de/footer`, `/fr/nav`, `/fr/footer`.
+- `scripts/i18n.js` holds the locale helpers (`getLocale`, `localePrefix`, `localizePath`, `stripLocale`, `t`) and the UI strings (aria-labels, card labels, gallery and map texts) for en / de / fr; unknown keys fall back to English. Page copy is authored content, not in code.
+- `<html lang>` follows the path. `hreflang` links (with `x-default` = English) are added after LCP from `/query-index.json`, only for languages the page exists in and never on `noindex` pages. The header language switcher links to the same page in the other languages when it is in the index, otherwise to that language's home page.
+- Listing blocks list only pages of the current language: an authored `/offers/` lists `/de/offers/` on German pages.
+- To add a language: add it to `LOCALES` and to each language block of `STRINGS` in `scripts/i18n.js` (and to `LOCALE_RE`), then publish its pages and nav / footer fragments under `/<code>/`.
+- The `-2` / `-3` `noindex` page variants (content-ci test fixtures) are English only and not translated.
+- The header uses the hamburger menu below 1200 px: the desktop row with the switcher needs about 1140 px in German and French. Page layouts keep the 900 px breakpoint.
+- Page copy is translated in content-ci (`testbench/live/i18n/`) and seeded to da.live; prices and dates keep their values in local formats.
+
 ## Content notes
 
 - Listing blocks need the index config in the site's configuration service (`content/query.yaml`, with `title`, `description`, `image`, `robots` and `lastModified`). The copy used for this site is in the content-ci repository, `testbench/live/site-config/query.yaml`.

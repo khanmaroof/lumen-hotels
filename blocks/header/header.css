@@ -1,4 +1,5 @@
-/* header and nav layout: sticky bar, hamburger overlay below 900px */
+/* header and nav layout: sticky bar, hamburger overlay below 1200px (the desktop row with the
+   language switcher needs about 1140px in German and French) */
 header .nav-wrapper {
   position: absolute;
   inset: 0 0 auto;
@@ -25,6 +26,7 @@ header nav[aria-expanded='true'] {
   grid-template:
     'hamburger brand' var(--nav-height)
     'sections sections' 1fr
+    'lang lang' auto
     'tools tools' auto / 44px 1fr;
   min-height: 100dvh;
   padding-bottom: 24px;
@@ -45,7 +47,7 @@ header nav a:any-link {
   text-decoration: none;
 }
 
-@media (width >= 900px) {
+@media (width >= 1200px) {
   header nav {
     display: flex;
     justify-content: space-between;
@@ -119,7 +121,7 @@ header nav[aria-expanded='true'] .nav-hamburger-icon::after {
   transform: rotate(-45deg);
 }
 
-@media (width >= 900px) {
+@media (width >= 1200px) {
   header nav .nav-hamburger {
     display: none;
     visibility: hidden;
@@ -162,9 +164,70 @@ header nav .nav-brand img {
   height: auto;
 }
 
-@media (width >= 900px) {
+@media (width >= 1200px) {
   header nav .nav-brand {
     font-size: 26px;
+  }
+}
+
+/* language switcher: short codes, the current one marked like the current page; in the mobile
+   menu it sits between the nav list and the Book button */
+header nav .nav-lang {
+  grid-area: lang;
+  display: none;
+}
+
+header nav[aria-expanded='true'] .nav-lang {
+  display: block;
+  margin-top: 16px;
+}
+
+header nav .nav-lang ul.nav-lang-list {
+  display: flex;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+header nav .nav-lang a.nav-lang-link:any-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: var(--radius-pill);
+  padding: 0 12px;
+  color: var(--muted-color);
+  font-size: var(--body-font-size-xs);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  transition: background-color 0.2s;
+}
+
+header nav .nav-lang a.nav-lang-link:focus-visible {
+  outline: 3px solid var(--focus-color);
+  outline-offset: -3px;
+}
+
+header nav .nav-lang a.nav-lang-link:any-link:hover {
+  background-color: var(--light-color);
+  color: var(--text-color);
+}
+
+header nav .nav-lang a.nav-lang-link[aria-current] {
+  background-color: var(--light-color);
+  color: var(--text-color);
+}
+
+@media (width >= 1200px) {
+  header nav .nav-lang {
+    display: block;
+  }
+
+  header nav[aria-expanded='true'] .nav-lang {
+    margin-top: 0;
   }
 }
 
@@ -268,7 +331,7 @@ header nav .nav-sections a[aria-current='page'] {
   text-underline-offset: 8px;
 }
 
-@media (width >= 900px) {
+@media (width >= 1200px) {
   header nav .nav-sections {
     display: block;
     visibility: visible;
