@@ -3,7 +3,7 @@ import { ORDER, decisionOf, hooks, pages, readyCount, state } from "./state.js";
 import { hideToast, showToast } from "./toast.js";
 import { shotState } from "./views/shots.js";
 import { planPublish } from "./plan.js";
-import { appendPublished, buildDecisions, saveDecisions } from "./mode.js";
+import { appendPublished, buildDecisions, fetchPublished, saveDecisions } from "./mode.js";
 import { outcome, saveErrorText } from "./copy.js";
 import { changedPaths, planFor, publishedPaths, restoredPaths, runToEnd, withEntry, workerBase, workerErrorText } from "./publish.js";
 import { livePaths, recordFrom } from "./reviews.js";
@@ -191,6 +191,12 @@ async function record(da, kind, paths) {
   }
 }
 
+/** Another call (a second tab, another reviewer) already did the work: reload the record it wrote, so the Finish screen shows it. */
+async function refreshPublished(da) {
+  const fresh = await fetchPublished(da);
+  if (fresh && state.da === da) state.published = fresh;
+}
+
 /** Save the decisions (the Worker reads the saved file), then publish in steps until the Worker says it is done. */
 export async function publishNow() {
   const by = reviewerOrError();
@@ -213,10 +219,13 @@ export async function publishNow() {
   hooks.render();
   try {
     const result = await runToEnd(da, "publish", { base: workerBase(location.search), onProgress: (r) => { job.left = r.remaining; if (state.da === da) hooks.render(); } });
-    const paths = publishedPaths(plan, result);
+    // Record only the pages these calls put live (D38): a repeat from a second tab adds no entry. Older Workers don't say, so fall back to the plan.
+    const paths = result.newly ?? publishedPaths(plan, result);
+    const already = result.newly !== undefined && !paths.length && result.published > 0;
     const recorded = paths.length ? await record(da, "publish", paths) : true;
+    if (already) await refreshPublished(da);
     if (state.da !== da) return; // the reviewer moved on; the record above went to this run's review, not the open one
-    state.job = { ...job, phase: "done", result, paths, changed: changedPaths(result), recorded };
+    state.job = { ...job, phase: "done", result, paths, changed: changedPaths(result), recorded, already };
   } catch (err) {
     if (state.da !== da) return;
     failJob(job, err.message, workerErrorText(err, "publish"), err.status);
@@ -235,10 +244,12 @@ export async function rollbackNow() {
   hooks.render();
   try {
     const result = await runToEnd(da, "rollback", { base: workerBase(location.search), onProgress: (r) => { job.left = r.remaining; if (state.da === da) hooks.render(); } });
-    const paths = restoredPaths(live, result);
+    const paths = result.newly ?? restoredPaths(live, result);
+    const already = result.newly !== undefined && !paths.length && result.restored > 0;
     const recorded = paths.length ? await record(da, "restore", paths) : true;
+    if (already) await refreshPublished(da);
     if (state.da !== da) return;
-    state.job = { ...job, phase: "done", result, paths, recorded };
+    state.job = { ...job, phase: "done", result, paths, recorded, already };
   } catch (err) {
     if (state.da !== da) return;
     failJob(job, err.message, workerErrorText(err, "rollback"), err.status);

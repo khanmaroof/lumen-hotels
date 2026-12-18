@@ -52,14 +52,18 @@ export async function callWorker(da, action, { base = workerBase(), fetchFn = fe
 
 /**
  * Call until `done`. `onProgress(result)` runs after each call. Stops with a WorkerError when a call makes no progress
- * (`remaining` did not shrink), so a stuck run cannot loop for ever. Returns the last result.
+ * (`remaining` did not shrink), so a stuck run cannot loop for ever. Returns the last result, with `newly`:
+ * the pages these calls handled themselves, when the Worker reports them (D38).
  */
 export async function runToEnd(da, action, { onProgress = () => {}, maxCalls = MAX_CALLS, ...opts } = {}) {
   let last = null;
+  let newly; // the pages these calls handled themselves (D38); stays undefined for a Worker that doesn't report them
   for (let i = 0; i < maxCalls; i++) {
     const res = await callWorker(da, action, opts);
+    const mine = res.newlyPublished ?? res.newlyRestored;
+    if (Array.isArray(mine)) newly = [...(newly ?? []), ...mine];
     onProgress(res);
-    if (res.done) return res;
+    if (res.done) return newly === undefined ? res : { ...res, newly };
     if (last && res.remaining >= last.remaining) throw new WorkerError("the server stopped making progress", 0);
     last = res;
   }
@@ -98,6 +102,7 @@ export function workerErrorText(err, action = "publish") {
   if (s === 404) return "The publishing server doesn't know this run. It may not have been submitted for review through the server.";
   if (s === 409) {
     const m = String(err?.message ?? "");
+    if (/in progress/i.test(m)) return `Someone is already publishing or rolling back this run, maybe in another tab. Nothing was done here. Wait a moment, then reload this review to see what changed.`;
     if (/rolled back/i.test(m)) return "This run was already rolled back, so it can't be published again. Ask the agent to start a new run.";
     if (/no page is approved/i.test(m)) return "None of the pages are approved for publishing. Approve at least one page and save first.";
     if (/no saved review/i.test(m)) return "The server can't find your saved decisions yet. Save the review and try again.";

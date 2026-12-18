@@ -45,6 +45,12 @@ function jobCard(job, plan) {
   const r = job.result;
   if (job.action === "publish") {
     const none = !job.paths.length;
+    if (job.already) {
+      return el("div", { class: "banner", role: "status", id: "job-status", tabindex: "-1" },
+        el("h2", {}, "Already published"),
+        el("p", {}, "These pages were already put live from this review, maybe from another tab. Nothing was published twice."),
+        el("div", { class: "actions" }, el("button", { type: "button", class: "btn quiet", id: "job-cancel", onclick: cancelJob }, "Dismiss")));
+    }
     return el("div", { class: `banner${none ? " error" : ""}`, role: "status", id: "job-status", tabindex: "-1" },
       el("h2", {}, none ? "Nothing was published" : `Published ${plural(job.paths.length, "page")}`),
       none ? el("p", {}, "Every approved page was edited after the check ran, so none of them went live.") : el("p", {}, "They're live on the site now. You can roll the whole run back below."),
@@ -53,8 +59,9 @@ function jobCard(job, plan) {
       el("div", { class: "actions" }, el("button", { type: "button", class: "btn quiet", id: "job-cancel", onclick: cancelJob }, "Dismiss")));
   }
   return el("div", { class: "banner", role: "status", id: "job-status", tabindex: "-1" },
-    el("h2", {}, job.paths.length ? `Restored ${plural(job.paths.length, "page")}` : "Nothing to restore"),
-    job.paths.length ? el("p", {}, "They went back to the version saved before the agent ran, and that version is live again.") : "",
+    el("h2", {}, job.paths.length ? `Restored ${plural(job.paths.length, "page")}` : job.already ? "Already rolled back" : "Nothing to restore"),
+    job.paths.length ? el("p", {}, "They went back to the version saved before the agent ran, and that version is live again.")
+      : job.already ? el("p", {}, "This run was already rolled back, maybe from another tab. Nothing was restored twice.") : "",
     r.needsUnpublish?.length ? el("p", {}, el("b", {}, `${plural(r.needsUnpublish.length, "page")} can't be restored automatically: `), `${nameList(r.needsUnpublish)}. The agent added ${r.needsUnpublish.length === 1 ? "it" : "them"}, so there is no earlier version. Unpublish ${r.needsUnpublish.length === 1 ? "it" : "them"} by hand in da.live.`) : "",
     job.recorded ? "" : el("p", {}, "The restore happened, but this review couldn't write its published record, so reopening it may not show it."),
     el("div", { class: "actions" }, el("button", { type: "button", class: "btn quiet", id: "job-cancel", onclick: cancelJob }, "Dismiss")));
