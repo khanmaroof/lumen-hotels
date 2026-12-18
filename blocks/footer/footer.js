@@ -1,5 +1,6 @@
 /*
- * Footer block. Loads the footer fragment (`/footer`, or the `footer` metadata value).
+ * Footer block. Loads the footer fragment (`/footer`, `/de/footer` or `/fr/footer` by language,
+ * or the `footer` metadata value, used as authored).
  *
  * Authored structure (sections, in this order):
  *   1..n-1. columns: brand blurb first, then link lists and a contact column.
@@ -11,6 +12,7 @@
 
 import { getMetadata } from '../../scripts/aem.js';
 import { loadFragment } from '../fragment/fragment.js';
+import { localePrefix } from '../../scripts/i18n.js';
 
 /**
  * loads and decorates the footer
@@ -19,7 +21,7 @@ import { loadFragment } from '../fragment/fragment.js';
 export default async function decorate(block) {
   // load footer as fragment
   const footerMeta = getMetadata('footer');
-  const footerPath = footerMeta ? new URL(footerMeta, window.location).pathname : '/footer';
+  const footerPath = footerMeta ? new URL(footerMeta, window.location).pathname : `${localePrefix()}/footer`;
   const fragment = await loadFragment(footerPath);
 
   // decorate footer DOM

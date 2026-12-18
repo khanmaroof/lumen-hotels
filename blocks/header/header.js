@@ -1,5 +1,7 @@
 /*
- * Header block. Loads the nav fragment (`/nav`, or the `nav` metadata value).
+ * Header block. Loads the nav fragment (`/nav`, `/de/nav` or `/fr/nav` by language, or the
+ * `nav` metadata value, used as authored).
+ * A language switcher (links to the same page in the other languages) is added after the nav list.
  *
  * Authored structure (three sections, in this order):
  *   1. brand: a link, or plain text, e.g. "Lumen Hotels"
@@ -11,10 +13,14 @@
  */
 
 import { getMetadata } from '../../scripts/aem.js';
+import {
+  LOCALES, getLocale, localePrefix, localizePath, findTranslations, t,
+} from '../../scripts/i18n.js';
+import { fetchIndex } from '../../scripts/listing.js';
 import { loadFragment } from '../fragment/fragment.js';
 
 // media query match that indicates mobile/tablet width
-const isDesktop = window.matchMedia('(min-width: 900px)');
+const isDesktop = window.matchMedia('(min-width: 1200px)');
 
 /**
  * Closes the open nav dropdown (desktop) or the nav menu (mobile) on Escape
@@ -84,7 +90,7 @@ function toggleMenu(nav, navSections, forceExpanded = null) {
   if (isDesktop.matches) nav.removeAttribute('aria-expanded');
   else nav.setAttribute('aria-expanded', expanded ? 'false' : 'true');
   toggleAllNavSections(navSections, expanded || isDesktop.matches ? 'false' : 'true');
-  button.setAttribute('aria-label', expanded ? 'Open navigation' : 'Close navigation');
+  button.setAttribute('aria-label', t(expanded ? 'nav.open' : 'nav.close'));
   button.setAttribute('aria-expanded', expanded ? 'false' : 'true');
 
   // enable menu collapse on escape keypress
@@ -100,13 +106,54 @@ function toggleMenu(nav, navSections, forceExpanded = null) {
 }
 
 /**
+ * Builds the language switcher: one link per language, to the same page in that language when
+ * it exists, otherwise to the home page of that language. The links start at the home pages and
+ * are upgraded once the query index (shared with the listings, cached) has arrived.
+ * @returns {Element} The switcher container
+ */
+function buildLanguageSwitcher() {
+  const current = getLocale();
+  const wrapper = document.createElement('div');
+  wrapper.className = 'nav-lang';
+  const lang = document.createElement('nav');
+  lang.setAttribute('aria-label', t('lang.label'));
+  const ul = document.createElement('ul');
+  ul.className = 'nav-lang-list';
+  const links = LOCALES.map(({ code, label }) => {
+    const li = document.createElement('li');
+    const a = document.createElement('a');
+    a.href = localizePath('/', code);
+    a.className = 'nav-lang-link';
+    a.lang = code;
+    a.hreflang = code;
+    a.textContent = code.toUpperCase();
+    a.title = label;
+    a.setAttribute('aria-label', label);
+    if (code === current) a.setAttribute('aria-current', 'true');
+    li.append(a);
+    ul.append(li);
+    return { code, a };
+  });
+  lang.append(ul);
+  wrapper.append(lang);
+
+  fetchIndex().then((rows) => {
+    const found = findTranslations(rows, window.location.pathname);
+    links.forEach(({ code, a }) => {
+      if (code !== current && found[code]) a.href = found[code];
+    });
+  }).catch(() => { /* the links keep pointing at the language home pages */ });
+  return wrapper;
+}
+
+/**
  * loads and decorates the header, mainly the nav
  * @param {Element} block The header block element
  */
 export default async function decorate(block) {
   // load nav as fragment
   const navMeta = getMetadata('nav');
-  const navPath = navMeta ? new URL(navMeta, window.location).pathname : '/nav';
+  const navPath = navMeta ? new URL(navMeta, window.location).pathname : `${localePrefix()}/nav`;
   const fragment = await loadFragment(navPath);
 
   // decorate nav DOM
@@ -121,7 +168,7 @@ export default async function decorate(block) {
     if (section) section.classList.add(`nav-${c}`);
   });
 
-  nav.setAttribute('aria-label', 'Main');
+  nav.setAttribute('aria-label', t('nav.main'));
 
   // the brand is plain text or a link, never a button
   const navBrand = nav.querySelector('.nav-brand');
@@ -185,10 +232,15 @@ export default async function decorate(block) {
     });
   }
 
+  // language switcher, between the nav list and the Book button
+  const switcher = buildLanguageSwitcher();
+  if (navTools) navTools.before(switcher);
+  else nav.append(switcher);
+
   // hamburger for mobile
   const hamburger = document.createElement('div');
   hamburger.classList.add('nav-hamburger');
-  hamburger.innerHTML = `<button type="button" aria-controls="nav" aria-label="Open navigation" aria-expanded="false">
+  hamburger.innerHTML = `<button type="button" aria-controls="nav" aria-label="${t('nav.open')}" aria-expanded="false">
       <span class="nav-hamburger-icon"></span>
     </button>`;
   hamburger.addEventListener('click', () => toggleMenu(nav, navSections));

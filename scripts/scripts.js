@@ -13,6 +13,9 @@ import {
   readBlockConfig,
   toClassName,
 } from './aem.js';
+import {
+  LOCALES, getLocale, findTranslations,
+} from './i18n.js';
 
 if (window.trustedTypes && window.trustedTypes.createPolicy) {
   const innerTT = window.trustedTypes.createPolicy('tt-inner', {
@@ -211,9 +214,11 @@ function decorateSectionMetadata(main) {
 }
 
 const CURRENCY_RE = /[€$£]\s?\d|\d[\d.,]*\s?[€$£]|\b(?:eur|usd|gbp|chf)\s?\d|\d[\d.,]*\s?(?:eur|usd|gbp|chf|euros?|dollars?|pounds?)\b|\beuros?\s?\d/i;
-const MONTH = '(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)';
-const DATE_RE = new RegExp(`\\b\\d{1,2}(?:st|nd|rd|th)?\\s+${MONTH}\\b|\\b${MONTH}\\.?\\s+\\d{1,4}\\b|\\b\\d{1,2}[./-]\\d{1,2}[./-]\\d{2,4}\\b|\\b\\d{4}-\\d{2}-\\d{2}\\b`, 'i');
-const VALIDITY_RE = /\bvalid(?:ity)?\b|\bexpires?\b|\b(?:until|till|through|thru|from|to|between)\b/i;
+const MONTH = '(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?'
+  + '|jan(?:uar)?|jänner|februar|märz|maerz|mai|juni|juli|okt(?:ober)?|dez(?:ember)?'
+  + '|janvier|févr(?:ier)?|mars|avr(?:il)?|juin|juil(?:let)?|août|sept(?:embre)?|octobre|novembre|décembre)';
+const DATE_RE = new RegExp(`\\b\\d{1,2}(?:st|nd|rd|th|er)?\\.?\\s+${MONTH}\\b|\\b${MONTH}\\.?\\s+\\d{1,4}\\b|\\b\\d{1,2}[./-]\\d{1,2}[./-]\\d{2,4}\\b|\\b\\d{4}-\\d{2}-\\d{2}\\b`, 'i');
+const VALIDITY_RE = /\bvalid(?:ity)?\b|\bexpires?\b|\b(?:until|till|through|thru|from|to|between)\b|\bg(?:ü|ue)ltig|\b(?:bis|vom|ab|zwischen)\b|\bvalables?\b|\b(?:jusqu|du|au|entre)\b/i;
 
 /**
  * Marks the price and validity sentences of `.section.offer-details` sections so CSS can
@@ -226,7 +231,7 @@ function decorateOfferDetails(main) {
   main.querySelectorAll('.section.offer-details').forEach((section) => {
     const paragraphs = [...section.querySelectorAll('.default-content-wrapper > p')]
       .filter((p) => p.textContent.trim() && !p.querySelector('picture, img'));
-    const isValidity = (p) => /\bvalid(?:ity)?\b|\bexpires?\b/i.test(p.textContent)
+    const isValidity = (p) => /\bvalid(?:ity)?\b|\bexpires?\b|\bg(?:ü|ue)ltig|\bvalables?\b/i.test(p.textContent)
       || (DATE_RE.test(p.textContent) && VALIDITY_RE.test(p.textContent));
     const priced = paragraphs.filter((p) => CURRENCY_RE.test(p.textContent));
     // a sentence that is clearly about validity only wins when nothing else has a price
@@ -257,7 +262,7 @@ export function decorateMain(main) {
  * @param {Element} doc The container element
  */
 async function loadEager(doc) {
-  document.documentElement.lang = 'en';
+  document.documentElement.lang = getLocale();
   decorateTemplateAndTheme();
   const main = doc.querySelector('main');
   if (main) {
@@ -265,6 +270,29 @@ async function loadEager(doc) {
     document.body.classList.add('appear');
     await loadSection(main.querySelector('.section'), waitForFirstImage);
   }
+}
+
+/**
+ * Adds `<link rel="alternate" hreflang>` for the languages the current page exists in, plus
+ * `x-default` (English). Reads the query index once (shared with the listings), after LCP;
+ * pages with `robots: noindex` and pages without a translation get nothing.
+ */
+async function addHreflang() {
+  if (/noindex/i.test(document.head.querySelector('meta[name="robots"]')?.content || '')) return;
+  const { fetchIndex } = await import('./listing.js');
+  const found = findTranslations(await fetchIndex(), window.location.pathname);
+  if (Object.keys(found).length < 2) return;
+  const canonical = document.head.querySelector('link[rel="canonical"]')?.href;
+  const origin = canonical ? new URL(canonical).origin : window.location.origin;
+  const add = (hreflang, path) => {
+    const link = document.createElement('link');
+    link.rel = 'alternate';
+    link.hreflang = hreflang;
+    link.href = `${origin}${path}`;
+    document.head.append(link);
+  };
+  LOCALES.forEach(({ code }) => { if (found[code]) add(code, found[code]); });
+  if (found.en) add('x-default', found.en);
 }
 
 /**
@@ -283,6 +311,7 @@ async function loadLazy(doc) {
 
   loadFooter(doc.querySelector('body > footer'));
 
+  addHreflang().catch(() => { /* hreflang is optional */ });
   import('./structured-data.js').then((m) => m.default()).catch(() => { /* structured data is optional */ });
 
   loadCSS(`${window.hlx.codeBasePath}/styles/lazy-styles.css`);

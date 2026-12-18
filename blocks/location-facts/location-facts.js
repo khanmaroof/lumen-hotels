@@ -12,6 +12,7 @@
  */
 
 import { toClassName } from '../../scripts/aem.js';
+import { t } from '../../scripts/i18n.js';
 
 /**
  * Moves the content of a value cell into the dd. A single paragraph is unwrapped so the
@@ -65,10 +66,10 @@ export default function decorate(block) {
     a.className = 'button secondary';
     a.target = '_blank';
     a.rel = 'noopener noreferrer';
-    a.append('View on map');
+    a.append(t('facts.map'));
     const hint = document.createElement('span');
     hint.className = 'location-facts-sr';
-    hint.textContent = ' (opens in a new tab)';
+    hint.textContent = t('facts.newTab');
     a.append(hint);
     p.append(a);
     out.push(p);

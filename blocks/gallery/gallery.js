@@ -14,13 +14,14 @@
  */
 
 import { createOptimizedPicture } from '../../scripts/aem.js';
+import { t } from '../../scripts/i18n.js';
 
 const label = (text, fallback) => (text || fallback);
 
 function buildLightbox(block, entries) {
   const dialog = document.createElement('dialog');
   dialog.className = 'gallery-lightbox';
-  dialog.setAttribute('aria-label', 'Image gallery');
+  dialog.setAttribute('aria-label', t('gallery.label'));
 
   const frame = document.createElement('div');
   frame.className = 'gallery-frame';
@@ -37,9 +38,9 @@ function buildLightbox(block, entries) {
     b.setAttribute('aria-label', text);
     return b;
   };
-  const close = button('gallery-close', 'Close gallery');
-  const prev = button('gallery-prev', 'Previous image');
-  const next = button('gallery-next', 'Next image');
+  const close = button('gallery-close', t('gallery.close'));
+  const prev = button('gallery-prev', t('gallery.prev'));
+  const next = button('gallery-next', t('gallery.next'));
   const count = document.createElement('p');
   count.className = 'gallery-count';
   count.setAttribute('aria-live', 'polite');
@@ -113,7 +114,7 @@ export default function decorate(block) {
     trigger.type = 'button';
     trigger.className = 'gallery-item';
     trigger.setAttribute('aria-haspopup', 'dialog');
-    trigger.setAttribute('aria-label', `Enlarge image: ${label(text || img.alt, `image ${index + 1}`)}`);
+    trigger.setAttribute('aria-label', t('gallery.enlarge', { label: label(text || img.alt, t('gallery.image', { n: index + 1 })) }));
     const picture = createOptimizedPicture(img.src, img.alt, false, [{ width: '750' }]);
     const thumb = picture.querySelector('img');
     thumb.width = 750;
