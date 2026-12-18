@@ -9,6 +9,21 @@ updates:
         dependency-type: development
       dependencies:
         dependency-type: production
+    # Major lint upgrades need a config migration: eslint 9+ drops .eslintrc and
+    # eslint-config-airbnb-base 15 supports eslint 7-8 only (see #22). Minor and patch still come.
+    ignore:
+      - dependency-name: "eslint"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@babel/eslint-parser"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "eslint-config-airbnb-base"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "eslint-plugin-import"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "stylelint"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "stylelint-config-standard"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: github-actions
     directory: /
     schedule:
