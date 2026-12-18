@@ -122,7 +122,8 @@ function buildLanguageSwitcher() {
   const links = LOCALES.map(({ code, label }) => {
     const li = document.createElement('li');
     const a = document.createElement('a');
-    a.href = localizePath('/', code);
+    // the current language links to this page, the others start at their home page
+    a.href = code === current ? window.location.pathname : localizePath('/', code);
     a.className = 'nav-lang-link';
     a.lang = code;
     a.hreflang = code;
