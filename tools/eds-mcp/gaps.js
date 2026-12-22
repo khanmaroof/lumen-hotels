@@ -13,7 +13,7 @@ export default function start({
   const $ = (id) => document.getElementById(id);
   const source = dataSource(search);
   const state = {
-    gaps: null, order: 'newest', da: null, sdkOverdue: false, draft: null,
+    gaps: null, order: 'asked', da: null, sdkOverdue: false, draft: null,
   };
   let rendered = '';
   let timer;
