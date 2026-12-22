@@ -167,7 +167,8 @@ ul {
   color: var(--gray-25);
 }
 
-.button:disabled {
+.button:disabled,
+.button[aria-disabled="true"] {
   background: var(--gray-100);
   color: var(--gray-600);
   cursor: not-allowed;

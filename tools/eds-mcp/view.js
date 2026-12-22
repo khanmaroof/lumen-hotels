@@ -7,8 +7,6 @@ export const sortGaps = (gaps, order) => [...gaps].sort(order === 'asked'
   ? (a, b) => b.count - a.count || newest(a, b)
   : newest);
 
-export const gapKey = (gap) => `${gap.source} ${gap.question}`;
-
 /** Creates an element. Children that are strings become text nodes, never markup. */
 function el(tag, attrs = {}, ...children) {
   const node = document.createElement(tag);
@@ -38,7 +36,7 @@ export function gapItem(gap, index, { canDraft, onDraft }) {
   const id = `question-${gap.status}-${index}`;
   const item = el(
     'li',
-    { class: 'gap' },
+    { class: 'gap', tabindex: '-1', 'data-question': gap.question },
     el('p', { class: 'question', id, dir: 'auto' }, gap.question),
     el(
       'p',
@@ -53,7 +51,6 @@ export function gapItem(gap, index, { canDraft, onDraft }) {
     return item;
   }
   const button = el('button', { type: 'button', class: 'button secondary', 'aria-describedby': id }, 'Create draft');
-  button.dataset.key = gapKey(gap);
   button.disabled = !canDraft;
   button.addEventListener('click', () => onDraft(gap));
   item.append(button);

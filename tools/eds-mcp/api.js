@@ -1,10 +1,10 @@
 import {
-  LOAD_TIMEOUT_MS, SAMPLE_URL, SDK_TIMEOUT_MS, SDK_URL, WORKERS,
+  LOAD_TIMEOUT_MS, SAMPLE_URL, SDK_URL, WORKERS,
 } from './config.js';
 
 export function dataSource(search) {
   const params = new URLSearchParams(search);
-  if (params.get('sample') === '1') return { url: SAMPLE_URL, label: 'Showing sample data.' };
+  if (params.get('sample') === '1') return { url: SAMPLE_URL, label: 'Showing sample data.', sample: true };
   if (params.get('env') === 'dev') return { url: `${WORKERS.dev}/gaps.json`, label: 'Showing the dev list.' };
   return { url: `${WORKERS.demo}/gaps.json`, label: '' };
 }
@@ -22,22 +22,15 @@ export async function loadGaps(url, fetchFn) {
   return gaps.filter((gap) => typeof gap?.question === 'string' && ['open', 'answered'].includes(gap.status));
 }
 
-/** The da.live app context, or null outside da.live, where the SDK never resolves. */
-export async function connectDa({
-  importSdk = (url) => import(url),
-  timeoutMs = SDK_TIMEOUT_MS,
-} = {}) {
-  let timer;
-  const timeout = new Promise((resolve) => { timer = setTimeout(resolve, timeoutMs, null); });
+/** The da.live app context. Outside da.live the SDK never resolves, and so neither does this. */
+export async function connectDa({ importSdk = (url) => import(url) } = {}) {
   try {
-    const sdk = await Promise.race([importSdk(SDK_URL).then((module) => module.default), timeout]);
+    const sdk = await (await importSdk(SDK_URL)).default;
     const { org, repo } = sdk?.context ?? {};
     const daFetch = sdk?.actions?.daFetch;
     const valid = [org, repo].every((part) => /^[a-z0-9-]+$/.test(part ?? ''));
     return valid && daFetch ? { org, repo, daFetch } : null;
   } catch {
     return null; // the list still works without the SDK; only drafts need it
-  } finally {
-    clearTimeout(timer);
   }
 }

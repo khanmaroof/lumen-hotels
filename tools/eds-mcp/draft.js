@@ -31,7 +31,8 @@ export function pageName(question) {
 const escapeHtml = (text) => text.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
 export function pageHtml(question) {
-  const text = escapeHtml(question);
+  // A stranger's direction overrides and control characters must not reach the page.
+  const text = escapeHtml(question.replace(/\s+/g, ' ').replace(/[\p{Cc}\p{Bidi_Control}]/gu, ''));
   return `<body>
   <header></header>
   <main>
@@ -52,6 +53,8 @@ export function pageHtml(question) {
 }
 
 const FORBIDDEN = 'You don\'t have permission to create pages here.';
+const NOT_CREATED = 'Nothing was created.';
+const UNKNOWN = 'The draft may not have been saved. Try again.';
 
 /**
  * Writes an unpublished page, only if none has this name.
@@ -64,20 +67,21 @@ export async function createDraft({
   const url = `${DA_ADMIN}/source${path}.html`;
   const link = `${DA_EDIT}${path}`;
   const exists = { state: 'exists', message: 'A page with this name already exists. Nothing was changed.', link };
-  const failed = (status) => ({
+  const failed = (status, outcome) => ({
     state: 'failed',
-    message: status === 403 ? FORBIDDEN : `da.live answered ${status}. Nothing was created.`,
+    message: status === 403 ? FORBIDDEN : `da.live answered ${status}. ${outcome}`,
   });
 
   const found = await daFetch(url);
   if (found.status === 200) return exists;
-  if (found.status !== 404) return failed(found.status);
+  if (found.status !== 404) return failed(found.status, NOT_CREATED);
 
   const body = new FormData();
   body.append('data', new Blob([pageHtml(question)], { type: 'text/html' }));
   // da-admin refuses the write (412) if the page appeared since the read above.
   const put = await daFetch(url, { method: 'PUT', body, headers: { 'If-None-Match': '*' } });
   if (put.status === 412) return exists;
-  if (!put.ok) return failed(put.status);
+  // Only a refusal to sign in or to write proves that nothing was saved.
+  if (!put.ok) return failed(put.status, put.status === 401 ? NOT_CREATED : UNKNOWN);
   return { state: 'created', message: 'Draft created. It is not previewed or published.', link };
 }

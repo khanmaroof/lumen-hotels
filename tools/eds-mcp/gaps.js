@@ -1,9 +1,7 @@
 import { connectDa, dataSource, loadGaps } from './api.js';
-import { DRAFT_FOLDER, POLL_MS } from './config.js';
+import { DRAFT_FOLDER, POLL_MS, SDK_TIMEOUT_MS } from './config.js';
 import { createDraft, isPageName, pageName } from './draft.js';
-import {
-  gapItem, gapKey, newTabLink, sortGaps,
-} from './view.js';
+import { gapItem, newTabLink, sortGaps } from './view.js';
 
 const UNREACHABLE = 'The question list can\'t be reached. Agents still get answers.';
 
@@ -15,7 +13,7 @@ export default function start({
   const $ = (id) => document.getElementById(id);
   const source = dataSource(search);
   const state = {
-    gaps: null, order: 'newest', da: null, connected: false, draft: null,
+    gaps: null, order: 'newest', da: null, sdkOverdue: false, draft: null,
   };
   let rendered = '';
   let timer;
@@ -27,8 +25,13 @@ export default function start({
     node.hidden = !text;
   };
 
-  const draftButton = (key) => [...document.querySelectorAll('button[data-key]')]
-    .find((button) => button.dataset.key === key);
+  // Focuses the row of a question: its button or link, else the row, else the heading it was under.
+  function focusQuestion(question, section) {
+    const row = [...document.querySelectorAll('li[data-question]')]
+      .find((item) => item.dataset.question === question);
+    const heading = section?.hidden === false ? section.querySelector('h2') : document.querySelector('h1');
+    (row?.querySelector('button:not([disabled]), a') ?? row ?? heading).focus();
+  }
 
   function openDialog(gap) {
     state.draft = { gap, busy: false };
@@ -36,7 +39,7 @@ export default function start({
     $('draft-name').value = pageName(gap.question);
     $('draft-name').disabled = false;
     $('draft-create').hidden = false;
-    $('draft-create').disabled = false;
+    $('draft-create').removeAttribute('aria-disabled');
     $('draft-cancel').textContent = 'Cancel';
     $('draft-result').replaceChildren();
     $('draft').showModal();
@@ -44,7 +47,9 @@ export default function start({
   }
 
   function render() {
-    const note = state.connected && !state.da ? 'Open this panel in da.live to create draft pages.' : '';
+    let note = '';
+    if (source.sample) note = 'Drafts are off for sample data.';
+    else if (state.sdkOverdue && !state.da) note = 'Open this panel in da.live to create draft pages.';
     setText($('mode'), [source.label, note].filter(Boolean).join(' '));
     if (!state.gaps) return;
 
@@ -52,7 +57,8 @@ export default function start({
     if (signature === rendered) return;
     rendered = signature;
 
-    const focused = document.activeElement?.dataset?.key;
+    const focused = document.activeElement?.closest('li[data-question]');
+    const section = focused?.closest('section');
     const sorted = sortGaps(state.gaps, state.order);
     const options = { canDraft: Boolean(state.da), onDraft: openDialog };
     const open = sorted.filter((gap) => gap.status === 'open');
@@ -61,11 +67,12 @@ export default function start({
     $('covered').replaceChildren(...covered.map((gap, i) => gapItem(gap, i, options)));
     $('open-section').hidden = !open.length;
     $('covered-section').hidden = !covered.length;
-    if (focused) draftButton(focused)?.focus();
 
     let summary = `${open.length} open, ${covered.length} covered by a page.`;
     if (!sorted.length) summary = 'No unanswered questions yet.';
     setText($('status'), summary);
+    // Last, so that the sections' visibility is settled.
+    if (focused) focusQuestion(focused.dataset.question, section);
   }
 
   async function refresh() {
@@ -97,19 +104,19 @@ export default function start({
       return;
     }
     draft.busy = true;
-    $('draft-create').disabled = true;
+    $('draft-create').setAttribute('aria-disabled', 'true');
     result.textContent = 'Creating the draft…';
     let outcome;
     try {
       outcome = await createDraft(state.da, name, draft.gap.question);
     } catch {
-      outcome = { state: 'failed', message: 'The draft could not be created. Try again.' };
+      outcome = { state: 'failed', message: 'The draft may not have been saved. Try again.' };
     }
     // The dialog may have been closed, or opened for another question, while da.live was answering.
     if (state.draft !== draft) return;
     draft.busy = false;
     result.textContent = outcome.message;
-    $('draft-create').disabled = false;
+    $('draft-create').removeAttribute('aria-disabled');
     if (!outcome.link) return;
     const label = outcome.state === 'created' ? 'Open the draft' : 'Open that page';
     const link = newTabLink(outcome.link, label);
@@ -124,8 +131,8 @@ export default function start({
   $('draft-form').addEventListener('submit', submit);
   $('draft-cancel').addEventListener('click', () => $('draft').close());
   $('draft').addEventListener('close', () => {
-    // A refresh may have replaced the button that opened the dialog.
-    draftButton(gapKey(state.draft.gap))?.focus();
+    // A refresh may have replaced or removed the row that opened the dialog.
+    focusQuestion(state.draft.gap.question, $('open-section'));
     state.draft = null;
   });
   document.querySelectorAll('[data-order]').forEach((button) => {
@@ -140,10 +147,16 @@ export default function start({
   document.addEventListener('visibilitychange', refresh);
 
   refresh();
-  connect().then((da) => {
-    state.da = da;
-    state.connected = true;
+  if (source.sample) return;
+  const overdue = () => {
+    state.sdkOverdue = true;
     render();
+  };
+  const overdueTimer = setTimeout(overdue, SDK_TIMEOUT_MS);
+  connect().then((da) => {
+    clearTimeout(overdueTimer);
+    state.da = da;
+    overdue();
   });
 }
 
