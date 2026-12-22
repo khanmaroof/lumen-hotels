@@ -1,0 +1,7 @@
+.library-metadata p {
+  margin: 16px 0 0;
+  border-left: 3px solid var(--gold-color);
+  padding-left: 16px;
+  color: var(--muted-color);
+  font-size: var(--body-font-size-s);
+}

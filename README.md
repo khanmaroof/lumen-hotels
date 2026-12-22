@@ -39,6 +39,7 @@ Demo site of a fictional three-hotel group (Marlow Bay, Kestrel Lake, Alderfjell
 | `location-facts` | Facts as a `dl` |
 | `quote` | One quotation with an optional attribution (`figure`); authors type the quotation marks |
 | `offer-list`, `location-list`, `story-list` | Cards built from `/query-index.json` (shared code in `scripts/listing.js`, `styles/listing.css`); pages with `robots: noindex` are skipped |
+| `library-metadata` | The author's note under an example in the block library (`/library/blocks/`), not for guest pages |
 | `fragment`, `widget` | Boilerplate fragment loader; `widget` belongs to the content-ci review panel |
 
 ## Languages
