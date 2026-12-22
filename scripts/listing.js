@@ -1,5 +1,5 @@
 /*
- * Shared listing helper for the offer-list and location-list blocks.
+ * Shared listing helper for the offer-list, location-list and story-list blocks.
  *
  * Reads rows of `key | value` from the block (the first row may be only a path):
  *   path     (required) path prefix to list, e.g. /offers/

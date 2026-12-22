@@ -1,0 +1,43 @@
+/* room to breathe when the quote sits between paragraphs */
+.section > .quote-wrapper:not(:first-child, :last-child) {
+  margin-block: 48px;
+}
+
+.quote figure {
+  max-width: 760px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+/* a short gold rule replaces the left bar of the plain blockquote */
+.quote blockquote {
+  margin: 0;
+  border: 0;
+  padding: 0;
+  font-size: var(--heading-font-size-l);
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+
+.quote blockquote::before {
+  content: '';
+  display: block;
+  width: 56px;
+  height: 3px;
+  margin: 0 auto 24px;
+  background-color: var(--gold-color);
+}
+
+.quote blockquote > :first-child {
+  margin-top: 0;
+}
+
+.quote figcaption {
+  margin-top: 16px;
+  color: var(--muted-color);
+  font-size: var(--body-font-size-s);
+}
+
+.section.dark .quote figcaption {
+  color: #b8c0c4;
+}

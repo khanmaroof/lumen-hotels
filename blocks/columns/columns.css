@@ -40,6 +40,38 @@
   visibility: hidden;
 }
 
+/* stats: big number over a muted label, 2x2 on phones */
+.columns.stats > div {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px 16px;
+  text-align: center;
+}
+
+.columns.stats p {
+  margin: 8px 0 0;
+  color: var(--muted-color);
+  font-size: var(--body-font-size-s);
+  line-height: 1.45;
+  hyphens: auto;
+}
+
+.columns.stats p:first-child {
+  margin: 0;
+  color: inherit;
+  font-family: var(--heading-font-family);
+  font-size: var(--heading-font-size-xxl);
+  line-height: 1.1;
+}
+
+.columns.stats p:first-child strong {
+  font-weight: 400;
+}
+
+.section.dark .columns.stats p + p {
+  color: #b8c0c4;
+}
+
 @media (width >= 900px) {
   .columns > div {
     align-items: flex-start;
@@ -54,5 +86,13 @@
 
   .columns.center > div {
     align-items: center;
+  }
+
+  /* one row, however many cells were authored */
+  .columns.stats > div {
+    grid-template-columns: none;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    gap: 32px;
   }
 }
