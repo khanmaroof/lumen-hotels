@@ -109,6 +109,7 @@ function toggleMenu(nav, navSections, forceExpanded = null) {
  * Builds the language switcher: one link per language, to the same page in that language when
  * it exists, otherwise to the home page of that language. The links start at the home pages and
  * are upgraded once the query index (shared with the listings, cached) has arrived.
+ * Desktop shows a globe button that opens the list; the mobile menu shows the list as a row.
  * @returns {Element} The switcher container
  */
 function buildLanguageSwitcher() {
@@ -117,7 +118,17 @@ function buildLanguageSwitcher() {
   wrapper.className = 'nav-lang';
   const lang = document.createElement('nav');
   lang.setAttribute('aria-label', t('lang.label'));
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'nav-lang-button';
+  button.setAttribute('aria-expanded', 'false');
+  button.setAttribute('aria-controls', 'nav-lang-list');
+  button.setAttribute('aria-label', `${t('lang.label')}: ${LOCALES.find(({ code }) => code === current).label} (${current.toUpperCase()})`);
+  button.innerHTML = `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+      <circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/>
+    </svg><span>${current.toUpperCase()}</span>`;
   const ul = document.createElement('ul');
+  ul.id = 'nav-lang-list';
   ul.className = 'nav-lang-list';
   const links = LOCALES.map(({ code, label }) => {
     const li = document.createElement('li');
@@ -127,16 +138,29 @@ function buildLanguageSwitcher() {
     a.className = 'nav-lang-link';
     a.lang = code;
     a.hreflang = code;
-    a.textContent = code.toUpperCase();
-    a.title = label;
-    a.setAttribute('aria-label', label);
+    a.textContent = label;
     if (code === current) a.setAttribute('aria-current', 'true');
     li.append(a);
     ul.append(li);
     return { code, a };
   });
-  lang.append(ul);
+  lang.append(button, ul);
   wrapper.append(lang);
+
+  const toggle = (expanded) => button.setAttribute('aria-expanded', expanded);
+  button.addEventListener('click', () => toggle(button.getAttribute('aria-expanded') !== 'true'));
+  wrapper.addEventListener('keydown', (e) => {
+    if (e.code === 'Escape' && button.getAttribute('aria-expanded') === 'true') {
+      toggle(false);
+      button.focus();
+    }
+  });
+  wrapper.addEventListener('focusout', (e) => {
+    if (e.relatedTarget && !wrapper.contains(e.relatedTarget)) toggle(false);
+  });
+  document.addEventListener('click', (e) => {
+    if (!wrapper.contains(e.target)) toggle(false);
+  });
 
   fetchIndex().then((rows) => {
     const found = findTranslations(rows, window.location.pathname);
@@ -235,6 +259,10 @@ export default async function decorate(block) {
 
   // language switcher, between the nav list and the Book button
   const switcher = buildLanguageSwitcher();
+  // only one dropdown is open at a time
+  switcher.querySelector('button').addEventListener('click', () => {
+    if (isDesktop.matches) toggleAllNavSections(navSections);
+  });
   if (navTools) navTools.before(switcher);
   else nav.append(switcher);
 

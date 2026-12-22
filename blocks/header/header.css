@@ -170,8 +170,8 @@ header nav .nav-brand img {
   }
 }
 
-/* language switcher: short codes, the current one marked like the current page; in the mobile
-   menu it sits between the nav list and the Book button */
+/* language switcher: a row of language names in the mobile menu, a globe button with a dropdown
+   on desktop */
 header nav .nav-lang {
   grid-area: lang;
   display: none;
@@ -182,52 +182,156 @@ header nav[aria-expanded='true'] .nav-lang {
   margin-top: 16px;
 }
 
-header nav .nav-lang ul.nav-lang-list {
-  display: flex;
-  gap: 4px;
+/* undo the bar layout, which also matches this inner nav */
+header nav .nav-lang nav {
+  display: block;
+  height: auto;
   margin: 0;
   padding: 0;
+}
+
+header nav .nav-lang .nav-lang-button {
+  display: none;
+}
+
+header nav .nav-lang ul.nav-lang-list {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 4px;
+  margin: 0;
+  border-radius: var(--radius-pill);
+  padding: 4px;
+  background-color: var(--light-color);
   list-style: none;
 }
 
 header nav .nav-lang a.nav-lang-link:any-link {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   justify-content: center;
   box-sizing: border-box;
-  min-width: 44px;
   min-height: 44px;
   border-radius: var(--radius-pill);
   padding: 0 12px;
   color: var(--muted-color);
-  font-size: var(--body-font-size-xs);
-  font-weight: 600;
-  letter-spacing: 0.04em;
+  font-size: var(--body-font-size-s);
   transition: background-color 0.2s;
 }
 
-header nav .nav-lang a.nav-lang-link:focus-visible {
+header nav .nav-lang a.nav-lang-link:any-link:hover {
+  color: var(--text-color);
+}
+
+header nav .nav-lang a.nav-lang-link[aria-current]:any-link {
+  background-color: var(--background-color);
+  box-shadow: var(--shadow-s);
+  color: var(--text-color);
+  font-weight: 600;
+}
+
+header nav .nav-lang :is(.nav-lang-button, a.nav-lang-link):focus-visible {
   outline: 3px solid var(--focus-color);
   outline-offset: -3px;
 }
 
-header nav .nav-lang a.nav-lang-link:any-link:hover {
-  background-color: var(--light-color);
-  color: var(--text-color);
-}
-
-header nav .nav-lang a.nav-lang-link[aria-current] {
-  background-color: var(--light-color);
-  color: var(--text-color);
-}
-
 @media (width >= 1200px) {
-  header nav .nav-lang {
+  header nav .nav-lang,
+  header nav[aria-expanded='true'] .nav-lang {
+    display: block;
+    position: relative;
+    margin: 0 -16px 0 0;
+  }
+
+  header nav .nav-lang .nav-lang-button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-sizing: border-box;
+    min-height: 44px;
+    margin: 0;
+    border: 0;
+    border-radius: var(--radius-pill);
+    padding: 0 14px;
+    background-color: transparent;
+    color: inherit;
+    font-family: inherit;
+    font-size: var(--body-font-size-s);
+    font-weight: 500;
+    line-height: 1;
+    cursor: pointer;
+    transition: background-color 0.2s;
+  }
+
+  header nav .nav-lang .nav-lang-button svg {
+    fill: none;
+    stroke: currentcolor;
+    stroke-width: 1.6;
+  }
+
+  header nav .nav-lang .nav-lang-button::after {
+    content: '';
+    width: 7px;
+    height: 7px;
+    margin-top: -4px;
+    border: solid currentcolor;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+    transition: transform 0.2s;
+  }
+
+  header nav .nav-lang .nav-lang-button[aria-expanded='true']::after {
+    margin-top: 4px;
+    transform: rotate(225deg);
+  }
+
+  header nav .nav-lang .nav-lang-button:hover,
+  header nav .nav-lang .nav-lang-button[aria-expanded='true'] {
+    background-color: var(--light-color);
+  }
+
+  header nav .nav-lang ul.nav-lang-list {
+    display: none;
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    z-index: 2;
+    box-sizing: border-box;
+    min-width: 184px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-m);
+    padding: 8px;
+    background-color: var(--background-color);
+    box-shadow: var(--shadow-m);
+  }
+
+  header nav .nav-lang .nav-lang-button[aria-expanded='true'] + ul.nav-lang-list {
     display: block;
   }
 
-  header nav[aria-expanded='true'] .nav-lang {
-    margin-top: 0;
+  header nav .nav-lang a.nav-lang-link:any-link {
+    justify-content: space-between;
+    border-radius: var(--radius-s);
+    color: var(--text-color);
+  }
+
+  header nav .nav-lang a.nav-lang-link:any-link:hover {
+    background-color: var(--light-color);
+  }
+
+  header nav .nav-lang a.nav-lang-link[aria-current]:any-link {
+    box-shadow: none;
+  }
+
+  /* a tick in the brand gold marks the current language */
+  header nav .nav-lang a.nav-lang-link[aria-current]::after {
+    content: '';
+    width: 6px;
+    height: 12px;
+    margin: -4px 4px 0 0;
+    border: solid var(--gold-color);
+    border-width: 0 2.5px 2.5px 0;
+    transform: rotate(45deg);
   }
 }
 
