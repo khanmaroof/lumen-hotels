@@ -27,13 +27,14 @@ Before using the aem-boilerplate, we recommend you to go through the documentati
 | `header`, `footer` | Authored in `/nav` and `/footer`; the header has a Book button, dropdowns and an accessible hamburger |
 | `hero` | `compact`, `light`; gradient fallback when there is no image |
 | `cards` | `offers`, `amenities` |
-| `columns` | `center` |
+| `columns` | `center`, `stats` (2 to 4 cells: bold number, label) |
 | `teaser` | Call-to-action banner; `light` variant, optional background picture |
 | `terms` | Legal small print as a distinct notice (a `ul`, text unchanged) |
 | `faq` | Native `details` elements |
 | `gallery` | Image grid with a native `dialog` lightbox |
 | `location-facts` | Facts as a `dl` |
-| `offer-list`, `location-list` | Cards built from `/query-index.json` (shared code in `scripts/listing.js`, `styles/listing.css`); pages with `robots: noindex` are skipped |
+| `quote` | One quotation with an optional attribution (`figure`); authors type the quotation marks |
+| `offer-list`, `location-list`, `story-list` | Cards built from `/query-index.json` (shared code in `scripts/listing.js`, `styles/listing.css`); pages with `robots: noindex` are skipped |
 | `fragment`, `widget` | Boilerplate fragment loader; `widget` belongs to the content-ci review panel |
 
 ## Languages

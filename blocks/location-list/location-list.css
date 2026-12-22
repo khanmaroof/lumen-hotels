@@ -1,4 +1,4 @@
-/* card grid: see styles/listing.css (shared with offer-list) */
+/* card grid: see styles/listing.css (shared with offer-list and story-list) */
 .location-list .listing-card-eyebrow {
   margin: 0 0 6px;
   color: var(--muted-color);

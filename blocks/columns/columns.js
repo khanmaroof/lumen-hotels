@@ -7,6 +7,7 @@
  * Variants (block classes):
  *   (default)  columns aligned to the top, stacked on mobile
  *   center     columns vertically centred (good for image beside text)
+ *   stats      band of 2 to 4 numbers: per cell a bold number paragraph and a label paragraph
  */
 
 export default function decorate(block) {
