@@ -1,0 +1,58 @@
+{
+  "env": "sample",
+  "generatedAt": "2026-12-22T12:00:00.000Z",
+  "gaps": [
+    {
+      "question": "Is there an airport transfer to Lumen Alderfjell?",
+      "source": "report",
+      "count": 3,
+      "firstSeen": "2026-12-20T09:00:00.000Z",
+      "lastSeen": "2026-12-22T11:58:00.000Z",
+      "status": "open"
+    },
+    {
+      "question": "Do you have a laundry service?",
+      "source": "search",
+      "count": 7,
+      "firstSeen": "2026-12-20T09:00:00.000Z",
+      "lastSeen": "2026-12-21T16:20:00.000Z",
+      "status": "open"
+    },
+    {
+      "question": "<script>alert(\"x\")</script> <img src=x onerror=alert(1)> [link]",
+      "source": "report",
+      "count": 1,
+      "firstSeen": "2026-12-20T09:00:00.000Z",
+      "lastSeen": "2026-12-21T10:00:00.000Z",
+      "status": "open"
+    },
+    {
+      "question": "airporttransferairporttransferairporttransferairporttransferairporttransferairporttransferairporttransferairporttransferairporttransferairporttransferairporttransferairporttransferairporttransferairpo",
+      "source": "search",
+      "count": 1,
+      "firstSeen": "2026-12-20T09:00:00.000Z",
+      "lastSeen": "2026-12-20T15:00:00.000Z",
+      "status": "open"
+    },
+    {
+      "question": "هل يوجد موقف للسيارات في الفندق؟ ‮evil",
+      "source": "report",
+      "count": 2,
+      "firstSeen": "2026-12-20T09:00:00.000Z",
+      "lastSeen": "2026-12-20T11:00:00.000Z",
+      "status": "open"
+    },
+    {
+      "question": "Do you allow dogs?",
+      "source": "search",
+      "count": 4,
+      "firstSeen": "2026-12-20T09:00:00.000Z",
+      "lastSeen": "2026-12-19T08:00:00.000Z",
+      "status": "answered",
+      "answeredBy": {
+        "canonicalUrl": "https://main--lumen-hotels--khanmaroof.aem.live/faq/stay-and-services",
+        "title": "Stay and services"
+      }
+    }
+  ]
+}
