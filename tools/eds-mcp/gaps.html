@@ -44,6 +44,9 @@
       </div>
     </form>
   </dialog>
+  <!-- da.live sends its init message once, at least 750 ms after this page's load event, and the SDK only listens once it
+       has run. A script that is waited for keeps that event back; async so that a slow SDK never holds up the list. -->
+  <script type="module" async src="https://da.live/nx/utils/sdk.js"></script>
   <script type="module" src="./gaps.js"></script>
 </body>
 </html>

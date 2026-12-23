@@ -9,6 +9,7 @@ export default function start({
   search = window.location.search,
   fetchFn = (...args) => fetch(...args),
   connect = connectDa,
+  framed = window.parent !== window,
 } = {}) {
   const $ = (id) => document.getElementById(id);
   const source = dataSource(search);
@@ -49,7 +50,10 @@ export default function start({
   function render() {
     let note = '';
     if (source.sample) note = 'Drafts are off for sample data.';
-    else if (state.sdkOverdue && !state.da) note = 'Open this panel in da.live to create draft pages.';
+    else if (state.sdkOverdue && !state.da) {
+      // `framed` is true in any frame, not only da.live's; that is accepted.
+      note = framed ? 'If Create draft stays off, reload the page.' : 'Open this panel in da.live to create draft pages.';
+    }
     setText($('mode'), [source.label, note].filter(Boolean).join(' '));
     if (!state.gaps) return;
 
