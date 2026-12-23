@@ -13,11 +13,13 @@
     <p class="muted">Questions come from visiting agents. They are public and unverified.</p>
     <p id="mode" class="muted" hidden></p>
     <p id="error" class="banner" role="alert" hidden></p>
-    <div class="toolbar" role="group" aria-label="Sort questions">
-      <button type="button" class="toggle" data-order="asked" aria-pressed="true">Most asked</button>
-      <button type="button" class="toggle" data-order="newest" aria-pressed="false">Newest</button>
+    <div class="toolbar">
+      <div class="segmented" role="group" aria-label="Sort questions">
+        <button type="button" class="segment" data-order="asked" aria-pressed="true">Most asked</button>
+        <button type="button" class="segment" data-order="newest" aria-pressed="false">Newest</button>
+      </div>
+      <p id="status" class="muted" role="status">Loading questions…</p>
     </div>
-    <p id="status" class="muted" role="status">Loading questions…</p>
     <section id="open-section" aria-labelledby="open-title" hidden>
       <h2 id="open-title" tabindex="-1">Open</h2>
       <ul id="open"></ul>
