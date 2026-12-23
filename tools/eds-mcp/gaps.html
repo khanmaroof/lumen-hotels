@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <title>Unanswered agent questions</title>
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="https://da.live/nx2/styles/fonts/adobe-clean-regular.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="https://da.live/nx2/styles/fonts/adobe-clean-bold.woff2">
   <link rel="stylesheet" href="./gaps.css">
 </head>
 <body>
@@ -13,11 +15,13 @@
     <p class="muted">Questions come from visiting agents. They are public and unverified.</p>
     <p id="mode" class="muted" hidden></p>
     <p id="error" class="banner" role="alert" hidden></p>
-    <div class="toolbar" role="group" aria-label="Sort questions">
-      <button type="button" class="toggle" data-order="asked" aria-pressed="true">Most asked</button>
-      <button type="button" class="toggle" data-order="newest" aria-pressed="false">Newest</button>
+    <div class="toolbar">
+      <div class="segmented" role="group" aria-label="Sort questions">
+        <button type="button" class="segment" data-order="asked" aria-pressed="true">Most asked</button>
+        <button type="button" class="segment" data-order="newest" aria-pressed="false">Newest</button>
+      </div>
+      <p id="status" class="muted" role="status">Loading questions…</p>
     </div>
-    <p id="status" class="muted" role="status">Loading questions…</p>
     <section id="open-section" aria-labelledby="open-title" hidden>
       <h2 id="open-title" tabindex="-1">Open</h2>
       <ul id="open"></ul>

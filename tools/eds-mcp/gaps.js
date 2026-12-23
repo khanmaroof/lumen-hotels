@@ -75,6 +75,7 @@ export default function start({
     let summary = `${open.length} open, ${covered.length} covered by a page.`;
     if (!sorted.length) summary = 'No unanswered questions yet.';
     setText($('status'), summary);
+    $('status').classList.toggle('empty', !sorted.length);
     // Last, so that the sections' visibility is settled.
     if (focused) focusQuestion(focused.dataset.question, section);
   }
@@ -150,6 +151,8 @@ export default function start({
   });
   document.addEventListener('visibilitychange', refresh);
 
+  // The list's name is known before the list is, so it does not push the page down later.
+  render();
   refresh();
   if (source.sample) return;
   const overdue = () => {
