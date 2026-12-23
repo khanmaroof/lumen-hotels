@@ -21,6 +21,8 @@
   <div id="app"><main aria-busy="true" class="center"><p>Opening the review…</p></main></div>
   <footer id="foot" hidden></footer>
   <div id="toast" role="status" aria-live="polite"></div>
+  <!-- Loaded here too, so that the page's load event waits for the SDK: da.live posts its ready message once, 750 ms after load. -->
+  <script type="module" async src="https://da.live/nx/utils/sdk.js"></script>
   <script type="module" src="./panel.js"></script>
 </body>
 </html>
