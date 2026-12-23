@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Unanswered agent questions</title>
+  <link rel="stylesheet" href="./gaps.css">
+</head>
+<body>
+  <main id="gaps">
+    <h1 tabindex="-1">Unanswered agent questions</h1>
+    <p class="muted">Questions come from visiting agents. They are public and unverified.</p>
+    <p id="mode" class="muted" hidden></p>
+    <p id="error" class="banner" role="alert" hidden></p>
+    <div class="toolbar" role="group" aria-label="Sort questions">
+      <button type="button" class="toggle" data-order="asked" aria-pressed="true">Most asked</button>
+      <button type="button" class="toggle" data-order="newest" aria-pressed="false">Newest</button>
+    </div>
+    <p id="status" class="muted" role="status">Loading questions…</p>
+    <section id="open-section" aria-labelledby="open-title" hidden>
+      <h2 id="open-title" tabindex="-1">Open</h2>
+      <ul id="open"></ul>
+    </section>
+    <section id="covered-section" aria-labelledby="covered-title" hidden>
+      <h2 id="covered-title" tabindex="-1">A page now covers this</h2>
+      <ul id="covered"></ul>
+    </section>
+  </main>
+  <dialog id="draft" aria-labelledby="draft-title">
+    <form id="draft-form" novalidate>
+      <h2 id="draft-title">Create a draft page</h2>
+      <p id="draft-question" class="question" dir="auto"></p>
+      <label for="draft-name">Page name</label>
+      <div class="name">
+        <span id="draft-folder"></span>
+        <input id="draft-name" autocomplete="off" spellcheck="false" aria-describedby="draft-folder draft-hint">
+      </div>
+      <p id="draft-hint" class="muted">The page is saved as a draft. It is not previewed or published.</p>
+      <p id="draft-result" role="status"></p>
+      <div class="actions">
+        <button type="button" id="draft-cancel" class="button secondary">Cancel</button>
+        <button type="submit" id="draft-create" class="button accent">Create draft</button>
+      </div>
+    </form>
+  </dialog>
+  <!-- da.live sends its init message once, at least 750 ms after this page's load event, and the SDK only listens once it
+       has run. A script that is waited for keeps that event back; async so that a slow SDK never holds up the list. -->
+  <script type="module" async src="https://da.live/nx/utils/sdk.js"></script>
+  <script type="module" src="./gaps.js"></script>
+</body>
+</html>
