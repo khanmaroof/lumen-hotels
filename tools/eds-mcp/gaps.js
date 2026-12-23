@@ -151,6 +151,8 @@ export default function start({
   });
   document.addEventListener('visibilitychange', refresh);
 
+  // The list's name is known before the list is, so it does not push the page down later.
+  render();
   refresh();
   if (source.sample) return;
   const overdue = () => {
