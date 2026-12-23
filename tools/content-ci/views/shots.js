@@ -146,6 +146,7 @@ export function renderShots(page, sh) {
       const drag = (e) => { const r = swipe.getBoundingClientRect(); setCut(((e.clientX - r.left) / r.width) * 100); };
       swipe.addEventListener("pointerdown", (e) => { if (e.button) return; swipe.setPointerCapture(e.pointerId); drag(e); });
       swipe.addEventListener("pointermove", (e) => { if (swipe.hasPointerCapture(e.pointerId)) drag(e); });
+      swipe.addEventListener("dragstart", (e) => e.preventDefault()); // else the browser drags the image and cancels the pointer
       stage.append(swipe);
       extra = el("div", { class: "shots-ctl" }, el("label", { for: "shots-swipe" }, "Move divider between before and after"), range,
         el("span", { class: "muted" }, "Before is on the left of the line, After on the right."));

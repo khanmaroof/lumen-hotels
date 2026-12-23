@@ -12,7 +12,7 @@ export const publishedPath = (cs) => `/.content-ci/published/${cs}.json`;
 
 /**
  * Inside da.live? Needs ?cs= (a review) or `embedded` (opened from the Apps page, to list reviews), and an SDK that
- * resolves within `timeoutMs`. Offline, with neither, the SDK is not even requested.
+ * resolves within `timeoutMs`. Offline, with neither, the SDK is not waited for.
  * @returns {Promise<null | {cs: string | null, org: string, repo: string, token: string, context: object, actions?: object}>}
  */
 export async function detectDaMode({
