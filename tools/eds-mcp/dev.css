@@ -1,17 +1,98 @@
 /* Only for ?env=dev, on top of gaps.css, whose values it uses. */
 .also,
-.advice,
+.wording,
+.todo,
+.waiting,
 .row-actions {
   grid-column: 1 / -1;
   overflow-wrap: anywhere;
 }
 
-.advice {
+.also,
+.wording,
+.waiting {
   max-width: 80ch;
 }
 
 .waiting {
   color: var(--gray-700);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* What the author does: a tinted box with labelled parts, in a readable width. */
+.todo {
+  max-width: 640px;
+  margin-top: 8px;
+  padding: 4px 16px;
+  border-radius: 8px;
+  background: var(--gray-75);
+  color: var(--gray-900);
+}
+
+.todo dl {
+  margin: 0;
+}
+
+.todo-row {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr);
+  gap: 4px 16px;
+  padding: 12px 0;
+}
+
+.todo-row + .todo-row {
+  border-top: 1px solid var(--gray-200);
+}
+
+.todo dt {
+  font-weight: 700;
+}
+
+.todo dd {
+  margin: 0;
+}
+
+/* Blue-900 is 4.3:1 on this tint; blue-1000 is 5.7:1. */
+.todo a {
+  color: var(--blue-1000);
+}
+
+.hint {
+  display: block;
+  color: var(--gray-700);
+}
+
+.chip {
+  display: inline-block;
+  margin: 0 4px 4px 0;
+  padding: 0 8px;
+  border-radius: 8px;
+  background: var(--gray-25);
+  box-shadow: inset 0 0 0 1px var(--gray-500);
+  font-weight: 700;
+}
+
+/* A status: said in words (the bold start of the line); the bar only adds to it. */
+.todo-row.stale dd {
+  padding-left: 12px;
+  border-left: 4px solid var(--red-900);
+}
+
+@media (width < 600px) {
+  .todo-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
 }
 
 .row-actions {
@@ -48,7 +129,63 @@ a.button.accent:hover {
   color: var(--gray-900);
 }
 
-/* "Same fact elsewhere": a section of its own, after the lists. */
+/*
+ * The difference line above the lists. Its height is reserved for the longest text it can show,
+ * so a poll that changes the words moves nothing: two lines of 21px when wide, three when narrow.
+ */
+#differences {
+  margin-top: 16px;
+}
+
+.diff-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  align-items: flex-start;
+}
+
+.diff-line {
+  flex: 0 1 80ch;
+  min-height: 63px;
+  overflow-wrap: anywhere;
+}
+
+.diff-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.diff-actions button:first-child {
+  /* "Show new result" is longer than "Details": the other button must not move. */
+  min-width: 9rem;
+}
+
+.diff-panel {
+  max-width: 800px;
+  margin-top: 8px;
+  padding: 8px 16px 16px;
+  border-radius: 8px;
+  background: var(--gray-75);
+  color: var(--gray-900);
+  overflow-wrap: anywhere;
+}
+
+.diff-panel a {
+  color: var(--blue-1000);
+}
+
+@media (width >= 600px) {
+  .diff-line {
+    min-height: 42px;
+  }
+
+  /* The buttons are 32px high: centred on the line's first row. */
+  .diff-actions {
+    margin-top: -6px;
+  }
+}
+
 #copies-form {
   display: grid;
   gap: 16px;
@@ -56,7 +193,7 @@ a.button.accent:hover {
   margin-top: 16px;
 }
 
-#copies-section [role="status"] {
+#diff-check [role="status"] {
   margin-top: 16px;
 }
 
@@ -105,4 +242,58 @@ a.button.accent:hover {
   background: var(--red-100);
   box-shadow: inset 0 0 0 1px var(--red-900);
   color: var(--red-900);
+}
+
+/* A suggested text opens below the buttons, in the same kind of box; closed, it takes no room. */
+.suggest {
+  margin-top: 8px;
+}
+
+.suggest[hidden] {
+  display: none;
+}
+
+.sug-question,
+.sug-answer {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.sug-question {
+  font-weight: 700;
+}
+
+/* Said in words as well as drawn: the label "blank" and a dashed outline, so that colour is not the only sign. */
+.blank {
+  display: inline-block;
+  padding: 0 6px;
+  border: 1px dashed var(--gray-700);
+  border-radius: 4px;
+  background: var(--yellow-100, #fff6d6);
+  color: var(--gray-900);
+}
+
+.blank-tag {
+  font-size: 0.75em;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.related,
+.cells {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.related li + li,
+.cells li + li {
+  margin-top: 4px;
+}
+
+.cell-name {
+  display: inline-block;
+  min-width: 5rem;
+  font-weight: 700;
 }

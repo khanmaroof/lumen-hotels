@@ -48,68 +48,241 @@ const list = (texts) => texts.flatMap((text, i) => (i ? [', ', el('bdi', {}, tex
 /** The title without the site's name, cut as the Worker cuts the titles it suggests. */
 const shortTitle = (title) => /^(.*)\s[|\u2013\u2014-]\s/.exec(title)?.[1] ?? title;
 
+const WHERE = 'Where to answer';
+const WORDS = 'Words to include';
+const LAST = 'Last page change';
+const SHEET_LAST = 'Last sheet change';
+const q = (title) => ['"', el('bdi', {}, title), '"'];
+
+/** The words as chips; between them a comma that only a screen reader says. */
+const chips = (words) => el('span', { class: 'chips' }, ...words.flatMap((word, i) => [
+  ...(i ? [el('span', { class: 'sr-only' }, ', ')] : []),
+  el('bdi', { class: 'chip' }, word),
+]));
+
+const whereTo = (...content) => ({ label: WHERE, content });
+const words = (missing, hint) => ({
+  label: WORDS,
+  content: [chips(missing), ...(hint ? [el('span', { class: 'hint' }, hint)] : [])],
+});
 /**
- * What to do about an open question: lines of text, and which of the buttons help. `edited` is true
- * when the page or sheet changed after the author opened it from here; any other change may have
- * nothing to do with the question.
+ * Only a change the author made from here is called not enough, and then not by colour alone: the
+ * status is the first word of the line, in bold. Any other change is shown neutrally.
+ */
+function lastChange(label, changed, tail, edited) {
+  if (!edited) return { label, content: [`${at(changed)}. ${tail}`] };
+  return {
+    label,
+    content: [el('strong', {}, 'Not enough yet. '), `Changed ${at(changed)}. ${tail}`],
+    status: true,
+  };
+}
+
+const PAGE_HINT = 'Assistants find the answer only if the page has these words.';
+
+function sheetAdvice({
+  title, missing, changed, hasRow, blank,
+}, edited) {
+  const open = 'Open sheet';
+  if (blank) {
+    return { rows: [whereTo('Sheet ', ...q(title), ' is published with a blank still in a row ([FILL IN ...]). Fill it in and publish again.')], open };
+  }
+  if (hasRow) {
+    return { rows: [whereTo('Sheet ', ...q(title), '. The row for this is not filled in yet. Fill in or correct it, then preview and publish.')], open };
+  }
+  if (edited && missing.length) {
+    return {
+      rows: [
+        whereTo('Sheet ', ...q(title), '. If the sheet cannot say it, put the question and answer on a page.'),
+        words(missing),
+        lastChange(SHEET_LAST, changed, 'No row has all of this.', true),
+      ],
+      open,
+    };
+  }
+  const rows = [whereTo('Sheet ', ...q(title), ' (probably). Add or change a row, then preview and publish.')];
+  if (missing.length) rows.push(words(missing, 'The closest row lacks these.'));
+  if (missing.length && changed) rows.push(lastChange(SHEET_LAST, changed, 'Still no such row.', false));
+  return { rows, open };
+}
+
+/**
+ * What to do about an open question: the labelled parts of the box, and which of the buttons help.
+ * `edited` is true when the page or sheet changed after the author opened it from here; any other
+ * change may have nothing to do with the question.
  */
 function advice({ suggestion, wordingOf }, draft, edited) {
+  if (suggestion?.blank && suggestion.kind !== 'sheet') {
+    return {
+      rows: [whereTo(...q(suggestion.title), ' is published with a blank still in it ([FILL IN ...]). Fill it in and publish again.')],
+      open: 'Open page',
+      noDraft: true,
+    };
+  }
   if (suggestion?.noAnswer) {
     return {
-      lines: [['A page with this question is published, but it has no answer yet. Write the answer below the question, then preview and publish.']],
+      rows: [whereTo(...q(suggestion.title), ' has the question but no answer yet. Write the answer below the question, then preview and publish.')],
       open: 'Open page',
       noDraft: true,
     };
   }
   if (draft) {
     return {
-      lines: [['Draft created, not published. Write the answer below the question, then preview and publish.']],
+      rows: [whereTo('Your draft, not published. Write the answer below the question, then preview and publish.')],
       open: 'Open the draft',
       noDraft: true,
     };
   }
-  if (suggestion === undefined) return { lines: [] };
-  if (suggestion === null) return { lines: [['No page on this site fits this question.']] };
+  if (suggestion === undefined) return { rows: [whereTo('Not worked out yet. The next update shows it.')] };
+  if (suggestion === null) {
+    return { rows: [whereTo('No page on this site fits. Create a draft page.')], primaryDraft: true };
+  }
+  if (suggestion.kind === 'sheet') return sheetAdvice(suggestion, edited);
 
   const {
-    kind, title, missing, changed, unsure, hasRow,
+    title, missing, changed, unsure, known,
   } = suggestion;
-  if (kind === 'sheet') {
-    if (hasRow) {
-      return { lines: [[`The sheet "${title}" has a row for this, but it does not answer yet. Fill in or correct that row, then preview and publish.`]], open: 'Open sheet' };
-    }
-    if (edited && missing.length) {
-      return { lines: [[`The sheet changed on ${at(changed)}, but no row has all of this. If the sheet cannot say it, put the question and answer on a page.`]], open: 'Open sheet' };
-    }
-    const lines = [[`This probably belongs in the sheet "${title}". Add or change the row, then preview and publish.`]];
-    if (missing.length) lines.push(['The closest row lacks: ', ...list(missing), '.']);
-    if (missing.length && changed) lines.push([`The sheet changed on ${at(changed)}, and still has no such row.`]);
-    return { lines, open: 'Open sheet' };
-  }
   if (!missing.length) {
-    return { lines: [[`"${title}" has all these words, but an assistant said it does not answer. Make the answer clearer there.`]], open: 'Open page' };
+    return { rows: [whereTo(...q(title), ' has all the words, but an assistant said it does not answer. Make the answer clearer there.')], open: 'Open page' };
   }
   const page = { open: 'Open page', copy: true, unsure };
+  // A typed value the page has: the author adds the words near it and does not type a second copy.
+  const already = known
+    ? [{ label: 'Already on the page', content: [el('bdi', {}, `${known.label}: ${known.value}`), '. The missing words belong near it.'] }]
+    : [];
+  const stale = changed ? [lastChange(LAST, changed, edited ? 'It still lacks these words.' : 'These words are still missing.', edited)] : [];
   if (edited) {
-    return { ...page, lines: [[`"${title}" changed on ${at(changed)}, but still lacks: `, ...list(missing), '. Add them, or copy the guest\'s question onto the page.']] };
+    return { ...page, rows: [whereTo(...q(title), '. Add the missing words, or copy the guest\'s question onto the page.'), words(missing), ...already, ...stale] };
   }
   // The page answers the question already, so its change is most likely that answer.
-  if (wordingOf && !unsure) return { ...page, lines: [[`Add to "${title}", then preview and publish: `, ...list(missing), '.']] };
-  const lines = unsure
-    ? [[`No page clearly fits. The closest is "${title}", which lacks: `, ...list(missing), '. If the answer belongs there, add the guest\'s question and your answer; otherwise create a draft.']]
-    : [
-      [`This probably belongs on "${title}". Add the guest's question and your answer there, then preview and publish.`],
-      ['Not on that page yet: ', ...list(missing), '. Assistants find the answer only if the page has these words.'],
-    ];
-  if (changed) lines.push([`The page changed on ${at(changed)}, and still lacks these words.`]);
-  return { ...page, lines };
+  if (wordingOf && !unsure) {
+    return { ...page, rows: [whereTo(...q(title), '. Add the words below, then preview and publish.'), words(missing, PAGE_HINT), ...already] };
+  }
+  const first = unsure
+    ? whereTo('No page clearly fits. Closest: ', ...q(title), '. If the answer belongs there, add the guest\'s question and your answer. Otherwise create a draft.')
+    : whereTo(...q(title), ' (probably). Add the guest\'s question and your answer there, then preview and publish.');
+  return { ...page, rows: [first, words(missing, PAGE_HINT), ...already, ...stale] };
+}
+
+/** The blank a suggested text leaves; the rest of it is the guest's or the site's writing. */
+const BLANK = /(\[FILL IN(?::[^\]]*)?\])/u;
+/** Spaces da.live asks about when they are pasted. */
+const ODD_SPACES = /[\u00A0\u202F\u2007\u2009]/gu;
+
+/** The text for the clipboard: plain spaces, and no line da.live would make a section break. */
+const clean = (text) => String(text).replace(ODD_SPACES, ' ').split('\n')
+  .filter((line) => line.trim() !== '---')
+  .join('\n');
+const escapeHtml = (text) => text.replace(/&/gu, '&amp;').replace(/</gu, '&lt;').replace(/>/gu, '&gt;').replace(/"/gu, '&quot;');
+
+/** A text with its blanks marked in words ("blank") as well as by a dashed outline. */
+const withBlanks = (text) => text.split(BLANK).map((part, i) => (i % 2 === 0 ? part : el(
+  'span',
+  { class: 'blank' },
+  el('span', { class: 'blank-tag' }, 'blank'),
+  ' ',
+  part,
+)));
+
+/** Puts paragraphs (or the cells of a row) on the clipboard as HTML and as plain text. */
+async function toClipboard({ paragraphs, cells }) {
+  const lines = (paragraphs ?? []).map(clean);
+  // A tab or a line break inside a cell would split it in two when pasted.
+  const row = (cells ?? []).map((cell) => clean(cell).replace(/[\t\r\n]+/gu, ' '));
+  const html = cells
+    ? `<table><tbody><tr>${row.map((cell) => `<td>${escapeHtml(cell)}</td>`).join('')}</tr></tbody></table>`
+    : lines.map((line) => `<p>${escapeHtml(line)}</p>`).join('');
+  const text = cells ? row.join('\t') : lines.join('\n');
+  if (window.ClipboardItem && navigator.clipboard.write) {
+    await navigator.clipboard.write([new ClipboardItem({
+      'text/html': new Blob([html], { type: 'text/html' }),
+      'text/plain': new Blob([text], { type: 'text/plain' }),
+    })]);
+  } else {
+    await navigator.clipboard.writeText(text);
+  }
+}
+
+const onSite = (url) => URL.canParse(url) && new URL(url).origin === SITE_ORIGIN;
+
+function placeText({
+  kind, text, block, rows,
+}) {
+  if (kind === 'after-question') return ['In the ', el('bdi', {}, block), ' block, add a new row after ', ...q(text), '.'];
+  if (kind === 'end-of-block') return ['No question there is close to this one. Add a new row at the end of the ', el('bdi', {}, block), ' block.'];
+  if (kind === 'near-line') return ['Near the text ', ...q(text), '.'];
+  if (kind === 'sheet-rows') {
+    const place = text ? [' The rows for ', ...q(text), rows ? ` are rows ${rows[0]} to ${rows[1]}, not counting the column names.` : ' are together.'] : [];
+    return ['A new row.', ...place];
+  }
+  return ['No part of the page mentions this yet. Add it where it fits.'];
+}
+
+function relatedLines(related) {
+  return el('ul', { class: 'related' }, ...related.map(({ text, canonicalUrl, title }) => el(
+    'li',
+    {},
+    '"',
+    el('bdi', {}, text),
+    '" ',
+    onSite(canonicalUrl) ? newTabLink(canonicalUrl, title) : el('bdi', {}, title),
+  )));
+}
+
+/** The parts of a suggested text, as labelled rows. */
+function suggestedRows({
+  question, answer, place, related, row,
+}) {
+  const rows = [];
+  if (row) {
+    rows.push({
+      label: 'Suggested row',
+      content: [el('ul', { class: 'cells' }, ...row.map(({ column, text, blank }) => el(
+        'li',
+        {},
+        el('span', { class: 'cell-name' }, column),
+        ' ',
+        el('bdi', { class: 'cell-value' }, ...(blank ? withBlanks(text) : [text])),
+      )))],
+    });
+  } else {
+    rows.push({
+      label: 'Suggested text',
+      content: [
+        el('bdi', { class: 'sug-question' }, question),
+        el('bdi', { class: 'sug-answer' }, ...withBlanks(answer)),
+      ],
+    });
+  }
+  rows.push({ label: row ? 'Where in the sheet' : 'Where on the page', content: placeText(place) });
+  if (related.length) {
+    rows.push({
+      label: 'The site already says',
+      content: [relatedLines(related), el('span', { class: 'hint' }, 'This may not answer the question. Check it before you use it.')],
+    });
+  }
+  return rows;
+}
+
+/** The box: what the author does, as labelled parts. */
+function todoBox(rows, name) {
+  return el(
+    'div',
+    { class: 'todo', role: 'group', 'aria-label': name },
+    el('dl', {}, ...rows.map(({ label, content, status }) => el(
+      'div',
+      { class: status ? 'todo-row stale' : 'todo-row' },
+      el('dt', {}, label),
+      el('dd', {}, ...content),
+    ))),
+  );
 }
 
 /** A wording no page answers, although a page answers the question it was asked for. */
 function wordingLine({ wordingOf, suggestion }) {
   // A page with all its words is found, so only the first half is true then.
   const found = suggestion?.kind === 'page' && !suggestion.missing.length;
-  return ['Another wording of "', el('bdi', {}, wordingOf), `", which is answered.${found ? '' : ' Assistants searching with this wording still find nothing.'}`];
+  return el('p', { class: 'wording muted' }, 'Another wording of "', el('bdi', {}, wordingOf), `", which is answered.${found ? '' : ' Assistants searching with this wording still find nothing.'}`);
 }
 
 const CHECK_TIMEOUT_MS = 20000;
@@ -287,10 +460,11 @@ function answerView(answer) {
 }
 
 /**
- * "Same fact elsewhere": its own section after the lists, which the list never redraws, so what the
- * author typed and the result stay where they are while the list refreshes.
+ * "Check one page": the check with a fresh read, behind its own control. It lives in the block
+ * under the difference line, which the list never redraws, so what the author typed and the result
+ * stay where they are while the list refreshes.
  */
-function copiesSection({ fetchFn }) {
+function checkPanel({ fetchFn }) {
   const input = el('input', {
     id: 'copies-path', autocomplete: 'off', spellcheck: 'false', 'aria-describedby': 'copies-hint',
   });
@@ -298,15 +472,14 @@ function copiesSection({ fetchFn }) {
     'form',
     { id: 'copies-form', novalidate: '' },
     el('label', { for: 'copies-path' }, 'Page or sheet you changed'),
-    el('div', { class: 'name' }, input, el('button', { type: 'submit', class: 'button accent' }, 'Find copies')),
+    el('div', { class: 'name' }, input, el('button', { type: 'submit', class: 'button accent' }, 'Check page')),
   );
   const status = el('p', { class: 'muted', role: 'status' });
   const result = el('div', { id: 'copies-result', tabindex: '-1' });
   const section = el(
-    'section',
-    { id: 'copies-section', 'aria-labelledby': 'copies-title' },
-    el('h2', { id: 'copies-title', tabindex: '-1' }, 'Same fact elsewhere'),
-    el('p', { id: 'copies-hint', class: 'muted' }, 'After you change hours or a price, see where else this site states it. Nothing is changed for you.'),
+    'div',
+    { id: 'diff-check', class: 'diff-panel', hidden: '' },
+    el('p', { id: 'copies-hint', class: 'muted' }, 'After you change hours or a price, read that page again now and see where else this site states it. Nothing is changed for you.'),
     form,
     status,
     result,
@@ -380,6 +553,201 @@ function copiesSection({ fetchFn }) {
   };
 }
 
+const DIFF_POLL_MS = 30 * 1000;
+const DIFF_TIMEOUT_MS = 10 * 1000;
+const NOT_COMPARED_ALL = 'Not compared: dates, other facts, and the same fact in other words. Check each place and publish it yourself.';
+
+const count = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+
+/** How old a read is, as an author says it: minutes and hours, and a date once it is a day old. */
+function readText(iso, nowMs) {
+  const minutes = Math.floor(Math.max(0, nowMs - Date.parse(iso)) / 60000);
+  if (minutes < 1) return 'read just now';
+  if (minutes < 60) return `read ${count(minutes, 'minute', 'minutes')} ago`;
+  if (minutes < 24 * 60) return `read ${count(Math.floor(minutes / 60), 'hour', 'hours')} ago`;
+  return `last read on ${new Date(iso).toLocaleDateString('en-GB', { dateStyle: 'medium' })}`;
+}
+
+/** Why part of the answer is missing, in the line's own few words. */
+function lineNote(notes) {
+  if (!notes.length) return '';
+  if (notes.length > 1) return ' Some pages or sheets could not be read just now.';
+  const [{ code, paths }] = notes;
+  // The sheet's name is in the details: a name of any length would grow the line.
+  if (code === 'sheet-stale') return ' The hours sheet could not be read just now.';
+  if (code === 'sheet-gone') return ' The site no longer has the hours sheet.';
+  if (code === 'sheet-missing') return ' The hours sheet is not loaded.';
+  return ` ${count(paths.length, 'page', 'pages')} could not be read just now.`;
+}
+
+/**
+ * The line as parts (text, and `bdi` for what comes from a page). "All agree" is said only when
+ * something was compared and everything that could be read agrees and was read.
+ */
+function lineParts(answer) {
+  const { counts, notes } = answer;
+  if (!counts.facts) return [`No hours or prices could be compared.${lineNote(notes)}`];
+  const stated = `${count(counts.facts, 'fact', 'facts')} on ${count(counts.places, 'page or sheet', 'pages and sheets')}`;
+  if (counts.differ) {
+    // Which fact it is, is in the details: a label of any length would grow the line.
+    return [`${counts.differ} of ${count(counts.facts, 'fact', 'facts')} ${counts.differ === 1 ? 'differs' : 'differ'} between places.${lineNote(notes)}`];
+  }
+  if (!counts.unclear && !notes.length) return [`All hours and prices agree: ${stated}.`];
+  return [`No differences found: ${stated}.${counts.unclear ? ' Not all places could be compared.' : ''}${lineNote(notes)}`];
+}
+
+/** The details: facts that differ or were not compared, then what is and is not compared. */
+function detailsBody(answer) {
+  const body = el('div', {});
+  body.append(...answer.facts.map(factView));
+  body.append(...noteLines(answer).map((line) => el('p', { class: 'muted' }, line)));
+  if (answer.compared.length) {
+    body.append(el('p', { class: 'muted' }, 'Compared: ', ...list(answer.compared), '. Prices in blocks, and opening hours from the sheet together with sentences that name a place, a kind and a time.'));
+  }
+  body.append(el('p', { class: 'muted' }, NOT_COMPARED_ALL));
+  return body;
+}
+
+const isAnswer = (answer) => Array.isArray(answer?.facts) && Array.isArray(answer.notes)
+  && Array.isArray(answer.compared) && Array.isArray(answer.readBetween)
+  && [answer.counts?.facts, answer.counts?.places, answer.counts?.differ, answer.counts?.unclear]
+    .every(Number.isInteger);
+
+/**
+ * The line above the lists, and what hangs from it. Its height is reserved (dev.css), the details
+ * are opened by the author, and a poll changes the line's text only, and only when the result
+ * changed: nothing opens, closes or moves by itself after the first draw.
+ */
+function differencesBlock({ fetchFn, now }) {
+  const check = checkPanel({ fetchFn });
+  const state = el('span', { id: 'diff-state', role: 'status' }, 'Comparing hours and prices…');
+  const age = el('span', { class: 'diff-age muted' });
+  const toggle = (label, id) => el('button', {
+    type: 'button', class: 'button quiet', 'aria-expanded': 'false', 'aria-controls': id,
+  }, label);
+  const detailsButton = toggle('Details', 'diff-details');
+  const checkButton = toggle('Check one page', 'diff-check');
+  const details = el('div', { id: 'diff-details', class: 'diff-panel', hidden: '' });
+  const block = el(
+    'section',
+    { id: 'differences', 'aria-label': 'Hours and prices' },
+    el('div', { class: 'diff-row' }, el('p', { class: 'diff-line' }, state, ' ', age), el('div', { class: 'diff-actions' }, detailsButton, checkButton)),
+    details,
+    check.section,
+  );
+  block.hidden = true;
+
+  let latest;
+  let failures = 0;
+  let key = state.textContent;
+  let placeholder = false;
+  /** What the open details show, to tell when a new answer is another one. */
+  let shown = '';
+  let timer;
+  let loading = false;
+
+  const isOpen = (button) => button.getAttribute('aria-expanded') === 'true';
+  function setOpen(button, panel, open) {
+    button.setAttribute('aria-expanded', String(open));
+    panel.hidden = !open;
+  }
+  const signature = ({
+    counts, facts, notes, compared,
+  }) => JSON.stringify([counts, facts, notes, compared]);
+  function fillDetails() {
+    placeholder = !latest;
+    shown = latest ? signature(latest) : '';
+    detailsButton.textContent = 'Details';
+    details.replaceChildren(latest ? detailsBody(latest) : el('p', { class: 'muted' }, 'Still comparing…'));
+  }
+  function openDetails() {
+    fillDetails();
+    setOpen(detailsButton, details, true);
+  }
+
+  detailsButton.addEventListener('click', () => {
+    if (isOpen(detailsButton) && detailsButton.textContent === 'Details') {
+      setOpen(detailsButton, details, false);
+    } else openDetails();
+  });
+  /** Open details do not refill by themselves; the button offers the new result. */
+  function offerNew() {
+    const label = isOpen(detailsButton) && latest && !placeholder && signature(latest) !== shown
+      ? 'Show new result' : 'Details';
+    if (detailsButton.textContent !== label) detailsButton.textContent = label;
+  }
+  checkButton.addEventListener('click', () => setOpen(checkButton, check.section, !isOpen(checkButton)));
+
+  /** The line says the same thing again only when the result is another one. */
+  function paint() {
+    const shownLatest = latest && failures < 2 ? latest : undefined;
+    let parts = ['Comparing hours and prices…'];
+    if (shownLatest) parts = lineParts(shownLatest);
+    else if (failures) parts = ['Hours and prices could not be compared just now. The question list is not affected.'];
+    const next = parts.map((part) => (typeof part === 'string' ? part : part.textContent)).join('');
+    if (next !== key) {
+      key = next;
+      state.replaceChildren(...parts);
+    }
+    const text = shownLatest ? `Oldest one ${readText(shownLatest.readBetween[0], now())}.` : '';
+    if (age.textContent !== text) age.textContent = text;
+    // Only a placeholder is replaced in open details: the answer the author is waiting for.
+    if (placeholder && latest && isOpen(detailsButton)) fillDetails();
+    offerNew();
+  }
+
+  async function load() {
+    const res = await fetchFn(`${WORKERS.dev}/differences.json`, {
+      cache: 'no-store', credentials: 'omit', signal: AbortSignal.timeout(DIFF_TIMEOUT_MS),
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const answer = await res.json();
+    if (!isAnswer(answer)) throw new Error('not an answer');
+    return answer;
+  }
+
+  async function poll() {
+    clearTimeout(timer);
+    timer = undefined;
+    if (loading || document.visibilityState === 'hidden') return;
+    loading = true;
+    try {
+      latest = await load();
+      failures = 0;
+    } catch {
+      // One failed poll after an answer changes nothing: the answer is a little older.
+      failures += 1;
+    }
+    loading = false;
+    paint();
+    timer = setTimeout(poll, DIFF_POLL_MS);
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden' || timer !== undefined || loading) return;
+    poll();
+  });
+
+  let revealed = false;
+  return {
+    block,
+    check: (path) => {
+      setOpen(checkButton, check.section, true);
+      return check.check(path);
+    },
+    start: poll,
+    /**
+     * Shown with the first list, or when it failed: with the answer if it is there in time, and
+     * then open when something differs.
+     */
+    reveal() {
+      if (revealed) return;
+      revealed = true;
+      block.hidden = false;
+      if (latest && failures === 0 && latest.counts.differ > 0) openDetails();
+    },
+  };
+}
+
 /**
  * The parts of the panel that only `?env=dev` shows (P1-4): where an answer belongs, and whether it
  * worked.
@@ -392,20 +760,40 @@ export default function devView({
   const opened = new Map();
   /** By question: the link of the draft made for it. */
   const drafts = new Map();
+  /** By question: the last advice the list gave, for a read that comes without it. */
+  const kept = new Map();
+  /** The questions whose suggested text is open; it stays open when the row is drawn again. */
+  const unfolded = new Set();
+
+  /**
+   * A read without `suggestion` for an open row says nothing; `null` says that nothing fits and
+   * replaces what was kept. Kept advice goes when the row is answered or no longer listed.
+   */
+  function keep(gaps) {
+    const open = gaps.filter((gap) => gap.status === 'open');
+    [...kept.keys()].filter((question) => !open.some((gap) => gap.question === question))
+      .forEach((question) => kept.delete(question));
+    [...unfolded].filter((question) => !open.some((gap) => gap.question === question))
+      .forEach((question) => unfolded.delete(question));
+    open.filter((gap) => gap.suggestion !== undefined)
+      .forEach((gap) => kept.set(gap.question, gap.suggestion));
+  }
+  const shown = (gap) => (gap.status === 'open' && gap.suggestion === undefined && kept.has(gap.question)
+    ? { ...gap, suggestion: kept.get(gap.question) }
+    : gap);
 
   const styles = el('link', { rel: 'stylesheet', href: new URL('./dev.css', import.meta.url).href });
   document.head.append(styles);
   document.getElementById('covered-title').textContent = 'Answered';
-  const copies = copiesSection({ fetchFn });
+  const differences = differencesBlock({ fetchFn, now });
   // Hidden until the first list is drawn, or has failed: the list arrives later and would push a
-  // section that is already there down. The check stays usable when the list cannot be loaded.
-  // Its styles are awaited too, a failed load included, for the same reason.
-  copies.section.hidden = true;
-  document.getElementById('covered-section').after(copies.section);
+  // block that is already there down. It sits where the sections are still hidden, so its arrival
+  // moves nothing. Its styles are awaited too, a failed load included, for the same reason.
+  document.querySelector('.toolbar').after(differences.block);
   let listed = false;
   let styled = false;
   const reveal = () => {
-    copies.section.hidden = !(listed && styled);
+    if (listed && styled) differences.reveal();
   };
   const styledNow = () => {
     styled = true;
@@ -413,6 +801,7 @@ export default function devView({
   };
   styles.addEventListener('load', styledNow);
   styles.addEventListener('error', styledNow);
+  differences.start();
   const error = document.getElementById('error');
   const failed = () => {
     if (!error.hidden) {
@@ -465,18 +854,78 @@ export default function devView({
     return [button, result];
   }
 
+  /** The suggested text behind a button: closed until opened, and open again after a redraw. */
+  function suggestedText(gap, frame, id) {
+    const { question } = gap;
+    const regionId = `${id}-text`;
+    const result = el('span', { class: 'muted', role: 'status' });
+    const rows = suggestedRows(frame);
+    const dl = el('dl', {}, ...rows.map(({ label, content }) => el(
+      'div',
+      { class: 'todo-row' },
+      el('dt', {}, label),
+      el('dd', {}, ...content),
+    )));
+    const region = el('div', {
+      class: 'todo suggest', id: regionId, role: 'group', 'aria-label': `Suggested text: ${question}`,
+    }, dl);
+    const copies = el('div', { class: 'row-actions' });
+    const copier = (label, action, target, payload, done) => {
+      const button = el('button', {
+        type: 'button', class: 'button secondary', 'data-action': action, 'aria-describedby': id,
+      }, label);
+      button.addEventListener('click', async () => {
+        try {
+          await toClipboard(payload);
+          result.textContent = done;
+        } catch {
+          // A frame may not be allowed to use the clipboard.
+          window.getSelection().selectAllChildren(dl.querySelector(target));
+          result.textContent = 'The text is selected. Press Ctrl+C, or Cmd+C on a Mac, to copy it.';
+        }
+      });
+      return button;
+    };
+    if (frame.row) {
+      copies.append(copier('Copy row', 'copy-row', '.cells', { cells: frame.row.map(({ text }) => text) }, 'Copied the row. Fill in the blanks before you publish.'));
+    } else if (['after-question', 'end-of-block'].includes(frame.place.kind)) {
+      copies.append(
+        copier('Copy question', 'copy-question', '.sug-question', { paragraphs: [frame.question] }, 'Copied the question.'),
+        copier('Copy answer', 'copy-answer', '.sug-answer', { paragraphs: [frame.answer] }, 'Copied the answer. Fill in the blank before you publish.'),
+      );
+    } else {
+      copies.append(copier('Copy text', 'copy-text', '.todo-row dd', { paragraphs: [frame.question, frame.answer] }, 'Copied the question and the answer. Fill in the blank before you publish.'));
+    }
+    copies.append(result);
+    region.append(copies);
+
+    const isOpen = unfolded.has(question);
+    region.hidden = !isOpen;
+    const toggle = el('button', {
+      type: 'button', class: 'button quiet', 'data-action': 'suggest', 'aria-controls': regionId, 'aria-expanded': String(isOpen), 'aria-describedby': id,
+    }, isOpen ? 'Hide suggested text' : 'Suggest text');
+    toggle.addEventListener('click', () => {
+      const show = region.hidden;
+      region.hidden = !show;
+      if (show) unfolded.add(question);
+      else unfolded.delete(question);
+      toggle.setAttribute('aria-expanded', String(show));
+      toggle.textContent = show ? 'Hide suggested text' : 'Suggest text';
+    });
+    return { toggle, region };
+  }
+
   function extendOpen(item, gap) {
     const { id } = item.querySelector('.question');
     const draft = drafts.get(gap.question);
     const start = opened.get(gap.question);
     const { changed } = gap.suggestion ?? {};
     const {
-      lines, open, noDraft, copy, unsure,
+      rows, open, noDraft, copy, unsure, primaryDraft,
     } = advice(gap, draft, Boolean(start && changed && changed !== start.changed));
-    if (gap.wordingOf) lines.unshift(wordingLine(gap));
-    item.append(...lines.map((line) => el('p', { class: 'advice' }, ...line)));
+    item.append(todoBox(rows, `What to do: ${gap.question}`));
     const wait = waiting(gap);
-    if (wait) item.append(el('p', { class: 'advice waiting' }, wait));
+    if (wait) item.append(el('p', { class: 'waiting' }, wait));
 
     const actions = el('div', { class: 'row-actions' });
     const { canonicalUrl, kind } = gap.suggestion ?? {};
@@ -484,10 +933,15 @@ export default function devView({
     if (open && href) actions.append(openButton(gap, href, open, id, unsure));
     const create = item.querySelector('button');
     create.dataset.action = 'draft';
+    if (primaryDraft) create.className = 'button accent';
     if (noDraft) create.remove();
     else actions.append(create);
-    if (copy) actions.append(...copyButton(gap, item, id));
+    const { noAnswer, blank, frame } = gap.suggestion ?? {};
+    const text = frame && !draft && !noAnswer && !blank ? suggestedText(gap, frame, id) : null;
+    if (text) actions.append(text.toggle);
+    else if (copy) actions.append(...copyButton(gap, item, id));
     item.append(actions);
+    if (text) item.append(text.region);
   }
 
   function extendAnswered(item, { question, answeredBy = {} }) {
@@ -496,26 +950,32 @@ export default function devView({
     const line = item.querySelector('.covered-by');
     const sheet = answeredBy.kind === 'sheet';
     const href = sheet && editLink(answeredBy.canonicalUrl, 'sheet');
-    const shown = line.querySelector('a') ?? line;
-    shown.textContent = shortTitle(shown.textContent);
+    const link = line.querySelector('a');
+    if (link) link.textContent = shortTitle(link.textContent);
     // The public address of a sheet is raw data, so its link opens the sheet in da.live.
-    if (href) line.replaceChildren(newTabLink(href, answeredBy.title));
-    line.prepend(sheet ? 'Answered by the sheet "' : 'Answered by "');
-    line.append(answeredBy.changed ? `", changed ${at(answeredBy.changed)}` : '"');
+    const name = href ? newTabLink(href, answeredBy.title) : (link ?? el('bdi', {}, shortTitle(line.textContent)));
+    line.remove();
+    item.append(todoBox([{
+      label: 'Answered by',
+      content: [sheet ? 'Sheet ' : '', name, answeredBy.changed ? ` (changed ${at(answeredBy.changed)})` : ''],
+    }], `Answered: ${question}`));
     const { id } = item.querySelector('.question');
     const button = el('button', {
       type: 'button', class: 'button quiet', 'data-action': 'copies', 'aria-describedby': id,
     }, 'Find copies');
     button.addEventListener('click', () => {
       const { pathname } = new URL(answeredBy.canonicalUrl);
-      copies.check(pathname);
+      differences.check(pathname);
     });
     if (URL.canParse(answeredBy.canonicalUrl)) item.append(el('div', { class: 'row-actions' }, button));
   }
 
   return {
     /** Changes when a row must be drawn again although the list is the same. */
-    signature: (gaps) => gaps.map((gap) => [waiting(gap), drafts.get(gap.question)]),
+    signature(gaps) {
+      keep(gaps);
+      return gaps.map((gap) => [waiting(shown(gap)), drafts.get(gap.question)]);
+    },
     summary(open, answered) {
       // Called by the same draw that puts the list on the page.
       listed = true;
@@ -527,10 +987,14 @@ export default function devView({
       onChange();
     },
     extend(item, gap) {
-      if (gap.alsoAsked?.length) {
-        item.querySelector('.meta').after(el('p', { class: 'also muted' }, 'Also searched as: ', ...list(gap.alsoAsked)));
-      }
-      if (gap.status === 'open') extendOpen(item, gap);
+      const quiet = [];
+      const meta = item.querySelector('.meta');
+      meta.querySelector('.source').textContent = gap.source === 'report' ? 'Reported by an assistant' : 'A search found nothing';
+      const current = shown(gap);
+      if (gap.status === 'open' && gap.wordingOf) quiet.push(wordingLine(current));
+      if (gap.alsoAsked?.length) quiet.push(el('p', { class: 'also muted' }, 'Other searches: ', ...list(gap.alsoAsked)));
+      meta.after(...quiet);
+      if (gap.status === 'open') extendOpen(item, current);
       else extendAnswered(item, gap);
     },
   };
