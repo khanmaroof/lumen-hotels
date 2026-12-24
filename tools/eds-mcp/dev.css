@@ -293,3 +293,59 @@ a.button.accent:hover {
   min-width: 5rem;
   font-weight: 700;
 }
+
+/* A row's one line is the control that opens the box below it; the sign is a triangle, and the words say what needs doing. */
+.fold {
+  grid-column: 1 / -1;
+  max-width: 640px;
+  margin-top: 8px;
+}
+
+.fold .todo {
+  margin-top: 4px;
+}
+
+.fold-toggle {
+  display: flex;
+  list-style: none;
+  gap: 8px;
+  align-items: baseline;
+  width: 100%;
+  min-height: 36px;
+  padding: 8px 16px;
+  border: 1px solid var(--gray-300, #d5d5d5);
+  border-radius: 8px;
+  background: var(--gray-75);
+  color: var(--gray-900);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.fold-toggle::-webkit-details-marker {
+  display: none;
+}
+
+.fold-toggle:hover {
+  background: var(--gray-100);
+}
+
+.fold-sign {
+  flex: none;
+  font-size: 0.85em;
+}
+
+.fold-text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.fold-line {
+  grid-column: 1 / -1;
+  max-width: 640px;
+  margin: 8px 0 0;
+  padding: 8px 16px;
+  border-radius: 8px;
+  background: var(--gray-75);
+  color: var(--gray-900);
+}

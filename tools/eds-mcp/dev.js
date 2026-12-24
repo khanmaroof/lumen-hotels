@@ -67,75 +67,87 @@ const words = (missing, hint) => ({
 });
 /**
  * Only a change the author made from here is called not enough, and then not by colour alone: the
- * status is the first word of the line, in bold. Any other change is shown neutrally.
+ * status is said in words in the closed line, and the row only draws the bar. Any other change is
+ * shown neutrally.
  */
 function lastChange(label, changed, tail, edited) {
   if (!edited) return { label, content: [`${at(changed)}. ${tail}`] };
-  return {
-    label,
-    content: [el('strong', {}, 'Not enough yet. '), `Changed ${at(changed)}. ${tail}`],
-    status: true,
-  };
+  return { label, content: [`Changed ${at(changed)}. ${tail}`], status: true };
 }
 
 const PAGE_HINT = 'Assistants find the answer only if the page has these words.';
+const CLOSEST = 'If the answer belongs there, add the guest\'s question and your answer. Otherwise create a draft.';
+/** What needs the author now is said in bold words at the start of the closed line. */
+const needs = (text, ...rest) => [el('strong', {}, `${text} `), ...rest];
 
 function sheetAdvice({
   title, missing, changed, hasRow, blank,
 }, edited) {
   const open = 'Open sheet';
   if (blank) {
-    return { rows: [whereTo('Sheet ', ...q(title), ' is published with a blank still in a row ([FILL IN ...]). Fill it in and publish again.')], open };
+    return {
+      line: needs('Blank still in it:', 'sheet ', ...q(title)),
+      rows: [whereTo('A row is published with a blank still in it ([FILL IN ...]). Fill it in and publish again.')],
+      open,
+    };
   }
   if (hasRow) {
-    return { rows: [whereTo('Sheet ', ...q(title), '. The row for this is not filled in yet. Fill in or correct it, then preview and publish.')], open };
+    return {
+      line: ['Sheet ', ...q(title), ': row not filled in'],
+      rows: [whereTo('The row for this is not filled in yet. Fill in or correct it, then preview and publish.')],
+      open,
+    };
   }
   if (edited && missing.length) {
     return {
+      line: needs('Not enough yet:', 'sheet ', ...q(title)),
       rows: [
-        whereTo('Sheet ', ...q(title), '. If the sheet cannot say it, put the question and answer on a page.'),
+        whereTo('If the sheet cannot say it, put the question and answer on a page.'),
         words(missing),
         lastChange(SHEET_LAST, changed, 'No row has all of this.', true),
       ],
       open,
     };
   }
-  const rows = [whereTo('Sheet ', ...q(title), ' (probably). Add or change a row, then preview and publish.')];
+  const rows = [whereTo('Add or change a row, then preview and publish.')];
   if (missing.length) rows.push(words(missing, 'The closest row lacks these.'));
   if (missing.length && changed) rows.push(lastChange(SHEET_LAST, changed, 'Still no such row.', false));
-  return { rows, open };
+  return { line: ['Closest sheet: ', ...q(title)], rows, open };
 }
 
 /**
- * What to do about an open question: the labelled parts of the box, and which of the buttons help.
- * `edited` is true when the page or sheet changed after the author opened it from here; any other
- * change may have nothing to do with the question.
+ * What to do about an open question: the closed line, the labelled parts of the box that opens
+ * from it, and which of the buttons help. `edited` is true when the page or sheet changed after
+ * the author opened it from here; any other change may have nothing to do with the question.
  */
 function advice({ suggestion, wordingOf }, draft, edited) {
   if (suggestion?.blank && suggestion.kind !== 'sheet') {
     return {
-      rows: [whereTo(...q(suggestion.title), ' is published with a blank still in it ([FILL IN ...]). Fill it in and publish again.')],
+      line: needs('Blank still in it:', ...q(suggestion.title)),
+      rows: [whereTo('The page is published with a blank ([FILL IN ...]) in it. Fill it in and publish again.')],
       open: 'Open page',
       noDraft: true,
     };
   }
   if (suggestion?.noAnswer) {
     return {
-      rows: [whereTo(...q(suggestion.title), ' has the question but no answer yet. Write the answer below the question, then preview and publish.')],
+      line: needs('No answer yet:', ...q(suggestion.title)),
+      rows: [whereTo('The page has the question and nothing below it. Write the answer below the question, then preview and publish.')],
       open: 'Open page',
       noDraft: true,
     };
   }
   if (draft) {
     return {
-      rows: [whereTo('Your draft, not published. Write the answer below the question, then preview and publish.')],
+      line: needs('Draft not published.'),
+      rows: [whereTo('Write the answer below the question, then preview and publish.')],
       open: 'Open the draft',
       noDraft: true,
     };
   }
-  if (suggestion === undefined) return { rows: [whereTo('Not worked out yet. The next update shows it.')] };
+  if (suggestion === undefined) return { line: ['Not worked out yet. The next update shows it.'], rows: [] };
   if (suggestion === null) {
-    return { rows: [whereTo('No page on this site fits. Create a draft page.')], primaryDraft: true };
+    return { line: ['No page on this site fits. Create a draft page.'], rows: [], primaryDraft: true };
   }
   if (suggestion.kind === 'sheet') return sheetAdvice(suggestion, edited);
 
@@ -143,7 +155,11 @@ function advice({ suggestion, wordingOf }, draft, edited) {
     title, missing, changed, unsure, known,
   } = suggestion;
   if (!missing.length) {
-    return { rows: [whereTo(...q(title), ' has all the words, but an assistant said it does not answer. Make the answer clearer there.')], open: 'Open page' };
+    return {
+      line: [...q(title), ' has all the words'],
+      rows: [whereTo('An assistant said it does not answer. Make the answer clearer there.')],
+      open: 'Open page',
+    };
   }
   const page = { open: 'Open page', copy: true, unsure };
   // A typed value the page has: the author adds the words near it and does not type a second copy.
@@ -152,16 +168,27 @@ function advice({ suggestion, wordingOf }, draft, edited) {
     : [];
   const stale = changed ? [lastChange(LAST, changed, edited ? 'It still lacks these words.' : 'These words are still missing.', edited)] : [];
   if (edited) {
-    return { ...page, rows: [whereTo(...q(title), '. Add the missing words, or copy the guest\'s question onto the page.'), words(missing), ...already, ...stale] };
+    return {
+      ...page,
+      line: needs('Not enough yet:', ...q(title)),
+      rows: [whereTo('Add the missing words, or copy the guest\'s question onto the page.'), words(missing), ...already, ...stale],
+    };
   }
   // The page answers the question already, so its change is most likely that answer.
   if (wordingOf && !unsure) {
-    return { ...page, rows: [whereTo(...q(title), '. Add the words below, then preview and publish.'), words(missing, PAGE_HINT), ...already] };
+    return {
+      ...page,
+      line: ['Page ', ...q(title)],
+      rows: [whereTo('Add the words below, then preview and publish.'), words(missing, PAGE_HINT), ...already],
+    };
   }
-  const first = unsure
-    ? whereTo('No page clearly fits. Closest: ', ...q(title), '. If the answer belongs there, add the guest\'s question and your answer. Otherwise create a draft.')
-    : whereTo(...q(title), ' (probably). Add the guest\'s question and your answer there, then preview and publish.');
-  return { ...page, rows: [first, words(missing, PAGE_HINT), ...already, ...stale] };
+  // A page named by the question is a place to look, not a claim: both buttons weigh the same.
+  return {
+    ...page,
+    unsure: true,
+    line: ['Closest page: ', ...q(title)],
+    rows: [whereTo(CLOSEST), words(missing, PAGE_HINT), ...already, ...stale],
+  };
 }
 
 /** The blank a suggested text leaves; the rest of it is the guest's or the site's writing. */
@@ -762,6 +789,8 @@ export default function devView({
   const drafts = new Map();
   /** By question: the last advice the list gave, for a read that comes without it. */
   const kept = new Map();
+  /** The questions whose advice box is open; it stays open when the row is drawn again. */
+  const expanded = new Set();
   /** The questions whose suggested text is open; it stays open when the row is drawn again. */
   const unfolded = new Set();
 
@@ -773,8 +802,11 @@ export default function devView({
     const open = gaps.filter((gap) => gap.status === 'open');
     [...kept.keys()].filter((question) => !open.some((gap) => gap.question === question))
       .forEach((question) => kept.delete(question));
-    [...unfolded].filter((question) => !open.some((gap) => gap.question === question))
-      .forEach((question) => unfolded.delete(question));
+    [...unfolded, ...expanded].filter((question) => !open.some((gap) => gap.question === question))
+      .forEach((question) => {
+        unfolded.delete(question);
+        expanded.delete(question);
+      });
     open.filter((gap) => gap.suggestion !== undefined)
       .forEach((gap) => kept.set(gap.question, gap.suggestion));
   }
@@ -918,15 +950,46 @@ export default function devView({
     return { toggle, region };
   }
 
+  /**
+   * The row's one line, which opens the box with the explanation: closed at first, and open again
+   * after any redraw. It is a details element, so that the focus fallback of the list (the first
+   * button or link) still lands on the row's buttons. A line with nothing behind it is plain text.
+   */
+  function advicePart(gap, line, rows, id) {
+    if (!rows.length) return el('p', { class: 'fold-line' }, ...line);
+    const { question } = gap;
+    const sign = el('span', { class: 'fold-sign', 'aria-hidden': 'true' });
+    const text = el('span', { class: 'fold-text' }, ...line);
+    const toggle = el('summary', {
+      class: 'fold-toggle',
+      tabindex: '0',
+      'data-action': 'fold',
+      'aria-label': `${text.textContent}. Details for: ${question}`,
+    }, sign, text);
+    const fold = el('details', { class: 'fold', id: `${id}-details` }, toggle, todoBox(rows, `What to do: ${question}`));
+    const sync = (isOpen) => {
+      sign.textContent = isOpen ? '\u25BE' : '\u25B8';
+      if (isOpen) expanded.add(question);
+      else expanded.delete(question);
+    };
+    fold.open = expanded.has(question);
+    sync(fold.open);
+    // The browser also opens it by itself (find in page) and then fires toggle, not click.
+    fold.addEventListener('toggle', () => sync(fold.open));
+    // toggle comes after the click: a redraw in between must find the state already kept.
+    toggle.addEventListener('click', () => sync(!fold.open));
+    return fold;
+  }
+
   function extendOpen(item, gap) {
     const { id } = item.querySelector('.question');
     const draft = drafts.get(gap.question);
     const start = opened.get(gap.question);
     const { changed } = gap.suggestion ?? {};
     const {
-      rows, open, noDraft, copy, unsure, primaryDraft,
+      line, rows, open, noDraft, copy, unsure, primaryDraft,
     } = advice(gap, draft, Boolean(start && changed && changed !== start.changed));
-    item.append(todoBox(rows, `What to do: ${gap.question}`));
+    item.append(advicePart(gap, line, rows, id));
     const wait = waiting(gap);
     if (wait) item.append(el('p', { class: 'waiting' }, wait));
 
