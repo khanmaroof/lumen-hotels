@@ -5,7 +5,9 @@ import {
 export function dataSource(search) {
   const params = new URLSearchParams(search);
   if (params.get('sample') === '1') return { url: SAMPLE_URL, label: 'Showing sample data.', sample: true };
-  if (params.get('env') === 'dev') return { url: `${WORKERS.dev}/gaps.json`, label: 'Showing the dev list.' };
+  if (params.get('env') === 'dev') {
+    return { url: `${WORKERS.dev}/gaps.json`, label: 'Showing the dev list.', dev: true };
+  }
   return { url: `${WORKERS.demo}/gaps.json`, label: '' };
 }
 

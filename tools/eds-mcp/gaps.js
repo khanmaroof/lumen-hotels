@@ -14,7 +14,7 @@ export default function start({
   const $ = (id) => document.getElementById(id);
   const source = dataSource(search);
   const state = {
-    gaps: null, order: 'asked', da: null, sdkOverdue: false, draft: null,
+    gaps: null, order: 'asked', da: null, sdkOverdue: false, draft: null, dev: null,
   };
   let rendered = '';
   let timer;
@@ -26,12 +26,14 @@ export default function start({
     node.hidden = !text;
   };
 
-  // Focuses the row of a question: its button or link, else the row, else the heading it was under.
-  function focusQuestion(question, section) {
+  // Focuses the row of a question: the same control as before if it is still there, else its first button or link,
+  // else the row, else the heading it was under.
+  function focusQuestion(question, section, action) {
     const row = [...document.querySelectorAll('li[data-question]')]
       .find((item) => item.dataset.question === question);
     const heading = section?.hidden === false ? section.querySelector('h2') : document.querySelector('h1');
-    (row?.querySelector('button:not([disabled]), a') ?? row ?? heading).focus();
+    const same = action && row?.querySelector(`[data-action="${action}"]:not([disabled])`);
+    (same || (row?.querySelector('button:not([disabled]), a') ?? row ?? heading)).focus();
   }
 
   function openDialog(gap) {
@@ -57,14 +59,15 @@ export default function start({
     setText($('mode'), [source.label, note].filter(Boolean).join(' '));
     if (!state.gaps) return;
 
-    const signature = JSON.stringify([state.gaps, state.order, Boolean(state.da)]);
+    const signature = JSON.stringify([state.gaps, state.order, Boolean(state.da), state.dev?.signature(state.gaps)]);
     if (signature === rendered) return;
     rendered = signature;
 
     const focused = document.activeElement?.closest('li[data-question]');
     const section = focused?.closest('section');
+    const action = document.activeElement?.dataset.action;
     const sorted = sortGaps(state.gaps, state.order);
-    const options = { canDraft: Boolean(state.da), onDraft: openDialog };
+    const options = { canDraft: Boolean(state.da), onDraft: openDialog, extend: state.dev?.extend };
     const open = sorted.filter((gap) => gap.status === 'open');
     const covered = sorted.filter((gap) => gap.status === 'answered');
     $('open').replaceChildren(...open.map((gap, i) => gapItem(gap, i, options)));
@@ -72,12 +75,12 @@ export default function start({
     $('open-section').hidden = !open.length;
     $('covered-section').hidden = !covered.length;
 
-    let summary = `${open.length} open, ${covered.length} covered by a page.`;
+    let summary = state.dev?.summary(open.length, covered.length) ?? `${open.length} open, ${covered.length} covered by a page.`;
     if (!sorted.length) summary = 'No unanswered questions yet.';
     setText($('status'), summary);
     $('status').classList.toggle('empty', !sorted.length);
     // Last, so that the sections' visibility is settled.
-    if (focused) focusQuestion(focused.dataset.question, section);
+    if (focused) focusQuestion(focused.dataset.question, section, action);
   }
 
   async function refresh() {
@@ -117,6 +120,7 @@ export default function start({
     } catch {
       outcome = { state: 'failed', message: 'The draft may not have been saved. Try again.' };
     }
+    if (outcome.state === 'created') state.dev?.drafted(draft.gap.question, outcome.link);
     // The dialog may have been closed, or opened for another question, while da.live was answering.
     if (state.draft !== draft) return;
     draft.busy = false;
@@ -137,7 +141,7 @@ export default function start({
   $('draft-cancel').addEventListener('click', () => $('draft').close());
   $('draft').addEventListener('close', () => {
     // A refresh may have replaced or removed the row that opened the dialog.
-    focusQuestion(state.draft.gap.question, $('open-section'));
+    focusQuestion(state.draft.gap.question, $('open-section'), 'draft');
     state.draft = null;
   });
   document.querySelectorAll('[data-order]').forEach((button) => {
@@ -153,7 +157,12 @@ export default function start({
 
   // The list's name is known before the list is, so it does not push the page down later.
   render();
-  refresh();
+  if (source.dev) {
+    // Without its extra parts the list still works.
+    import('./dev.js').then(({ default: devView }) => {
+      state.dev = devView({ onChange: render });
+    }).catch(() => {}).then(refresh);
+  } else refresh();
   if (source.sample) return;
   const overdue = () => {
     state.sdkOverdue = true;

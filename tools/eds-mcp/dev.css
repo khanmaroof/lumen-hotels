@@ -1,0 +1,49 @@
+/* Only for ?env=dev, on top of gaps.css, whose values it uses. */
+.also,
+.advice,
+.row-actions {
+  grid-column: 1 / -1;
+  overflow-wrap: anywhere;
+}
+
+.advice {
+  max-width: 80ch;
+}
+
+.waiting {
+  color: var(--gray-700);
+}
+
+.row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-top: 8px;
+}
+
+.gap .row-actions button {
+  margin-top: 0;
+}
+
+a.button {
+  height: 32px;
+  padding: 7px 12px;
+  line-height: 18px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+a.button.accent:hover {
+  color: var(--gray-25);
+}
+
+.button.quiet {
+  background: transparent;
+  color: var(--gray-800);
+}
+
+.button.quiet:hover {
+  background: var(--gray-200);
+  color: var(--gray-900);
+}

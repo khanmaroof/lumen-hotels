@@ -1,6 +1,7 @@
 export const SDK_URL = 'https://da.live/nx/utils/sdk.js';
 export const DA_ADMIN = 'https://admin.da.live';
 export const DA_EDIT = 'https://da.live/edit#';
+export const DA_SHEET = 'https://da.live/sheet#';
 export const SITE_ORIGIN = 'https://main--lumen-hotels--khanmaroof.aem.live';
 export const DRAFT_FOLDER = '/agents/faq';
 
