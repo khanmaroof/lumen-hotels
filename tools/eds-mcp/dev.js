@@ -393,10 +393,35 @@ export default function devView({
   /** By question: the link of the draft made for it. */
   const drafts = new Map();
 
-  document.head.append(el('link', { rel: 'stylesheet', href: new URL('./dev.css', import.meta.url).href }));
+  const styles = el('link', { rel: 'stylesheet', href: new URL('./dev.css', import.meta.url).href });
+  document.head.append(styles);
   document.getElementById('covered-title').textContent = 'Answered';
   const copies = copiesSection({ fetchFn });
+  // Hidden until the first list is drawn, or has failed: the list arrives later and would push a
+  // section that is already there down. The check stays usable when the list cannot be loaded.
+  // Its styles are awaited too, a failed load included, for the same reason.
+  copies.section.hidden = true;
   document.getElementById('covered-section').after(copies.section);
+  let listed = false;
+  let styled = false;
+  const reveal = () => {
+    copies.section.hidden = !(listed && styled);
+  };
+  const styledNow = () => {
+    styled = true;
+    reveal();
+  };
+  styles.addEventListener('load', styledNow);
+  styles.addEventListener('error', styledNow);
+  const error = document.getElementById('error');
+  const failed = () => {
+    if (!error.hidden) {
+      listed = true;
+      reveal();
+    }
+  };
+  new MutationObserver(failed).observe(error, { attributes: true, attributeFilter: ['hidden'] });
+  failed();
 
   function waiting({ question, suggestion }) {
     const start = opened.get(question);
@@ -491,7 +516,12 @@ export default function devView({
   return {
     /** Changes when a row must be drawn again although the list is the same. */
     signature: (gaps) => gaps.map((gap) => [waiting(gap), drafts.get(gap.question)]),
-    summary: (open, answered) => `${open} open, ${answered} answered.`,
+    summary(open, answered) {
+      // Called by the same draw that puts the list on the page.
+      listed = true;
+      reveal();
+      return `${open} open, ${answered} answered.`;
+    },
     drafted(question, link) {
       drafts.set(question, link);
       onChange();
