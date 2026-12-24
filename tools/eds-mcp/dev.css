@@ -47,3 +47,62 @@ a.button.accent:hover {
   background: var(--gray-200);
   color: var(--gray-900);
 }
+
+/* "Same fact elsewhere": a section of its own, after the lists. */
+#copies-form {
+  display: grid;
+  gap: 16px;
+  max-width: 640px;
+  margin-top: 16px;
+}
+
+#copies-section [role="status"] {
+  margin-top: 16px;
+}
+
+#copies-result {
+  margin-top: 16px;
+  overflow-wrap: anywhere;
+}
+
+#copies-result:focus-visible {
+  outline-offset: 8px;
+}
+
+.fact + .fact {
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--gray-200);
+}
+
+.fact h3 {
+  margin: 0 0 4px;
+  font-size: 16px;
+  line-height: 20px;
+  color: var(--gray-900);
+}
+
+.copies-list {
+  margin-bottom: 8px;
+}
+
+.copy {
+  padding: 8px 0;
+}
+
+.copy + .copy {
+  border-top: 1px solid var(--gray-200);
+}
+
+.written {
+  max-width: 80ch;
+}
+
+.differs {
+  margin-right: 4px;
+  padding: 1px 8px;
+  border-radius: 8px;
+  background: var(--red-100);
+  box-shadow: inset 0 0 0 1px var(--red-900);
+  color: var(--red-900);
+}

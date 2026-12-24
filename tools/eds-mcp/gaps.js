@@ -162,7 +162,7 @@ export default function start({
   if (source.dev) {
     // Without its extra parts the list still works.
     import('./dev.js').then(({ default: devView }) => {
-      state.dev = devView({ onChange: render });
+      state.dev = devView({ onChange: render, fetchFn });
     }).catch(() => {}).then(refresh);
   } else refresh();
   if (source.sample) return;
