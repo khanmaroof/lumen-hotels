@@ -8,7 +8,7 @@ export const sortGaps = (gaps, order) => [...gaps].sort(order === 'asked'
   : newest);
 
 /** Creates an element. Children that are strings become text nodes, never markup. */
-function el(tag, attrs = {}, ...children) {
+export function el(tag, attrs = {}, ...children) {
   const node = document.createElement(tag);
   Object.entries(attrs).forEach(([name, value]) => node.setAttribute(name, value));
   node.append(...children);
@@ -32,7 +32,7 @@ function lastAsked(value) {
   return el('time', { datetime: value }, text);
 }
 
-export function gapItem(gap, index, { canDraft, onDraft }) {
+export function gapItem(gap, index, { canDraft, onDraft, extend = undefined }) {
   const id = `question-${gap.status}-${index}`;
   const item = el(
     'li',
@@ -48,11 +48,13 @@ export function gapItem(gap, index, { canDraft, onDraft }) {
   );
   if (gap.status === 'answered') {
     item.append(coveredBy(gap.answeredBy ?? {}));
+    extend?.(item, gap);
     return item;
   }
   const button = el('button', { type: 'button', class: 'button secondary', 'aria-describedby': id }, 'Create draft');
   button.disabled = !canDraft;
   button.addEventListener('click', () => onDraft(gap));
   item.append(button);
+  extend?.(item, gap);
   return item;
 }
