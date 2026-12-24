@@ -137,15 +137,16 @@ a.button.accent:hover {
   margin-top: 16px;
 }
 
+/* The buttons sit under the line at every width, so no change of its words can move them. */
 .diff-row {
   display: flex;
-  flex-wrap: wrap;
-  gap: 4px 16px;
+  flex-direction: column;
+  gap: 4px;
   align-items: flex-start;
 }
 
 .diff-line {
-  flex: 0 1 80ch;
+  max-width: 80ch;
   min-height: 63px;
   overflow-wrap: anywhere;
 }
@@ -178,11 +179,6 @@ a.button.accent:hover {
 @media (width >= 600px) {
   .diff-line {
     min-height: 42px;
-  }
-
-  /* The buttons are 32px high: centred on the line's first row. */
-  .diff-actions {
-    margin-top: -6px;
   }
 }
 

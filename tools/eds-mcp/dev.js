@@ -623,7 +623,7 @@ function differencesBlock({ fetchFn, now }) {
   const state = el('span', { id: 'diff-state', role: 'status' }, 'Comparing hours and prices…');
   const age = el('span', { class: 'diff-age muted' });
   const toggle = (label, id) => el('button', {
-    type: 'button', class: 'button quiet', 'aria-expanded': 'false', 'aria-controls': id,
+    type: 'button', class: 'button secondary', 'aria-expanded': 'false', 'aria-controls': id,
   }, label);
   const detailsButton = toggle('Details', 'diff-details');
   const checkButton = toggle('Check one page', 'diff-check');
@@ -899,18 +899,21 @@ export default function devView({
     copies.append(result);
     region.append(copies);
 
+    const noun = frame.row ? 'row' : 'text';
+    const show = `Suggest ${noun}`;
+    const hide = `Hide suggested ${noun}`;
     const isOpen = unfolded.has(question);
     region.hidden = !isOpen;
     const toggle = el('button', {
-      type: 'button', class: 'button quiet', 'data-action': 'suggest', 'aria-controls': regionId, 'aria-expanded': String(isOpen), 'aria-describedby': id,
-    }, isOpen ? 'Hide suggested text' : 'Suggest text');
+      type: 'button', class: 'button secondary', 'data-action': 'suggest', 'aria-controls': regionId, 'aria-expanded': String(isOpen), 'aria-describedby': id,
+    }, isOpen ? hide : show);
     toggle.addEventListener('click', () => {
-      const show = region.hidden;
-      region.hidden = !show;
-      if (show) unfolded.add(question);
+      const opening = region.hidden;
+      region.hidden = !opening;
+      if (opening) unfolded.add(question);
       else unfolded.delete(question);
-      toggle.setAttribute('aria-expanded', String(show));
-      toggle.textContent = show ? 'Hide suggested text' : 'Suggest text';
+      toggle.setAttribute('aria-expanded', String(opening));
+      toggle.textContent = opening ? hide : show;
     });
     return { toggle, region };
   }
