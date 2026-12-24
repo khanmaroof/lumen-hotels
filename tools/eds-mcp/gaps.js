@@ -26,8 +26,8 @@ export default function start({
     node.hidden = !text;
   };
 
-  // Focuses the row of a question: the same control as before if it is still there, else its first button or link,
-  // else the row, else the heading it was under.
+  // Focuses the row of a question: the same control as before if it is still there, else its first
+  // button or link, else the row, else the heading it was under.
   function focusQuestion(question, section, action) {
     const row = [...document.querySelectorAll('li[data-question]')]
       .find((item) => item.dataset.question === question);
@@ -59,7 +59,9 @@ export default function start({
     setText($('mode'), [source.label, note].filter(Boolean).join(' '));
     if (!state.gaps) return;
 
-    const signature = JSON.stringify([state.gaps, state.order, Boolean(state.da), state.dev?.signature(state.gaps)]);
+    const signature = JSON.stringify([
+      state.gaps, state.order, Boolean(state.da), state.dev?.signature(state.gaps),
+    ]);
     if (signature === rendered) return;
     rendered = signature;
 

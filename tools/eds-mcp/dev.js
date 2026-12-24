@@ -26,8 +26,9 @@ const list = (texts) => texts.flatMap((text, i) => (i ? [', ', el('bdi', {}, tex
 const shortTitle = (title) => /^(.*)\s[|\u2013\u2014-]\s/.exec(title)?.[1] ?? title;
 
 /**
- * What to do about an open question: lines of text, and which of the buttons help. `edited` is true when the page or
- * sheet changed after the author opened it from here; any other change may have nothing to do with the question.
+ * What to do about an open question: lines of text, and which of the buttons help. `edited` is true
+ * when the page or sheet changed after the author opened it from here; any other change may have
+ * nothing to do with the question.
  */
 function advice({ suggestion, wordingOf }, draft, edited) {
   if (suggestion?.noAnswer) {
@@ -89,7 +90,8 @@ function wordingLine({ wordingOf, suggestion }) {
 }
 
 /**
- * The parts of the panel that only `?env=dev` shows (P1-4): where an answer belongs, and whether it worked.
+ * The parts of the panel that only `?env=dev` shows (P1-4): where an answer belongs, and whether it
+ * worked.
  * What the author opened or created is known to this page only and is gone after a reload.
  */
 export default function devView({ onChange, now = Date.now }) {
@@ -116,7 +118,8 @@ export default function devView({ onChange, now = Date.now }) {
     link.setAttribute('aria-describedby', id);
     const note = () => {
       opened.set(gap.question, { at: now(), changed: gap.suggestion?.changed });
-      // After the click: the new row must not take the link away before the browser has followed it.
+      // After the click: the new row must not take the link away before the browser has followed
+      // it.
       setTimeout(onChange);
     };
     link.addEventListener('click', note);
@@ -143,7 +146,7 @@ export default function devView({ onChange, now = Date.now }) {
   }
 
   function extendOpen(item, gap) {
-    const id = item.querySelector('.question').id;
+    const { id } = item.querySelector('.question');
     const draft = drafts.get(gap.question);
     const start = opened.get(gap.question);
     const { changed } = gap.suggestion ?? {};
